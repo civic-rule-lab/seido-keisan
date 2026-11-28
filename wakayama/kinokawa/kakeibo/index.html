@@ -170,6 +170,7 @@
         <input id="famDepYoung" data-step="10c" type="text" inputmode="numeric" placeholder="例：0">
       </div>
     </div>
+    <div id="famDepYoungHint" class="note" style="display:none;margin-top:6px;"></div>
     <div class="field-grid">
       <div>
         <label for="famSelfStatus">あなたの区分</label>
@@ -550,7 +551,40 @@
   }
   function syncSpouseSalaries(){ return { hoiku: syncSpouseSalary("hoikuSpouse"), shogaku: syncSpouseSalary("shogakuSpouse") }; }
   window.syncSpouseSalaries = syncSpouseSalaries;   // 画面テスト（test-kakeibo-dom.cjs）から呼ぶ
+  // ── 「保育料も試算する」に印を付けたら、上の「16歳未満の子」に保育所の子（＋在園の兄・姉）の人数を自動で入れる
+  //   （2026-11-28・オーナー決定＝案A。計算は以前から 16歳未満の下限として数えていたが、上の欄は空のままで食い違って見えていた）。
+  //   空か、足りないときだけ入れる。印を外したら、自動で入れた値のままなら元に戻す。利用者が入れた値（下限以上）は触らない。計算結果は変えない。
+  var _youngAuto = null;   // { prev: 自動で入れる前の欄の文字, set: 自動で入れた人数（文字） }
+  function syncYoungFromHoiku(ev){
+    var el=document.getElementById("famDepYoung"), hint=document.getElementById("famDepYoungHint");
+    if(!el) return { auto:false };
+    var on = !!((document.getElementById("hoikuOptIn")||{}).checked);
+    var sib = Number((document.getElementById("hoikuSiblings")||{}).value)||0, min = 1 + sib, cur = num("famDepYoung");
+    var typing = (document.activeElement === el) && !!ev && ev.type === "input";   // 入力の途中は書き換えない（確定＝change・blur で揃える）
+    if(!on){
+      if(_youngAuto && String(cur) === _youngAuto.set) el.value = _youngAuto.prev;
+      _youngAuto = null;
+    } else if(!typing){
+      if(_youngAuto && String(cur) === _youngAuto.set){
+        var prevN = Number(String(_youngAuto.prev).replace(/[^\d]/g,""))||0, want = Math.max(prevN, min);
+        if(want === prevN){ el.value = _youngAuto.prev; _youngAuto = null; }
+        else { el.value = String(want); _youngAuto.set = String(want); }
+      } else if(cur < min){
+        _youngAuto = { prev: el.value, set: String(min) }; el.value = String(min);
+      } else { _youngAuto = null; }
+    }
+    if(hint){
+      var t = _youngAuto ? "保育料を試算するので、保育所のお子さん"+(sib>0?"と在園の兄・姉":"")+"を含めて "+_youngAuto.set+"人にしました。ほかに16歳未満のお子さんがいれば、人数を足してください。" : "";
+      hint.textContent=t; hint.style.display = t ? "block" : "none";
+    }
+    if(typeof syncHoikuOlder==="function") syncHoikuOlder();
+    if(typeof syncShogakuKids==="function") syncShogakuKids();
+    return { auto: !!_youngAuto, set: _youngAuto ? _youngAuto.set : null };
+  }
+  window.syncYoungFromHoiku = syncYoungFromHoiku;   // 画面テスト（test-kakeibo-dom.cjs）から呼ぶ
   function initShogakuKids(){
+    ["hoikuOptIn","hoikuSiblings"].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener("change",syncYoungFromHoiku); });
+    (function(){ var e=document.getElementById("famDepYoung"); if(e){ ["input","change","blur"].forEach(function(t){ e.addEventListener(t,syncYoungFromHoiku); }); } })();
     ["famSpouseSalary","hoikuSpouse","shogakuSpouse"].forEach(function(id){ var e=document.getElementById(id); if(e){ ["input","change","blur"].forEach(function(t){ e.addEventListener(t,syncSpouseSalaries); }); } });
     ["hoikuOptIn","shogakuOptIn"].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener("change",syncSpouseSalaries); });
     syncSpouseSalaries();
@@ -604,6 +638,7 @@
 
   window.calcAll = async function(){
     syncSpouseSalaries();   // 配偶者の年収欄を上の欄と揃えてから計算する（表示だけ。計算のしかたは同じ）
+    syncYoungFromHoiku();   // 保育料を試算するなら、上の「16歳未満の子」に保育所の子の人数を入れてから計算する（計算結果は同じ）
     var systemsEl=document.getElementById("systems");
     var grandEl=document.getElementById("grand");
     var salary=num("salary"), pension=num("pension"), sideIncome=num("sideIncome"), age=num("age"), family=num("family",1)||1;
