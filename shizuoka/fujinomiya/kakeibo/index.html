@@ -197,8 +197,9 @@
       保育料も試算する（0〜2歳のお子さんが認可保育所）
     </label>
     <div id="hoikuDetail" style="display:none;margin-top:12px;">
-      <label for="hoikuSpouse">配偶者（保護者2）の給与年収 <span style="color:#9ca3af;font-size:12px;">空欄なら上の「扶養・配偶者」の年収を使います（上と違う額で試すときだけ入力）。配偶者がいない場合は上の欄も空欄のままにしてください</span></label>
+      <label for="hoikuSpouse">配偶者（保護者2）の給与年収 <span style="color:#9ca3af;font-size:12px;">上の「扶養・配偶者」に入れた年収が自動で入ります。違う額で試すときだけ書き換えてください。配偶者がいない場合は空欄のままにしてください</span></label>
       <input id="hoikuSpouse" data-step="11" type="text" inputmode="numeric" placeholder="例：3,000,000">
+      <div id="hoikuSpouseHint" class="note" style="display:none;margin-top:6px;"></div>
       <div class="field-grid">
         <div>
           <label for="hoikuChildAge">お子さんの年齢 <span style="color:#9ca3af;font-size:12px;">クラス年齢（4月1日時点の年齢）</span></label>
@@ -228,8 +229,9 @@
       奨学金も判定する（大学・短大・専門・高専4,5年のお子さん）
     </label>
     <div id="shogakuDetail" style="display:none;margin-top:12px;">
-      <label for="shogakuSpouse">配偶者（生計維持者2）の給与年収 <span style="color:#9ca3af;font-size:12px;">空欄なら上の「扶養・配偶者」の年収を使います（上と違う額で試すときだけ入力）。配偶者がいない場合は上の欄も空欄のままにしてください</span></label>
+      <label for="shogakuSpouse">配偶者（生計維持者2）の給与年収 <span style="color:#9ca3af;font-size:12px;">上の「扶養・配偶者」に入れた年収が自動で入ります。違う額で試すときだけ書き換えてください。配偶者がいない場合は空欄のままにしてください</span></label>
       <input id="shogakuSpouse" data-step="13" type="text" inputmode="numeric" placeholder="例：3,000,000">
+      <div id="shogakuSpouseHint" class="note" style="display:none;margin-top:6px;"></div>
       <div class="field-grid">
         <div>
           <label for="shogakuLevel">進学先</label>
@@ -525,7 +527,33 @@
     return { manual: manual, total: total, auto: want, last: _hkOlderAuto };
   }
   window.syncHoikuOlder = syncHoikuOlder;   // 画面テスト（test-kakeibo-dom.cjs）から呼ぶ
+  // ── 保育料・奨学金の「配偶者の給与年収」に、上の「扶養・配偶者」の年収を自動で表示する（2026-11-28・オーナー指摘。
+  //   計算は以前から「空欄なら上の年収を使う」だったが、欄が空のままで連動が見えなかった）。空欄か、最後に自動で入れた値のままなら自動。
+  //   書き換えた値は優先する。計算のしかたは変えない（上と同じ額なら、配偶者の年齢・働き方・年金も上の欄を使う）。
+  var _spSalAuto = { hoikuSpouse: "", shogakuSpouse: "" };
+  function syncSpouseSalary(id){
+    var el=document.getElementById(id), hint=document.getElementById(id+"Hint");
+    if(!el) return { manual:false };
+    var top = num("famSpouseSalary"), cur = String(num(id)||""), want = top>0 ? String(top) : "";
+    var manual = (cur !== "" && cur !== _spSalAuto[id]);
+    if(!manual){
+      if(document.activeElement !== el){ el.value = want ? Number(want).toLocaleString("ja-JP") : ""; }   // 入力中の欄は書き換えない
+      _spSalAuto[id] = want;
+    } else if(cur === want){ _spSalAuto[id] = want; manual = false; }
+    if(hint){
+      var t="";
+      if(manual && top>0) t="上の「扶養・配偶者」の年収は "+top.toLocaleString("ja-JP")+" 円ですが、ここに入れた "+Number(cur).toLocaleString("ja-JP")+" 円で計算します。";
+      else if(!manual && top>0) t="上の「扶養・配偶者」の年収（"+top.toLocaleString("ja-JP")+" 円）を入れています。";
+      hint.textContent=t; hint.style.display = t ? "block" : "none";
+    }
+    return { manual: manual, top: top, last: _spSalAuto[id] };
+  }
+  function syncSpouseSalaries(){ return { hoiku: syncSpouseSalary("hoikuSpouse"), shogaku: syncSpouseSalary("shogakuSpouse") }; }
+  window.syncSpouseSalaries = syncSpouseSalaries;   // 画面テスト（test-kakeibo-dom.cjs）から呼ぶ
   function initShogakuKids(){
+    ["famSpouseSalary","hoikuSpouse","shogakuSpouse"].forEach(function(id){ var e=document.getElementById(id); if(e){ ["input","change","blur"].forEach(function(t){ e.addEventListener(t,syncSpouseSalaries); }); } });
+    ["hoikuOptIn","shogakuOptIn"].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener("change",syncSpouseSalaries); });
+    syncSpouseSalaries();
     ["famDepYoung","famDepGeneral","famDepSpecific"].forEach(function(id){ var e=document.getElementById(id); if(e){ e.addEventListener("input",syncHoikuOlder); e.addEventListener("change",syncHoikuOlder); } });
     ["hoikuOptIn","hoikuSiblings","hoikuOlderOut"].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener("change",syncHoikuOlder); });
     syncHoikuOlder();
@@ -575,6 +603,7 @@
   }
 
   window.calcAll = async function(){
+    syncSpouseSalaries();   // 配偶者の年収欄を上の欄と揃えてから計算する（表示だけ。計算のしかたは同じ）
     var systemsEl=document.getElementById("systems");
     var grandEl=document.getElementById("grand");
     var salary=num("salary"), pension=num("pension"), sideIncome=num("sideIncome"), age=num("age"), family=num("family",1)||1;
