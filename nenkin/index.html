@@ -97,14 +97,19 @@
       <option value="kouza" selected>口座振替</option>
       <option value="nofusho">納付書・クレジットカード</option>
     </select>
+    <label for="tsuka">付加保険料（月<span data-db="tsuka">400</span>円・任意）</label>
+    <select id="tsuka" data-step="2">
+      <option value="no" selected>納めない</option>
+      <option value="yes">納める</option>
+    </select>
     <div class="row2">
       <div>
         <label for="age">年齢</label>
-        <input id="age" data-step="2a" type="text" inputmode="numeric" placeholder="例：30">
+        <input id="age" data-step="3a" type="text" inputmode="numeric" placeholder="例：30">
       </div>
       <div>
         <label for="student">学生</label>
-        <select id="student" data-step="2b">
+        <select id="student" data-step="3b">
           <option value="no" selected>学生ではない</option>
           <option value="yes">学生</option>
         </select>
@@ -115,44 +120,43 @@
 
   <div class="fz-card">
     <div class="fz-card-title">② 本人の前年（2025年）の所得</div>
-    <div class="hint" style="margin-top:4px;">令和8年度分（2026年7月〜2027年6月）の免除は、2025年1〜12月の所得で審査されます。学生納付特例の令和8年度分は2026年4月〜2027年3月で、同じ2025年の所得で審査されます。</div>
     <div class="row2">
       <div>
         <label for="selfKind">本人の収入の種類</label>
-        <select id="selfKind" data-step="3a">
+        <select id="selfKind" data-step="4a">
           <option value="salary" selected>給与収入</option>
           <option value="income">所得（収入−経費）</option>
         </select>
       </div>
       <div>
         <label for="selfAmount">金額（年額）</label>
-        <input id="selfAmount" data-step="3b" type="text" inputmode="numeric" placeholder="例：1,500,000">
+        <input id="selfAmount" data-step="4b" type="text" inputmode="numeric" placeholder="例：1,500,000">
       </div>
     </div>
     <div class="hint" style="margin-top:8px;">給与収入は源泉徴収票の「支払金額」。自営の方は確定申告書の所得金額。収入が無ければ 0。</div>
     <div class="row3">
       <div>
         <label for="selfDeps">扶養親族等の数</label>
-        <input id="selfDeps" data-step="4a" type="text" inputmode="numeric" placeholder="例：0">
+        <input id="selfDeps" data-step="5a" type="text" inputmode="numeric" placeholder="例：0">
       </div>
       <div>
         <label for="selfDeps16">うち16〜22歳</label>
-        <input id="selfDeps16" data-step="4b" type="text" inputmode="numeric" placeholder="例：0">
+        <input id="selfDeps16" data-step="5b" type="text" inputmode="numeric" placeholder="例：0">
       </div>
       <div>
         <label for="selfDeps70">うち70歳以上</label>
-        <input id="selfDeps70" data-step="4c" type="text" inputmode="numeric" placeholder="例：0">
+        <input id="selfDeps70" data-step="5c" type="text" inputmode="numeric" placeholder="例：0">
       </div>
     </div>
     <div class="hint" style="margin-top:8px;">本人が扶養している配偶者（所得<span data-db="fuyoLimit">58万円</span>以下）と親族の人数。16歳未満の子も数えます。いなければ空欄。</div>
     <div class="row2">
       <div>
         <label for="selfDed">社会保険料控除など（任意）</label>
-        <input id="selfDed" data-step="5a" type="text" inputmode="numeric" placeholder="例：0">
+        <input id="selfDed" data-step="6a" type="text" inputmode="numeric" placeholder="例：0">
       </div>
       <div>
         <label for="selfStatus">本人の状況</label>
-        <select id="selfStatus" data-step="5b">
+        <select id="selfStatus" data-step="6b">
           <option value="none" selected>該当なし</option>
           <option value="shogai">障害者</option>
           <option value="shogaiSpecial">特別障害者</option>
@@ -162,13 +166,14 @@
       </div>
     </div>
     <div class="hint" id="selfDedHint" style="margin-top:8px;">前年分の社会保険料控除・小規模企業共済等掛金控除（iDeCo など）・医療費控除・雑損控除・配偶者特別控除・特定親族特別控除の合計。一部免除と学生納付特例の基準に足します。経費とは別のものなので、収入の種類で「所得」を選んだときも入れます。</div>
+    <div class="hint" id="periodHint" style="margin-top:8px;">免除について：令和8年度分（2026年7月〜2027年6月）の免除は、2025年1〜12月の所得で審査されます。学生納付特例の令和8年度分は2026年4月〜2027年3月で、同じ2025年の所得で審査されます。</div>
   </div>
 
   <div class="fz-card">
     <div class="fz-card-title">③ 配偶者・世帯主</div>
-    <div class="hint" style="margin-top:4px;">免除は、配偶者と世帯主の所得も審査されます。</div>
+    <div class="hint" style="margin-top:4px;">免除は、配偶者と世帯主の所得も審査されます。配偶者がいなく、世帯主が本人のときは、そのままで構いません。</div>
     <label for="spouse">配偶者</label>
-    <select id="spouse" data-step="6">
+    <select id="spouse" data-step="7">
       <option value="none" selected>いない</option>
       <option value="yes">いる</option>
     </select>
@@ -176,67 +181,63 @@
       <div class="row2">
         <div>
           <label for="spouseKind">配偶者の収入の種類</label>
-          <select id="spouseKind" data-step="7a">
+          <select id="spouseKind" data-step="8a">
             <option value="salary" selected>給与収入</option>
             <option value="income">所得（収入−経費）</option>
           </select>
         </div>
         <div>
           <label for="spouseAmount">金額（年額）</label>
-          <input id="spouseAmount" data-step="7b" type="text" inputmode="numeric" placeholder="例：0">
+          <input id="spouseAmount" data-step="8b" type="text" inputmode="numeric" placeholder="例：0">
         </div>
       </div>
       <div class="row2">
         <div>
           <label for="spouseDeps">配偶者の扶養親族等の数</label>
-          <input id="spouseDeps" data-step="8a" type="text" inputmode="numeric" placeholder="例：0">
+          <input id="spouseDeps" data-step="9a" type="text" inputmode="numeric" placeholder="例：0">
         </div>
         <div>
           <label for="spouseDed">配偶者の社会保険料控除など</label>
-          <input id="spouseDed" data-step="8b" type="text" inputmode="numeric" placeholder="例：0">
+          <input id="spouseDed" data-step="9b" type="text" inputmode="numeric" placeholder="例：0">
         </div>
       </div>
-      <div class="hint" id="spouseDepsHint" style="margin-top:8px;">配偶者が扶養している人の数です。本人（所得<span data-db="fuyoLimit">58万円</span>以下）を扶養していれば本人も数え、16歳未満の子も数えます。本人が扶養している人は②に入れ、ここには数えません。いなければ空欄。</div>
+      <div class="hint" id="spouseDepsHint" style="margin-top:8px;">配偶者の扶養に入っている人の人数です。いなければ空欄。<ul style="margin:4px 0 4px;padding-left:1.4em;"><li>本人が配偶者の扶養に入っているとき（本人の所得が<span data-db="fuyoLimit">58万円</span>以下）は、本人を 1 人と数えます</li><li>16歳未満の子も数えます</li><li>②で数えた人（本人の扶養に入っている人）は、ここには入れません</li></ul>例：本人と子 1 人が配偶者の扶養に入っている → 2</div>
       <div class="hint" id="spouseDedHint" style="margin-top:8px;">「社会保険料控除など」は、配偶者の前年分の社会保険料控除・小規模企業共済等掛金控除（iDeCo など）・医療費控除などの合計です。経費とは別のものなので、収入の種類で「所得」を選んだときも入れます。一部免除の基準に足します。空欄なら 0 円として計算します。</div>
     </div>
-    <label for="householder">世帯主</label>
-    <select id="householder" data-step="9">
-      <option value="self" selected>本人または配偶者</option>
-      <option value="other">別の人（親など）</option>
+    <label for="householder">世帯主（住民票の世帯主）</label>
+    <select id="householder" data-step="10">
+      <option value="self" selected>本人か配偶者が世帯主</option>
+      <option value="other">親など、別の人が世帯主</option>
     </select>
+    <div class="hint" id="householderHint" style="margin-top:8px;">世帯主が本人でも配偶者でもないときだけ、世帯主の所得を入れる欄が出ます。</div>
     <div id="hhBox" style="display:none;">
       <div class="row2">
         <div>
           <label for="hhKind">世帯主の収入の種類</label>
-          <select id="hhKind" data-step="10a">
+          <select id="hhKind" data-step="11a">
             <option value="salary" selected>給与収入</option>
             <option value="income">所得（収入−経費）</option>
           </select>
         </div>
         <div>
           <label for="hhAmount">金額（年額）</label>
-          <input id="hhAmount" data-step="10b" type="text" inputmode="numeric" placeholder="例：0">
+          <input id="hhAmount" data-step="11b" type="text" inputmode="numeric" placeholder="例：0">
         </div>
       </div>
       <div class="row2">
         <div>
           <label for="hhDeps">世帯主の扶養親族等の数</label>
-          <input id="hhDeps" data-step="11a" type="text" inputmode="numeric" placeholder="例：0">
+          <input id="hhDeps" data-step="12a" type="text" inputmode="numeric" placeholder="例：0">
         </div>
         <div>
           <label for="hhDed">世帯主の社会保険料控除など</label>
-          <input id="hhDed" data-step="11b" type="text" inputmode="numeric" placeholder="例：0">
+          <input id="hhDed" data-step="12b" data-step-end type="text" inputmode="numeric" placeholder="例：0">
         </div>
       </div>
-      <div class="hint" id="hhDepsHint" style="margin-top:8px;">世帯主が扶養している人の数です。16歳未満の子も数えます。本人や配偶者が扶養している人は、ここには数えません。いなければ空欄。</div>
+      <div class="hint" id="hhDepsHint" style="margin-top:8px;">世帯主の扶養に入っている人の人数です。いなければ空欄。<ul style="margin:4px 0 4px;padding-left:1.4em;"><li>16歳未満の子も数えます</li><li>②や配偶者の欄で数えた人は、ここには入れません</li></ul></div>
       <div class="hint" id="hhDedHint" style="margin-top:8px;">「社会保険料控除など」は、世帯主の前年分の社会保険料控除・小規模企業共済等掛金控除（iDeCo など）・医療費控除などの合計です。経費とは別のものなので、収入の種類で「所得」を選んだときも入れます。一部免除の基準に足します。空欄なら 0 円として計算します。</div>
       <div class="hint" style="margin-top:8px;">納付猶予（50歳未満）と学生納付特例は、世帯主の所得を審査しません。</div>
     </div>
-    <label for="tsuka">付加保険料（月<span data-db="tsuka">400</span>円・任意）</label>
-    <select id="tsuka" data-step="12" data-step-end>
-      <option value="no" selected>納めない</option>
-      <option value="yes">納める</option>
-    </select>
   </div>
 
   <button onclick="calcNenkin()">計算する</button>
