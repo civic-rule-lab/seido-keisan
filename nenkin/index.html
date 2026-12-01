@@ -184,11 +184,11 @@
 
   <div class="fz-card">
     <div class="fz-card-title">③ 配偶者・世帯主</div>
-    <div class="hint" style="margin-top:4px;">免除は、配偶者と世帯主の所得も審査されます。配偶者がいなく、世帯主が本人のときは、そのままで構いません。</div>
+    <div class="hint" style="margin-top:4px;">免除は、配偶者と世帯主の所得も審査されます。配偶者がいるかどうかを選んでください。</div>
     <div class="choice-title" id="spouseTitle">配偶者</div>
     <div class="choice-row" role="radiogroup" aria-labelledby="spouseTitle">
       <label class="choice"><input type="radio" name="spouse" id="spouseYes" value="yes"> いる</label>
-      <label class="choice"><input type="radio" name="spouse" id="spouseNone" value="none" checked> いない</label>
+      <label class="choice"><input type="radio" name="spouse" id="spouseNone" value="none"> いない</label>
     </div>
     <div id="spouseBox" style="display:none;">
       <div class="row2">
@@ -494,6 +494,7 @@
   function readInput(){
     if(!has("age")) return { ask: "①の年齢を入れてください" };
     if(!has("selfAmount")) return { ask: "②の本人の金額を入れてください（収入が無ければ 0）" };
+    if(val("spouse") === "") return { ask: "③の配偶者がいるかどうかを選んでください" };
     if(num("selfDeps16") + num("selfDeps70") > num("selfDeps")) return { ask: "②の「うち16〜22歳」と「うち70歳以上」の合計を、扶養親族等の数以下にしてください" };
     var hasSpouse = val("spouse") === "yes", hasHh = val("householder") === "other";
     if(hasSpouse && !has("spouseAmount")) return { ask: "③の配偶者の金額を入れてください（収入が無ければ 0）" };
