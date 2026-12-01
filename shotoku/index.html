@@ -90,8 +90,8 @@
     <label for="salary">給与収入（年額・賞与込み）</label>
     <div class="hint">源泉徴収票の「支払金額」</div>
     <input id="salary" data-step="1" type="text" inputmode="numeric" placeholder="例：5,000,000">
-    <label for="otherIncome">その他の所得（任意）</label>
-    <div class="hint">副業・年金などの所得（収入−経費）。無ければ空欄</div>
+    <label for="otherIncome">個人事業主（確定申告の所得金額）、その他の所得、雑所得（任意）</label>
+    <div class="hint" id="jigyoHint">収入から経費を引いた後の金額を入れます。個人事業主の方は、確定申告書の所得金額（青色申告特別控除を引いた後）を入れ、給与収入は空欄にします。無ければ空欄。</div>
     <input id="otherIncome" data-step="2" type="text" inputmode="numeric" placeholder="例：0">
   </div>
 
@@ -252,6 +252,7 @@
     <ul style="margin:0;padding-left:1.4em;">
       <li>令和8年分（2026年1〜12月の所得）の制度で計算。令和9年分はひとり親控除が38万円になるほかは同じ</li>
       <li>配偶者・特定親族は給与収入のみの前提</li>
+      <li>個人事業主の方は、事業所得を①の「個人事業主（確定申告の所得金額）、その他の所得、雑所得」の欄に入れる。個人事業税・消費税は含まない</li>
       <li>医療費控除の「所得の5%」は合計所得金額（給与所得＋その他の所得）で計算</li>
       <li>住宅ローン控除が所得税を超える分（住民税から引かれる分）は含まない</li>
     </ul>
@@ -497,7 +498,7 @@
 
   window.calcShotoku = async function(){
     var out = $("result");
-    if(!has("salary") && !has("otherIncome")){ out.innerHTML = "<span class='result-placeholder'>①の給与収入を入れてください</span>"; return; }
+    if(!has("salary") && !has("otherIncome")){ out.innerHTML = "<span class='result-placeholder'>①の給与収入か、その他の所得を入れてください</span>"; return; }
     var eng;
     try{ eng = await loadEngine(); }
     catch(e){ out.innerHTML = "<div class='warn'>制度値を読み込めなかったため計算できません（" + esc(e.message) + "）。ページを再読み込みしてください。</div>"; return; }
