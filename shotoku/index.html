@@ -38,6 +38,20 @@
   .check{display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:14px;margin:14px 0 0;}
   .check input{width:auto;margin-top:3px;}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+  /* 配偶者の選び方（ラジオ）。左に「いる」を年齢で 2 段、右に「いない」を 1 段（左の 1 段と同じ高さ）。国民年金ページと同じく「いる」が左（国民年金ページの .choice と同じ見た目） */
+  .choice-title{font-size:14px;font-weight:700;margin:18px 0 7px;color:#111827;}
+  .choice-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;}
+  .choice{display:flex;align-items:center;gap:8px;margin:0;min-height:52px;padding:3px 10px;font-size:16px;font-weight:500;line-height:1.25;border:2px solid #cbd5e1;border-radius:12px;background:#ffffff;color:#0f172a;cursor:pointer;box-sizing:border-box;}
+  .choice input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid #cbd5e1;border-radius:6px;background:#ffffff;display:grid;place-content:center;cursor:pointer;}
+  .choice input:checked{background:var(--acc);border-color:var(--acc);}
+  .choice input:checked::after{content:"✓";color:#ffffff;font-size:14px;font-weight:700;line-height:1;}
+  .choice:has(input:checked){border-color:var(--acc-soft);background:var(--tint);font-weight:700;}
+  .choice:has(input:focus-visible){box-shadow:0 0 0 3px var(--acc-ring);}
+  .choice input:focus{outline:none;box-shadow:none;}
+  .choice-left{grid-column:1;}
+  .choice-right{grid-column:2;grid-row:1;}
+  /* かっこ書きは切れない 1 かたまり。幅があれば「いる（70歳未満）」と 1 行、狭ければ 2 行。全角かっこの外側の空きを詰める */
+  .choice-sub{display:inline-block;font-size:13px;white-space:nowrap;margin:0 -0.4em;}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px;}
   @media (max-width:420px){ .row3{grid-template-columns:1fr 1fr;} }
   button{width:100%;margin-top:26px;padding:16px;font-size:17px;font-weight:700;border:none;border-radius:999px;background:var(--acc);color:#ffffff;cursor:pointer;box-shadow:0 6px 16px var(--acc-shadow);}
@@ -126,12 +140,12 @@
 
   <div class="fz-card">
     <div class="fz-card-title">③ 家族（任意）</div>
-    <label for="spouse">配偶者</label>
-    <select id="spouse" data-step="6">
-      <option value="none" selected>いない</option>
-      <option value="general">いる（70歳未満）</option>
-      <option value="elderly">いる（70歳以上）</option>
-    </select>
+    <div class="choice-title" id="spouseTitle">配偶者</div>
+    <div class="choice-grid" role="radiogroup" aria-labelledby="spouseTitle">
+      <label class="choice choice-left"><input type="radio" name="spouse" id="spouseGeneral" value="general"> <span>いる<span class="choice-sub">（70歳未満）</span></span></label>
+      <label class="choice choice-left"><input type="radio" name="spouse" id="spouseElderly" value="elderly"> <span>いる<span class="choice-sub">（70歳以上）</span></span></label>
+      <label class="choice choice-right"><input type="radio" name="spouse" id="spouseNone" value="none" checked> いない</label>
+    </div>
     <div id="spouseBox" style="display:none;">
       <label for="spouseSalary">配偶者の給与収入（年額）</label>
       <input id="spouseSalary" data-step="7" type="text" inputmode="numeric" placeholder="例：0">
@@ -404,7 +418,7 @@
   function $(id){ return document.getElementById(id); }
   function num(id){ var el = $(id); if(!el) return 0; var n = Number(toHalfWidth(el.value || "").replace(/[^\d]/g, "")); return isFinite(n) ? n : 0; }
   function has(id){ var el = $(id); return !!(el && toHalfWidth(el.value || "").replace(/[^\d]/g, "") !== ""); }
-  function val(id){ var el = $(id); return el ? el.value : ""; }
+  function val(id){ var el = $(id); if(el) return el.value; var r = document.querySelector('input[type="radio"][name="' + id + '"]:checked'); return r ? r.value : ""; }
   function chk(id){ var el = $(id); return !!(el && el.checked); }
   function yen(n){ return Math.round(n).toLocaleString("ja-JP") + " 円"; }
   function pct(r){ return (Math.round(r * 1000) / 10) + "%"; }
@@ -558,7 +572,7 @@
     ["salary","otherIncome","socialInsurance","ideco","lifeIns","quakeIns","medical","spouseSalary","mortgage"].forEach(function(id){ setupNumericInput(id, { withCommas: true }); });
     ["depGeneral","depSpecific","depElderly","depParent","tokuteiCount","famDisGeneral","famDisSpecial","famDisCoRes"].forEach(function(id){ setupNumericInput(id); });
     function toggleSpouse(){ $("spouseBox").style.display = val("spouse") === "none" ? "none" : ""; }
-    $("spouse").addEventListener("change", toggleSpouse); toggleSpouse();
+    Array.prototype.forEach.call(document.querySelectorAll('input[type="radio"][name="spouse"]'), function(r){ r.addEventListener("change", toggleSpouse); }); toggleSpouse();
     $("tokuteiCount").addEventListener("blur", renderTokutei);
     $("tokuteiCount").addEventListener("change", renderTokutei);
     loadEngine().catch(function(){ /* 計算ボタンで再試行する */ });
