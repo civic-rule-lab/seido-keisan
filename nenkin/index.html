@@ -31,11 +31,24 @@
   .mode-title{margin:32px 0 12px;font-size:22px;font-weight:700;color:var(--acc);text-align:center;}
   label{display:block;font-size:14px;font-weight:700;margin:18px 0 7px;color:#111827;}
   .hint{font-size:12px;color:#6b7280;line-height:1.7;margin:-2px 0 6px;}
+  .hint-box{background:var(--tint);border-left:3px solid var(--acc-soft);border-radius:8px;padding:8px 10px;color:#374151;margin:12px 0 0;}
+  .hint-box strong{color:var(--acc);}
+  .nb{display:inline-block;}
   input[type="text"],select{width:100%;padding:14px 14px;font-size:17px;font-weight:500;border:2px solid #cbd5e1;border-radius:12px;background:#ffffff;color:#0f172a;box-sizing:border-box;}
   input::placeholder{color:#9ca3af;font-weight:400;}
   input:focus,select:focus{outline:none;border-color:var(--acc-soft);box-shadow:0 0 0 3px var(--acc-ring);}
   .check{display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:14px;margin:14px 0 0;}
   .check input{width:auto;margin-top:3px;}
+  /* 2 択を横に並べるチェック式（配偶者・世帯主）。色は制度色のトークン */
+  .choice-title{font-size:14px;font-weight:700;margin:18px 0 7px;color:#111827;}
+  .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .choice{display:flex;align-items:center;gap:10px;margin:0;padding:12px 12px;font-size:16px;font-weight:500;line-height:1.4;border:2px solid #cbd5e1;border-radius:12px;background:#ffffff;color:#0f172a;cursor:pointer;box-sizing:border-box;}
+  .choice input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid #cbd5e1;border-radius:6px;background:#ffffff;display:grid;place-content:center;cursor:pointer;}
+  .choice input:checked{background:var(--acc);border-color:var(--acc);}
+  .choice input:checked::after{content:"✓";color:#ffffff;font-size:15px;font-weight:700;line-height:1;}
+  .choice:has(input:checked){border-color:var(--acc-soft);background:var(--tint);font-weight:700;}
+  .choice:has(input:focus-visible){box-shadow:0 0 0 3px var(--acc-ring);}
+  .choice input:focus{outline:none;}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end;}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px;align-items:end;}
   @media (max-width:420px){ .row3{grid-template-columns:1fr 1fr;} }
@@ -151,7 +164,7 @@
     <div class="hint" style="margin-top:8px;">本人が扶養している配偶者（所得<span data-db="fuyoLimit">58万円</span>以下）と親族の人数。16歳未満の子も数えます。いなければ空欄。</div>
     <div class="row2">
       <div>
-        <label for="selfDed">社会保険料控除など（任意）</label>
+        <label for="selfDed">社会保険料控除など<span class="nb">（任意）</span></label>
         <input id="selfDed" data-step="6a" type="text" inputmode="numeric" placeholder="例：0">
       </div>
       <div>
@@ -166,17 +179,17 @@
       </div>
     </div>
     <div class="hint" id="selfDedHint" style="margin-top:8px;">前年分の社会保険料控除・小規模企業共済等掛金控除（iDeCo など）・医療費控除・雑損控除・配偶者特別控除・特定親族特別控除の合計。一部免除と学生納付特例の基準に足します。経費とは別のものなので、収入の種類で「所得」を選んだときも入れます。</div>
-    <div class="hint" id="periodHint" style="margin-top:8px;">免除について：令和8年度分（2026年7月〜2027年6月）の免除は、2025年1〜12月の所得で審査されます。学生納付特例の令和8年度分は2026年4月〜2027年3月で、同じ2025年の所得で審査されます。</div>
+    <div class="hint hint-box" id="periodHint"><strong>免除について：</strong>令和8年度分（2026年7月〜2027年6月）の免除は、2025年1〜12月の所得で審査されます。学生納付特例の令和8年度分は2026年4月〜2027年3月で、同じ2025年の所得で審査されます。</div>
   </div>
 
   <div class="fz-card">
     <div class="fz-card-title">③ 配偶者・世帯主</div>
     <div class="hint" style="margin-top:4px;">免除は、配偶者と世帯主の所得も審査されます。配偶者がいなく、世帯主が本人のときは、そのままで構いません。</div>
-    <label for="spouse">配偶者</label>
-    <select id="spouse" data-step="7">
-      <option value="none" selected>いない</option>
-      <option value="yes">いる</option>
-    </select>
+    <div class="choice-title" id="spouseTitle">配偶者</div>
+    <div class="choice-row" role="radiogroup" aria-labelledby="spouseTitle">
+      <label class="choice"><input type="radio" name="spouse" id="spouseYes" value="yes"> いる</label>
+      <label class="choice"><input type="radio" name="spouse" id="spouseNone" value="none" checked> いない</label>
+    </div>
     <div id="spouseBox" style="display:none;">
       <div class="row2">
         <div>
@@ -193,22 +206,22 @@
       </div>
       <div class="row2">
         <div>
-          <label for="spouseDeps">配偶者の扶養親族等の数</label>
+          <label for="spouseDeps">配偶者の<span class="nb">扶養親族等の数</span></label>
           <input id="spouseDeps" data-step="9a" type="text" inputmode="numeric" placeholder="例：0">
         </div>
         <div>
-          <label for="spouseDed">配偶者の社会保険料控除など</label>
+          <label for="spouseDed">配偶者の<span class="nb">社会保険料控除など</span></label>
           <input id="spouseDed" data-step="9b" type="text" inputmode="numeric" placeholder="例：0">
         </div>
       </div>
       <div class="hint" id="spouseDepsHint" style="margin-top:8px;">配偶者の扶養に入っている人の人数です。いなければ空欄。<ul style="margin:4px 0 4px;padding-left:1.4em;"><li>本人が配偶者の扶養に入っているとき（本人の所得が<span data-db="fuyoLimit">58万円</span>以下）は、本人を 1 人と数えます</li><li>16歳未満の子も数えます</li><li>②で数えた人（本人の扶養に入っている人）は、ここには入れません</li></ul>例：本人と子 1 人が配偶者の扶養に入っている → 2</div>
       <div class="hint" id="spouseDedHint" style="margin-top:8px;">「社会保険料控除など」は、配偶者の前年分の社会保険料控除・小規模企業共済等掛金控除（iDeCo など）・医療費控除などの合計です。経費とは別のものなので、収入の種類で「所得」を選んだときも入れます。一部免除の基準に足します。空欄なら 0 円として計算します。</div>
     </div>
-    <label for="householder">世帯主（住民票の世帯主）</label>
-    <select id="householder" data-step="10">
-      <option value="self" selected>本人か配偶者が世帯主</option>
-      <option value="other">親など、別の人が世帯主</option>
-    </select>
+    <div class="choice-title" id="householderTitle">世帯主（住民票の世帯主）</div>
+    <div class="choice-row" role="radiogroup" aria-labelledby="householderTitle">
+      <label class="choice"><input type="radio" name="householder" id="householderSelf" value="self" checked> <span>本人か<span class="nb">配偶者</span></span></label>
+      <label class="choice"><input type="radio" name="householder" id="householderOther" value="other"> <span>親など<span class="nb">別の人</span></span></label>
+    </div>
     <div class="hint" id="householderHint" style="margin-top:8px;">世帯主が本人でも配偶者でもないときだけ、世帯主の所得を入れる欄が出ます。</div>
     <div id="hhBox" style="display:none;">
       <div class="row2">
@@ -226,11 +239,11 @@
       </div>
       <div class="row2">
         <div>
-          <label for="hhDeps">世帯主の扶養親族等の数</label>
+          <label for="hhDeps">世帯主の<span class="nb">扶養親族等の数</span></label>
           <input id="hhDeps" data-step="12a" type="text" inputmode="numeric" placeholder="例：0">
         </div>
         <div>
-          <label for="hhDed">世帯主の社会保険料控除など</label>
+          <label for="hhDed">世帯主の<span class="nb">社会保険料控除など</span></label>
           <input id="hhDed" data-step="12b" data-step-end type="text" inputmode="numeric" placeholder="例：0">
         </div>
       </div>
@@ -417,7 +430,7 @@
   function $(id){ return document.getElementById(id); }
   function num(id){ var el = $(id); if(!el) return 0; var n = Number(toHalfWidth(el.value || "").replace(/[^\d]/g, "")); return isFinite(n) ? n : 0; }
   function has(id){ var el = $(id); return !!(el && toHalfWidth(el.value || "").replace(/[^\d]/g, "") !== ""); }
-  function val(id){ var el = $(id); return el ? el.value : ""; }
+  function val(id){ var el = $(id); if(el) return el.value; var r = document.querySelector('input[type="radio"][name="' + id + '"]:checked'); return r ? r.value : ""; }
   function yen(n){ return Math.round(n).toLocaleString("ja-JP") + " 円"; }
   function man(n){ return (n / 10000).toLocaleString("ja-JP") + "万円"; }
   function esc(s){ return String(s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]; }); }
@@ -546,7 +559,7 @@
     ["selfAmount","selfDed","spouseAmount","spouseDed","hhAmount","hhDed"].forEach(function(id){ setupNumericInput(id, { withCommas: true }); });
     ["age","selfDeps","selfDeps16","selfDeps70","spouseDeps","hhDeps"].forEach(function(id){ setupNumericInput(id); });
     function toggle(){ $("spouseBox").style.display = val("spouse") === "yes" ? "" : "none"; $("hhBox").style.display = val("householder") === "other" ? "" : "none"; }
-    $("spouse").addEventListener("change", toggle); $("householder").addEventListener("change", toggle); toggle();
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="spouse"], input[name="householder"]'), function(r){ r.addEventListener("change", toggle); }); toggle();
     renderTables();
   }
   if(document.readyState !== "loading") init(); else document.addEventListener("DOMContentLoaded", init);
