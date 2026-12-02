@@ -144,9 +144,8 @@
     <div class="choice-grid" role="radiogroup" aria-labelledby="spouseTitle">
       <label class="choice choice-left"><input type="radio" name="spouse" id="spouseGeneral" value="general"> <span>いる<span class="choice-sub">（70歳未満）</span></span></label>
       <label class="choice choice-left"><input type="radio" name="spouse" id="spouseElderly" value="elderly"> <span>いる<span class="choice-sub">（70歳以上）</span></span></label>
-      <label class="choice choice-right"><input type="radio" name="spouse" id="spouseNone" value="none"> いない</label>
+      <label class="choice choice-right"><input type="radio" name="spouse" id="spouseNone" value="none" checked> いない</label>
     </div>
-    <div class="hint" id="spouseHint" style="margin-top:6px;">選ばないときは「いない」として計算します。</div>
     <div id="spouseBox" style="display:none;">
       <label for="spouseSalary">配偶者の給与収入（年額）</label>
       <input id="spouseSalary" data-step="7" type="text" inputmode="numeric" placeholder="例：0">
@@ -485,7 +484,7 @@
 
   // ── フォーム → エンジンの入力契約 ──
   function readInput(eng){
-    var spouse = val("spouse");   // 未選択（""）は「いない」と同じ扱い。配偶者控除は、選んだ人にだけ入れる
+    var spouse = val("spouse");   // 既定は「いない」。配偶者控除は「いる」を選んだ人にだけ入れる（未選択になっても「いない」と同じ扱い）
     var spouseSalary = num("spouseSalary");
     var tokutei = [];
     var n = Math.min(num("tokuteiCount"), 9);
