@@ -144,8 +144,9 @@
     <div class="choice-grid" role="radiogroup" aria-labelledby="spouseTitle">
       <label class="choice choice-left"><input type="radio" name="spouse" id="spouseGeneral" value="general"> <span>いる<span class="choice-sub">（70歳未満）</span></span></label>
       <label class="choice choice-left"><input type="radio" name="spouse" id="spouseElderly" value="elderly"> <span>いる<span class="choice-sub">（70歳以上）</span></span></label>
-      <label class="choice choice-right"><input type="radio" name="spouse" id="spouseNone" value="none" checked> いない</label>
+      <label class="choice choice-right"><input type="radio" name="spouse" id="spouseNone" value="none"> いない</label>
     </div>
+    <div class="hint" id="spouseHint" style="margin-top:6px;">選ばないときは「いない」として計算します。</div>
     <div id="spouseBox" style="display:none;">
       <label for="spouseSalary">配偶者の給与収入（年額）</label>
       <input id="spouseSalary" data-step="7" type="text" inputmode="numeric" placeholder="例：0">
@@ -484,7 +485,7 @@
 
   // ── フォーム → エンジンの入力契約 ──
   function readInput(eng){
-    var spouse = val("spouse");
+    var spouse = val("spouse");   // 未選択（""）は「いない」と同じ扱い。配偶者控除は、選んだ人にだけ入れる
     var spouseSalary = num("spouseSalary");
     var tokutei = [];
     var n = Math.min(num("tokuteiCount"), 9);
@@ -498,7 +499,7 @@
       lifeInsurance: num("lifeIns"),
       earthquakeInsurance: num("quakeIns"),
       medicalPaid: num("medical"),
-      spouse: spouse === "none" ? null : { income: eng.kyuyoShotoku(spouseSalary), age70plus: spouse === "elderly" },
+      spouse: (spouse !== "general" && spouse !== "elderly") ? null : { income: eng.kyuyoShotoku(spouseSalary), age70plus: spouse === "elderly" },
       dependents: { general: num("depGeneral"), specific: num("depSpecific"), elderly: num("depElderly"), elderlyCoRes: num("depParent") },
       tokuteiShinzoku: tokutei,
       under23Dependent: chk("under23"),
@@ -571,7 +572,7 @@
   function init(){
     ["salary","otherIncome","socialInsurance","ideco","lifeIns","quakeIns","medical","spouseSalary","mortgage"].forEach(function(id){ setupNumericInput(id, { withCommas: true }); });
     ["depGeneral","depSpecific","depElderly","depParent","tokuteiCount","famDisGeneral","famDisSpecial","famDisCoRes"].forEach(function(id){ setupNumericInput(id); });
-    function toggleSpouse(){ $("spouseBox").style.display = val("spouse") === "none" ? "none" : ""; }
+    function toggleSpouse(){ var v = val("spouse"); $("spouseBox").style.display = (v === "general" || v === "elderly") ? "" : "none"; }
     Array.prototype.forEach.call(document.querySelectorAll('input[type="radio"][name="spouse"]'), function(r){ r.addEventListener("change", toggleSpouse); }); toggleSpouse();
     $("tokuteiCount").addEventListener("blur", renderTokutei);
     $("tokuteiCount").addEventListener("change", renderTokutei);
