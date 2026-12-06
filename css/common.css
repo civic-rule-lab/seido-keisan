@@ -48,8 +48,8 @@ html[data-system="shotoku"]{ /* 所得税=茶 */
   --acc:#7c2d12; --acc-strong:#431407; --acc-soft:#9a3412; --acc-ring:rgba(154,52,18,0.15); --acc-ring-soft:rgba(154,52,18,0.10); --acc-shadow:rgba(124,45,18,0.25);
   --acc-bg:#fff7ed; --acc-bg-2:#ffedd5; --acc-line:#fed7aa; --acc-line-strong:#fdba74; --tint:#fdf4ec;
 }
-html[data-system="furusato"]{ /* ふるさと納税=赤 */
-  --acc:#b91c1c; --acc-strong:#991b1b; --acc-soft:#dc2626; --acc-ring:rgba(220,38,38,0.15); --acc-ring-soft:rgba(220,38,38,0.10); --acc-shadow:rgba(185,28,28,0.25);
+html[data-system="furusato"]{ /* ふるさと納税=赤（明るい赤は警告に見えるので、少し深い赤にする。淡い背景の色は変えない） */
+  --acc:#9d1d1d; --acc-strong:#7e1717; --acc-soft:#ac3f3f; --acc-ring:rgba(157,29,29,0.15); --acc-ring-soft:rgba(157,29,29,0.10); --acc-shadow:rgba(157,29,29,0.25);
   --acc-bg:#fef2f2; --acc-bg-2:#fee2e2; --acc-line:#fecaca; --acc-line-strong:#fca5a5; --tint:#fef2f2;
 }
 html[data-system="seido"]{ /* 制度計算（まとめ）=シアン */
