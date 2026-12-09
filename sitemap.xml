@@ -145,6 +145,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/yokosuka/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/yokosuka/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/yokosuka/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -155,6 +167,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/hiratsuka/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/hiratsuka/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/hiratsuka/kaigo/</loc>
@@ -169,6 +193,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/kamakura/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/kamakura/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/kamakura/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -181,6 +217,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/fujisawa/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/fujisawa/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/fujisawa/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -191,6 +239,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/odawara/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/odawara/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/odawara/kaigo/</loc>
@@ -235,6 +295,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/zushi/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/zushi/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/zushi/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -245,6 +317,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/miura/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/miura/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/miura/kaigo/</loc>
@@ -259,6 +343,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/hadano/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/hadano/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/hadano/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -269,6 +365,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/atsugi/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/atsugi/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/atsugi/kaigo/</loc>
@@ -283,6 +391,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/yamato/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/yamato/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/yamato/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -293,6 +413,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/isehara/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/isehara/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/isehara/kaigo/</loc>
@@ -307,6 +439,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/ebina/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/ebina/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/ebina/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -317,6 +461,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/zama/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/zama/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/zama/kaigo/</loc>
@@ -331,6 +487,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/minamiashigara/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/minamiashigara/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/minamiashigara/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -341,6 +509,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/ayase/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/ayase/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/ayase/kaigo/</loc>
@@ -367,6 +547,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/samukawa/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/samukawa/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/samukawa/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -377,6 +569,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/oiso/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/oiso/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/oiso/kaigo/</loc>
@@ -391,6 +595,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/ninomiya/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/ninomiya/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/ninomiya/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -401,6 +617,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/nakai/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/nakai/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/nakai/kaigo/</loc>
@@ -415,6 +643,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/oi/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/oi/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/oi/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -425,6 +665,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/matsuda/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/matsuda/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/matsuda/kaigo/</loc>
@@ -439,6 +691,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/yamakita/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/yamakita/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/yamakita/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -449,6 +713,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/kaisei/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/kaisei/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/kaisei/kaigo/</loc>
@@ -463,6 +739,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/hakone/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/hakone/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/hakone/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -473,6 +761,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/manazuru/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/manazuru/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/manazuru/kaigo/</loc>
@@ -487,6 +787,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/yugawara/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/yugawara/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/yugawara/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -499,6 +811,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/kanagawa/aikawa/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/aikawa/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/kanagawa/aikawa/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -509,6 +833,18 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/kiyokawa/jumin/income.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seido-keisan.jp/kanagawa/kiyokawa/jumin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://seido-keisan.jp/kanagawa/kiyokawa/kaigo/</loc>
