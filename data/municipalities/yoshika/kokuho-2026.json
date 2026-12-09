@@ -6,19 +6,19 @@
   "system": "kokuho",
   "basicDeduction": 430000,
   "rate": {
-    "medical": 0.0768,
-    "support": 0.0281,
-    "care": 0.0254
+    "medical": 0.076,
+    "support": 0.0305,
+    "care": 0.029
   },
   "perCapita": {
-    "medical": 33739,
-    "support": 12285,
-    "care": 12777
+    "medical": 26000,
+    "support": 9500,
+    "care": 10000
   },
   "household": {
-    "medical": 21277,
-    "support": 7747,
-    "care": 6306
+    "medical": 17000,
+    "support": 6500,
+    "care": 5000
   },
   "caps": {
     "medical": 670000,
@@ -57,50 +57,53 @@
   "meta": {
     "schemaVersion": "2.0",
     "dataVersion": "2.1.0",
-    "status": "provisional",
+    "status": "verified",
     "lifecycle": {
       "createdAt": "2026-04-08T01:03:23.681Z",
-      "updatedAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-12-09T00:00:00.000Z",
       "validFrom": "2026-04-01",
       "validUntil": "2027-03-31",
       "expiresAt": "2027-04-30",
-      "r8Stage": "standard_r8",
-      "sourceStatus": "prefecture_standard_municipal_list",
+      "r8Stage": "verified_r8",
+      "sourceStatus": "ordinance_after_revision",
       "sourceUrls": [
-        "https://www.pref.shimane.lg.jp/medical/kenko/iryo/iryo_seido/kenpo/unkyou/R8317siryou.data/siryou.pdf"
+        "https://www.town.yoshika.lg.jp/kurashi/iryou/kokuho/kokuho.html"
+      ],
+      "ordinanceUrls": [
+        "https://www1.g-reiki.net/yoshika/reiki_honbun/r128RG00000160.html"
       ],
       "previousYearTemplate": false,
       "r8Updated": true,
-      "verifiedAt": "",
-      "verificationLevel": "prefecture_standard_unverified",
+      "verifiedAt": "2026-12-09",
+      "verificationLevel": "official_source_checked",
       "watchUrls": [
         "https://www.town.yoshika.lg.jp/kurashi/iryou/kokuho/kokuho.html",
         "https://www1.g-reiki.net/yoshika/reiki_honbun/r128RG00000160.html"
       ]
     },
     "source": {
-      "type": "prefecture_standard",
-      "title": "令和8年度 島根県 市町村標準保険料率（運営協議会資料 別紙4）",
-      "url": "https://www.pref.shimane.lg.jp/medical/kenko/iryo/iryo_seido/kenpo/unkyou/R8317siryou.data/siryou.pdf",
-      "publishedAt": "2026"
+      "type": "official",
+      "title": "国民健康保険（島根県吉賀町公式サイト）",
+      "url": "https://www.town.yoshika.lg.jp/kurashi/iryou/kokuho/kokuho.html",
+      "publishedAt": "2025-08"
     },
     "audit": {
       "verifiedBy": "civic-rule-lab",
-      "verifiedAt": "",
-      "method": "prefecture-standard-municipal-list"
+      "verifiedAt": "2026-12-09",
+      "method": "ordinance"
     },
     "quality": {
-      "confidenceScore": 0.6,
+      "confidenceScore": 0.9,
       "completeness": "full"
     },
-    "notes": "島根県の令和7年度第2回国保運営協議会(2026-03-17)配布資料 別紙4『令和8年度 市町村標準保険料率』を参考値として採用。法定外繰入ゼロ前提の理論値で吉賀町の実告示と異なる場合あり。3方式(所得割+均等割+平等割)・子ども分も平等割あり・資産割なし。子ども子育て分は18歳以上均等割(=46円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。限度額医療はverified無のため67万踏襲(R8政令67万で妥当だがdeploy前にPDFで66/67確認推奨)。市告示後 verified_r8 昇格。 / 2026-09-06: 据え置き。吉賀町公式サイトに国保税率ページなし（「国民健康保険」https://www.town.yoshika.lg.jp/kurashi/iryou/kokuho/kokuho.html は届出・給付のみ、Last-Modified 2025-08-22。「町税の種類」も税率記載なし）。例規集「吉賀町国民健康保険税条例」(https://www1.g-reiki.net/yoshika/reiki_honbun/r128RG00000160.html、Last-Modified 2026-06-17、最終改正 令和7年4月1日条例) は子ども・子育て支援金分の区分なし・基礎課税額限度額66万円・軽減判定加算30万5,000円/56万円で令和8年度改正が未収録。同条例の料率（医療 6.80%/2万円/1万3,000円、後期支援 2.95%/8,500円/6,200円、介護 2.90%/9,000円/4,800円）は令和7年度以前の実税率で、県標準の理論値と大きく異なるため令和8年度の実告示確認が特に必要。"
+    "notes": "島根県の令和7年度第2回国保運営協議会(2026-03-17)配布資料 別紙4『令和8年度 市町村標準保険料率』を参考値として採用。法定外繰入ゼロ前提の理論値で吉賀町の実告示と異なる場合あり。3方式(所得割+均等割+平等割)・子ども分も平等割あり・資産割なし。子ども子育て分は18歳以上均等割(=46円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。限度額医療はverified無のため67万踏襲(R8政令67万で妥当だがdeploy前にPDFで66/67確認推奨)。市告示後 verified_r8 昇格。 / 2026-09-06: 据え置き。吉賀町公式サイトに国保税率ページなし（「国民健康保険」https://www.town.yoshika.lg.jp/kurashi/iryou/kokuho/kokuho.html は届出・給付のみ、Last-Modified 2025-08-22。「町税の種類」も税率記載なし）。例規集「吉賀町国民健康保険税条例」(https://www1.g-reiki.net/yoshika/reiki_honbun/r128RG00000160.html、Last-Modified 2026-06-17、最終改正 令和7年4月1日条例) は子ども・子育て支援金分の区分なし・基礎課税額限度額66万円・軽減判定加算30万5,000円/56万円で令和8年度改正が未収録。同条例の料率（医療 6.80%/2万円/1万3,000円、後期支援 2.95%/8,500円/6,200円、介護 2.90%/9,000円/4,800円）は令和7年度以前の実税率で、県標準の理論値と大きく異なるため令和8年度の実告示確認が特に必要。 / 2026-12-09: 吉賀町国民健康保険税条例（例規集 https://www1.g-reiki.net/yoshika/reiki_honbun/r128RG00000160.html ・令和8年4月1日条例第15号と令和8年6月15日条例第20号まで反映・いずれも令和8年度以後の年度分に適用・例規集の Last-Modified 2026-10-21）で令和8年度の実税率を確認し verified_r8 に昇格（県標準保険料率＝参考値から差し替え）。旧値 医療 7.68%／33,739円／21,277円・支援 2.81%／12,285円／7,747円・介護 2.54%／12,777円／6,306円・子ども 0.28%／1,232円＋18歳以上 46円／773円 → 新値 医療 7.60%／26,000円／17,000円・支援 3.05%／9,500円／6,500円・介護 2.90%／10,000円／5,000円・子ども 0.28%／1,100円＋18歳以上 36円／700円。3方式（所得割＋均等割＋平等割）・資産割なし（第4条・第7条は削除）。条例との照合: 第3条 100分の7.60・第5条 2万6,000円・第5条の2 1万7,000円・第6条 100分の3.05・第7条の2 9,500円・第7条の3 6,500円・第8条 100分の2.90・第9条 10,000円・第9条の2 5,000円・第9条の3 100分の0.28・第9条の4 1,100円・第9条の5 36円・第9条の6 700円。限度額は第2条 67万円・26万円・17万円・3万円。軽減判定は第23条 31万円・57万円。7割軽減額は第23条第1項第1号 1万8,200円・1万1,900円・6,650円・4,550円・7,000円・3,500円・770円・26円・490円で、本則×0.7（端数切上げ）と一致。2割軽減額（第3号）も本則×0.2 と全項目一致。【条例に誤記とみられる箇所が 1 つある】5割軽減額（第2号）のうち医療分の被保険者均等割額（ア）だけが「1万円」で、本則 2万6,000円×0.5＝1万3,000円と合わない（第2号の他の 8 項目は本則×0.5 と一致）。同条の未就学児の規定は 5割軽減世帯を 6,500円＝(2万6,000円−1万3,000円)×0.5 としており、1万3,000円の減額を前提にしている。「1万円」は令和7年度以前の均等割 2万円×0.5 と同額で、改正時に残ったものとみられる。本データと計算は 5割軽減を本則×0.5（1万3,000円）で扱う。町が 5割軽減世帯に実際に減額している額は資料では確認できていない（2026-12-09 オーナー判断で、この点を記録したうえで昇格）。出典リンクは町公式サイトの「国民健康保険」（https://www.town.yoshika.lg.jp/kurashi/iryou/kokuho/kokuho.html ・Last-Modified 2025-08-22）。このページは届出・給付の案内で税率の記載は無い。税率の根拠は条例（例規集は民間ホストのため ordinanceUrls に置く）。税率が無いことを確認したもの: 町サイト「町税の種類」・広報よしか 令和8年4〜9月号・議会だより 第78号（承認第4号と議案第42号で国民健康保険税条例の改正を議決した記載のみ）・町の会議録（令和6年第4回定例会まで）・島根県国民健康保険運営協議会 2026年11月13日資料（市町村別の実税率なし）。"
   },
   "childcareLevy": {
     "rate": 0.0028,
-    "perCapita": 1232,
-    "perCapitaAdult": 46,
+    "perCapita": 1100,
+    "perCapitaAdult": 36,
     "perCapitaAdultScope": "all_ages",
-    "household": 773,
+    "household": 700,
     "cap": 30000
   }
 }
