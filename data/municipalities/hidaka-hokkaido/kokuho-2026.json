@@ -6,19 +6,19 @@
   "system": "kokuho",
   "basicDeduction": 430000,
   "rate": {
-    "medical": 0.0826,
-    "support": 0.0248,
-    "care": 0.0202
+    "medical": 0.073,
+    "support": 0.025,
+    "care": 0.016
   },
   "perCapita": {
-    "medical": 28563,
-    "support": 9164,
-    "care": 9234
+    "medical": 23000,
+    "support": 7700,
+    "care": 8300
   },
   "household": {
-    "medical": 28119,
-    "support": 9022,
-    "care": 7206
+    "medical": 29000,
+    "support": 8500,
+    "care": 8000
   },
   "caps": {
     "medical": 670000,
@@ -57,43 +57,48 @@
   "meta": {
     "schemaVersion": "2.0",
     "dataVersion": "2.1.0",
-    "status": "provisional",
+    "status": "verified",
     "lifecycle": {
       "createdAt": "2026-06-03T00:00:00.000Z",
-      "updatedAt": "2026-06-03T00:00:00.000Z",
+      "updatedAt": "2026-12-09T00:00:00.000Z",
       "validFrom": "2026-04-01",
       "validUntil": "2027-03-31",
       "expiresAt": "2027-04-30",
-      "r8Stage": "standard_r8",
-      "sourceStatus": "prefecture_standard_municipal_list",
+      "r8Stage": "verified_r8",
+      "sourceStatus": "official_rate_page",
       "sourceUrls": [
-        "https://www.pref.hokkaido.lg.jp/fs/1/3/0/1/4/1/1/2/_/03_市町村標準保険料率(市町村別一覧).pdf"
+        "https://www.town.hidaka.hokkaido.jp/life/?content=4115"
+      ],
+      "ordinanceUrls": [
+        "https://houmu.h-chosonkai.gr.jp/~reikidb/data/162/50/H418901010069/H418901010069_j.html"
       ],
       "previousYearTemplate": false,
       "r8Updated": true,
-      "verifiedAt": "",
-      "verificationLevel": "prefecture_standard_unverified",
+      "verifiedAt": "2026-12-09",
+      "verificationLevel": "official_source_checked",
       "watchUrls": [
         "https://www.town.hidaka.hokkaido.jp/life/?category=19",
-        "https://www.town.hidaka.hokkaido.jp/administration/?category=78"
+        "https://www.town.hidaka.hokkaido.jp/administration/?category=78",
+        "https://www.town.hidaka.hokkaido.jp/life/?content=4115",
+        "https://houmu.h-chosonkai.gr.jp/~reikidb/data/162/50/H418901010069/H418901010069_j.html"
       ]
     },
     "source": {
-      "type": "prefecture_standard",
-      "title": "令和8年度 北海道 市町村標準保険料率（市町村別一覧）",
-      "url": "https://www.pref.hokkaido.lg.jp/hf/kki/101133.html",
-      "publishedAt": "2026"
+      "type": "official",
+      "title": "国民健康保険税額（北海道日高町公式サイト）",
+      "url": "https://www.town.hidaka.hokkaido.jp/life/?content=4115",
+      "publishedAt": "2026-07"
     },
     "audit": {
       "verifiedBy": "civic-rule-lab",
-      "verifiedAt": "",
-      "method": "prefecture-standard-municipal-list"
+      "verifiedAt": "2026-12-09",
+      "method": "official-site-and-ordinance"
     },
     "quality": {
-      "confidenceScore": 0.6,
+      "confidenceScore": 0.9,
       "completeness": "full"
     },
-    "notes": "北海道公表の令和8年度 市町村標準保険料率（市町村別一覧）を参考値として採用。法定外繰入ゼロ前提の理論値で、日高町が実際に告示する料率とは異なる場合がある。3方式（所得割+均等割+平等割）・資産割なし。子ども・子育て支援金分は18歳以上均等割(=100円・合計1100円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。市町村告示が出たら verified_r8 へ昇格。 / 2026-09-07: 据え置き（限度額・軽減判定は確認できたが税率が非公表）。広報ひだか2026年7月号 P7「令和８年度 国民健康保険税改正のお知らせ」（https://www.town.hidaka.hokkaido.jp/administration/?content=4012 の全ページPDF）に「国民健康保険法施行令の改正に合わせ、日高町においても国民健康保険税（国保税）を改正しました。」とあり、令和8年度から「基礎（医療）分」「介護給付金分」「後期高齢者支援金分」「子ども・子育て支援金」の4区分になったこと、賦課限度額が基礎（医療）分66万円→67万円・介護17万円据え置き・後期支援26万円据え置き・子ども子育て支援金分3万円（新設）＝合計113万円になったこと、軽減判定が5割「43万円＋31万円×被保険者数＋10万円×（給与所得者の数－1）」・2割「43万円＋57万円×被保険者数＋10万円×（給与所得者の数－1）」に改正されたことを確認した。これらは JSON の caps・reduction.standards と一致する。ただし所得割率・均等割額・平等割額の実額はこの記事にも町サイトの税金カテゴリ（https://www.town.hidaka.hokkaido.jp/life/?category=19 全3ページを確認）にも掲載が無く、13値を突合できないため県標準の理論値を据え置いた。例規集は未確認。"
+    "notes": "北海道公表の令和8年度 市町村標準保険料率（市町村別一覧）を参考値として採用。法定外繰入ゼロ前提の理論値で、日高町が実際に告示する料率とは異なる場合がある。3方式（所得割+均等割+平等割）・資産割なし。子ども・子育て支援金分は18歳以上均等割(=100円・合計1100円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。市町村告示が出たら verified_r8 へ昇格。 / 2026-09-07: 据え置き（限度額・軽減判定は確認できたが税率が非公表）。広報ひだか2026年7月号 P7「令和８年度 国民健康保険税改正のお知らせ」（https://www.town.hidaka.hokkaido.jp/administration/?content=4012 の全ページPDF）に「国民健康保険法施行令の改正に合わせ、日高町においても国民健康保険税（国保税）を改正しました。」とあり、令和8年度から「基礎（医療）分」「介護給付金分」「後期高齢者支援金分」「子ども・子育て支援金」の4区分になったこと、賦課限度額が基礎（医療）分66万円→67万円・介護17万円据え置き・後期支援26万円据え置き・子ども子育て支援金分3万円（新設）＝合計113万円になったこと、軽減判定が5割「43万円＋31万円×被保険者数＋10万円×（給与所得者の数－1）」・2割「43万円＋57万円×被保険者数＋10万円×（給与所得者の数－1）」に改正されたことを確認した。これらは JSON の caps・reduction.standards と一致する。ただし所得割率・均等割額・平等割額の実額はこの記事にも町サイトの税金カテゴリ（https://www.town.hidaka.hokkaido.jp/life/?category=19 全3ページを確認）にも掲載が無く、13値を突合できないため県標準の理論値を据え置いた。例規集は未確認。 / 2026-12-09: 日高町公式サイト「国民健康保険税額」（https://www.town.hidaka.hokkaido.jp/life/?content=4115 ・更新日 2026年07月27日）の「日高町の国民健康保険税 税率」表（画像・Last-Modified 2026-07-27）と、日高町国民健康保険税条例（北海道町村会 例規集データベース https://houmu.h-chosonkai.gr.jp/~reikidb/data/162/50/H418901010069/H418901010069_j.html ・附則 令和8年5月11日条例第8号「公布の日から施行し…令和8年4月1日から適用する」「令和8年度以後の年度分の国民健康保険税について適用」）の両方で令和8年度の実税率を確認し verified_r8 に昇格（北海道の市町村標準保険料率＝参考値から差し替え）。旧値 医療 8.26%／28,563円／28,119円・支援 2.48%／9,164円／9,022円・介護 2.02%／9,234円／7,206円 → 新値 医療 7.3%／23,000円／29,000円・支援 2.5%／7,700円／8,500円・介護 1.6%／8,300円／8,000円。子ども分は 0.29%／均等割 1,000円＋18歳以上 100円／平等割 1,000円で、値の変更なし。町のページの表: 医療給付費分 7.30%・23,000円・29,000円・限度額 670,000円／後期高齢者支援金分 2.50%・7,700円・8,500円・260,000円／介護納付金分 1.60%・8,300円・8,000円・170,000円／子ども・子育て支援金分 0.29%・1,100円・1,000円・30,000円。子ども分の均等割 1,100円は、条例 第9条の4 の 1,000円と 第9条の5 の18歳以上被保険者均等割額 100円の合計（同ページは「「子ども・子育て支援金分」は18歳以上の被保険者について算定されます。」と書く）。条例との照合: 第3条 100分の7.3・第4条 23,000円・第5条 29,000円・第6条 100分の2.5・第7条 7,700円・第7条の2 8,500円・第8条 100分の1.6・第9条 8,300円・第9条の2 8,000円・第9条の3 100分の0.29・第9条の4 1,000円・第9条の5 100円・第9条の6 1,000円。限度額は第2条 67万円・26万円・17万円・3万円。軽減判定は第23条 31万円・57万円（町のページ「低所得世帯に対する保険税の減額」 https://www.town.hidaka.hokkaido.jp/life/?content=4164 も同じ）。7割軽減額は第23条第1項第1号 16,100円・20,300円・5,390円・5,950円・5,810円・5,600円・700円・70円・700円で、本則×0.7 と全項目一致（5割・2割も本則×0.5・×0.2 と一致）。資産割なし（第2条は各区分とも所得割額・被保険者均等割額・世帯別平等割額の合算額）。"
   },
   "childcareLevy": {
     "rate": 0.0029,
