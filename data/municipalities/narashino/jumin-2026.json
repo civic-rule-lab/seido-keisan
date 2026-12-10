@@ -1,0 +1,20 @@
+{
+  "cityCode": "12216",
+  "citySlug": "narashino",
+  "cityName": "習志野市",
+  "prefSlug": "chiba",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.narashino.lg.jp/kurashi/zeikin/kojinnoshikenminzei/keisanhoho/h24.html",
+    "pageTitle": "計算方法（令和6年度分以降）｜習志野市",
+    "retrievedAt": "2026-12-11"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。千葉県は上乗せなし）を市の公式ページで確認。"
+}

@@ -1,0 +1,20 @@
+{
+  "cityCode": "12322",
+  "citySlug": "shisui",
+  "cityName": "酒々井町",
+  "prefSlug": "chiba",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.town.shisui.chiba.jp/docs/2021112500033/",
+    "pageTitle": "個人町民税・県民税の税額の計算について｜酒々井町",
+    "retrievedAt": "2026-12-11"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。千葉県は上乗せなし）を町の公式ページで確認。"
+}
