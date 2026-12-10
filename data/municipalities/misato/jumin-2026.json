@@ -1,0 +1,20 @@
+{
+  "cityCode": "11237",
+  "citySlug": "misato",
+  "cityName": "三郷市",
+  "prefSlug": "saitama",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.misato.lg.jp/kurashi_tetsuzuki/zei/shi_kemminzei/13368.html",
+    "pageTitle": "個人住民税に関するよくある質問｜三郷市",
+    "retrievedAt": "2026-12-10"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。埼玉県は上乗せなし）を市の公式ページで確認。"
+}

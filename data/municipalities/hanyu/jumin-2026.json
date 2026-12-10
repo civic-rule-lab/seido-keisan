@@ -1,0 +1,20 @@
+{
+  "cityCode": "11216",
+  "citySlug": "hanyu",
+  "cityName": "羽生市",
+  "prefSlug": "saitama",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.hanyu.lg.jp/docs/2014030500049/",
+    "pageTitle": "個人市民税・県民税の申告及び課税｜羽生市",
+    "retrievedAt": "2026-12-10"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。埼玉県は上乗せなし）を市の公式ページで確認。均等割の内訳は、ページ本文の市民税 3,000円・県民税 1,000円と、令和6年度から市県民税の均等割 4,000円という記載による。"
+}

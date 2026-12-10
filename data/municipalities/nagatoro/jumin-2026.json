@@ -1,0 +1,20 @@
+{
+  "cityCode": "11363",
+  "citySlug": "nagatoro",
+  "cityName": "長瀞町",
+  "prefSlug": "saitama",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.town.nagatoro.saitama.jp/procedures/%E4%BD%8F%E6%B0%91%E7%A8%8E%EF%BC%88%E5%80%8B%E4%BA%BA%E7%94%BA%E6%B0%91%E7%A8%8E%E3%83%BB%E7%9C%8C%E6%B0%91%E7%A8%8E%EF%BC%89/",
+    "pageTitle": "住民税（個人町民税・県民税）｜長瀞町",
+    "retrievedAt": "2026-12-10"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。埼玉県は上乗せなし）を町の公式ページで確認。"
+}

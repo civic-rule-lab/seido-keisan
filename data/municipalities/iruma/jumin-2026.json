@@ -1,0 +1,20 @@
+{
+  "cityCode": "11225",
+  "citySlug": "iruma",
+  "cityName": "入間市",
+  "prefSlug": "saitama",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.iruma.saitama.jp/kurashi/zeikin/shiminkenminzei/8/5960.html",
+    "pageTitle": "市民税・県民税の計算のしかた｜入間市",
+    "retrievedAt": "2026-12-10"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。埼玉県は上乗せなし）を市の公式ページで確認。"
+}
