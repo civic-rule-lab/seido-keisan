@@ -6,19 +6,19 @@
   "system": "kokuho",
   "basicDeduction": 430000,
   "rate": {
-    "medical": 0.0572,
-    "support": 0.0276,
-    "care": 0.0221
+    "medical": 0.0567,
+    "support": 0.0261,
+    "care": 0.0234
   },
   "perCapita": {
-    "medical": 25385,
-    "support": 12246,
-    "care": 11523
+    "medical": 24200,
+    "support": 11000,
+    "care": 12100
   },
   "household": {
-    "medical": 16593,
-    "support": 8005,
-    "care": 5683
+    "medical": 16600,
+    "support": 7600,
+    "care": 6200
   },
   "caps": {
     "medical": 670000,
@@ -57,49 +57,51 @@
   "meta": {
     "schemaVersion": "2.0",
     "dataVersion": "2.1.0",
-    "status": "provisional",
+    "status": "verified",
     "lifecycle": {
       "createdAt": "2026-04-08T01:03:22.830Z",
-      "updatedAt": "2026-06-03T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z",
       "validFrom": "2026-04-01",
       "validUntil": "2027-03-31",
       "expiresAt": "2027-04-30",
-      "r8Stage": "standard_r8",
-      "sourceStatus": "prefecture_standard_municipal_list",
+      "r8Stage": "verified_r8",
+      "sourceStatus": "official_rate_pdf",
       "sourceUrls": [
-        "https://www.pref.fukushima.lg.jp/uploaded/attachment/731236.pdf"
+        "https://www.town.hanawa.fukushima.jp/data/doc/1782715415_doc_11_0.pdf"
       ],
       "previousYearTemplate": false,
       "r8Updated": true,
-      "verifiedAt": "",
-      "verificationLevel": "prefecture_standard_unverified",
+      "verifiedAt": "2026-12-10",
+      "verificationLevel": "official_source_checked",
       "watchUrls": [
+        "https://www.town.hanawa.fukushima.jp/page/page002544.html",
+        "https://www.town.hanawa.fukushima.jp/page/page001122.html",
         "https://www1.g-reiki.net/town.hanawa.fukushima/reiki_honbun/c566RG00000668.html"
       ]
     },
     "source": {
-      "type": "prefecture_standard",
-      "title": "令和8年度 福島県 市町村標準保険料率",
-      "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/731236.pdf",
+      "type": "official",
+      "title": "広報はなわ 2026年7月号「国民健康保険税の税率が改正されました」（塙町）",
+      "url": "https://www.town.hanawa.fukushima.jp/data/doc/1782715415_doc_11_0.pdf",
       "publishedAt": "2026"
     },
     "audit": {
       "verifiedBy": "civic-rule-lab",
-      "verifiedAt": "",
-      "method": "prefecture-standard-municipal-list"
+      "verifiedAt": "2026-12-10",
+      "method": "official-pdf"
     },
     "quality": {
-      "confidenceScore": 0.6,
+      "confidenceScore": 0.9,
       "completeness": "full"
     },
-    "notes": "福島県公表の令和8年度 市町村標準保険料率を参考値として採用。法定外繰入ゼロ前提の理論値で塙町の実告示と異なる場合あり。3方式・資産割なし。子ども子育て分は18歳以上均等割(=67円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。市告示後 verified_r8 昇格。"
+    "notes": "福島県公表の令和8年度 市町村標準保険料率を参考値として採用。法定外繰入ゼロ前提の理論値で塙町の実告示と異なる場合あり。3方式・資産割なし。子ども子育て分は18歳以上均等割(=67円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。市告示後 verified_r8 昇格。 / 2026-12-10: 町の広報で令和8年度の実税率を確認し、県標準料率（参考値）から差し替えて verified_r8 に昇格。出典は 広報はなわ 2026年7月号 12〜13ページ「国民健康保険税の税率が改正されました」の「表1 国民健康保険の税率改正内容」（https://www.town.hanawa.fukushima.jp/data/doc/1782715415_doc_11_0.pdf ・7月号の分冊「P8-13」・画像PDFのため目視で読取り）。改正後（令和8年度）: 医療分 所得割 5.67%・均等割 24,200円・平等割 16,600円・限度額 670,000円／後期高齢者支援金分 2.61%・11,000円・7,600円・260,000円／介護納付金分 2.34%・12,100円・6,200円・170,000円／子ども・子育て支援納付金分 所得割 0.30%・均等割 1,200円・18歳以上均等割額 100円・平等割 900円・限度額 30,000円。限度額合計 1,130,000円。3方式・資産割の行なし。軽減判定は同ページ「表2」で 43万円・31万円・57万円。検算: 同じ表の「改正前 令和7年度」列（5.54%・22,900円・16,300円／2.52%・10,200円・7,300円／2.30%・11,600円・6,000円・限度額 66万・26万・17万）は、例規集の塙町国民健康保険税条例（https://www1.g-reiki.net/town.hanawa.fukushima/reiki_honbun/c566RG00000668.html ・最終改正 令和7年6月13日条例第10号）の本則と全項目一致。増減欄も改正後−改正前と一致。条例について: 例規集の条例は令和7年度のままで、令和8年度の改正（子ども分の条・限度額 67万円）は 2026-12-10 時点で未収録。このため条例本文での確認はしておらず、軽減額（7割・5割・2割）の条文との検算もできていない。収録されたら照合する。町公式ページ（https://www.town.hanawa.fukushima.jp/page/page002544.html ・更新日 2026年7月15日）は子ども分の創設を説明するが税率は載せていない（「今年度の国保税按分率につきましては、7月中旬に発送予定の納税通知書をご確認ください」）。"
   },
   "childcareLevy": {
     "rate": 0.003,
-    "perCapita": 1352,
-    "perCapitaAdult": 67,
+    "perCapita": 1200,
+    "perCapitaAdult": 100,
     "perCapitaAdultScope": "all_ages",
-    "household": 867,
+    "household": 900,
     "cap": 30000
   }
 }
