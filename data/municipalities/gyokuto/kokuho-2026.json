@@ -6,18 +6,18 @@
   "system": "kokuho",
   "basicDeduction": 430000,
   "rate": {
-    "medical": 0.0739,
-    "support": 0.0207,
+    "medical": 0.0759,
+    "support": 0.0318,
     "care": 0.0276
   },
   "perCapita": {
-    "medical": 26777,
-    "support": 7538,
-    "care": 18087
+    "medical": 26200,
+    "support": 10900,
+    "care": 18000
   },
   "household": {
-    "medical": 17716,
-    "support": 4987,
+    "medical": 18100,
+    "support": 7500,
     "care": 0
   },
   "caps": {
@@ -57,46 +57,48 @@
   "meta": {
     "schemaVersion": "2.0",
     "dataVersion": "2.1.0",
-    "status": "provisional",
+    "status": "verified",
     "lifecycle": {
       "createdAt": "2026-04-08T01:03:23.012Z",
-      "updatedAt": "2026-06-03T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z",
       "validFrom": "2026-04-01",
       "validUntil": "2027-03-31",
       "expiresAt": "2027-04-30",
-      "r8Stage": "standard_r8",
-      "sourceStatus": "prefecture_standard_municipal_list",
+      "r8Stage": "verified_r8",
+      "sourceStatus": "official_rate_page",
       "sourceUrls": [
-        "https://www.pref.kumamoto.jp/soshiki/43/262736.html"
+        "https://www.town.gyokuto.kumamoto.jp/kiji003260/index.html"
       ],
       "previousYearTemplate": false,
       "r8Updated": true,
-      "verifiedAt": "",
-      "verificationLevel": "prefecture_standard_unverified",
+      "verifiedAt": "2026-12-10",
+      "verificationLevel": "official_source_checked",
       "watchUrls": [
-        "https://www.town.gyokuto.kumamoto.jp/list00387.html"
+        "https://www.town.gyokuto.kumamoto.jp/list00387.html",
+        "https://www.town.gyokuto.kumamoto.jp/kiji003260/index.html",
+        "https://www.town.gyokuto.kumamoto.jp/reiki/reiki_honbun/q425RG00000112.html"
       ]
     },
     "source": {
-      "type": "prefecture_standard",
-      "title": "令和8年度 熊本県 市町村標準保険料率",
-      "url": "https://www.pref.kumamoto.jp/soshiki/43/262736.html",
+      "type": "official",
+      "title": "国民健康保険税（玉東町）",
+      "url": "https://www.town.gyokuto.kumamoto.jp/kiji003260/index.html",
       "publishedAt": "2026"
     },
     "audit": {
       "verifiedBy": "civic-rule-lab",
-      "verifiedAt": "",
-      "method": "prefecture-standard-municipal-list"
+      "verifiedAt": "2026-12-10",
+      "method": "official-site"
     },
     "quality": {
-      "confidenceScore": 0.6,
+      "confidenceScore": 0.9,
       "completeness": "full"
     },
-    "notes": "熊本県公表の令和8年度 市町村標準保険料率を参考値として採用。法定外繰入ゼロ前提の理論値で玉東町の実告示と異なる場合あり。3方式・資産割なし。子ども子育て分は18歳以上均等割(=107円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。市告示後 verified_r8 昇格。 / 2026-10-18: watchUrls を追加（町公式「国民健康保険税」ページ）。r8-watch の判定を見て昇格に着手する。"
+    "notes": "熊本県公表の令和8年度 市町村標準保険料率を参考値として採用。法定外繰入ゼロ前提の理論値で玉東町の実告示と異なる場合あり。3方式・資産割なし。子ども子育て分は18歳以上均等割(=107円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。市告示後 verified_r8 昇格。 / 2026-10-18: watchUrls を追加（町公式「国民健康保険税」ページ）。r8-watch の判定を見て昇格に着手する。 / 2026-12-10: 町公式ページで令和8年度の実税率を確認し、県標準料率（参考値）から差し替えて verified_r8 に昇格。出典は 玉東町「国民健康保険税」（https://www.town.gyokuto.kumamoto.jp/kiji003260/index.html ・最終更新日 2026年7月29日）の「保険税率」の表。表の値: 医療分 所得割 7.59%・均等割 26,200円・平等割 18,100円・課税限度額 670,000円／後期分 3.18%・10,900円・7,500円・260,000円／介護分 2.76%・18,000円・0円・170,000円／子ども分 所得割 0.28%・均等割「1,519円（18歳未満は1,412円）」・平等割 0円・課税限度額 30,000円。子ども分の均等割は 1,412円を基本額、18歳以上はこれに 107円を加えた 1,519円と読み、perCapita 1412・perCapitaAdult 107 とした（18歳未満は全額軽減のため負担は 0円）。介護分と子ども分は平等割なし。3方式・資産割なし。軽減判定は同ページで 43万円・31万円・57万円。表に年度の表記は無いが、子ども分の列・課税限度額 670,000円・軽減判定 31万円/57万円があることと更新日から令和8年度の内容と判断した。医療分・後期分・介護分の税率は令和7年度から据え置き（例規集の玉東町国民健康保険税条例 https://www.town.gyokuto.kumamoto.jp/reiki/reiki_honbun/q425RG00000112.html ・最終改正 令和7年3月31日条例第16号の 100分の7.59・100分の3.18・100分の2.76 および 7割軽減額 18,340円・12,670円・7,630円・5,250円・12,600円＝本則×0.7 と整合）。条例について: 例規集（内容現在 令和8年3月26日）は令和7年度のままで、子ども分の条・限度額 67万円は未収録。このため子ども分は条文で確認できておらず、子ども分の軽減額の検算もしていない。収録されたら照合する。"
   },
   "childcareLevy": {
     "rate": 0.0028,
-    "perCapita": 1411,
+    "perCapita": 1412,
     "perCapitaAdult": 107,
     "perCapitaAdultScope": "all_ages",
     "household": 0,
