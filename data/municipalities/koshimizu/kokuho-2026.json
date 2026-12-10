@@ -6,19 +6,19 @@
   "system": "kokuho",
   "basicDeduction": 430000,
   "rate": {
-    "medical": 0.0837,
-    "support": 0.0254,
-    "care": 0.0204
+    "medical": 0.0781,
+    "support": 0.0231,
+    "care": 0.0231
   },
   "perCapita": {
-    "medical": 28947,
-    "support": 9382,
-    "care": 9318
+    "medical": 28100,
+    "support": 8700,
+    "care": 8900
   },
   "household": {
-    "medical": 28497,
-    "support": 9236,
-    "care": 7271
+    "medical": 26900,
+    "support": 9100,
+    "care": 6800
   },
   "caps": {
     "medical": 670000,
@@ -57,49 +57,53 @@
   "meta": {
     "schemaVersion": "2.0",
     "dataVersion": "2.1.0",
-    "status": "provisional",
+    "status": "verified",
     "lifecycle": {
       "createdAt": "2026-04-08T01:03:22.254Z",
-      "updatedAt": "2026-06-03T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z",
       "validFrom": "2026-04-01",
       "validUntil": "2027-03-31",
       "expiresAt": "2027-04-30",
-      "r8Stage": "standard_r8",
-      "sourceStatus": "prefecture_standard_municipal_list",
+      "r8Stage": "verified_r8",
+      "sourceStatus": "official_rate_pdf",
       "sourceUrls": [
-        "https://www.pref.hokkaido.lg.jp/fs/1/3/0/1/4/1/1/2/_/03_市町村標準保険料率(市町村別一覧).pdf"
+        "https://www.town.koshimizu.hokkaido.jp/kouhou/pdf/2819_18303836.pdf"
+      ],
+      "ordinanceUrls": [
+        "https://houmu.h-chosonkai.gr.jp/~reikidb/data/76/57/H334901010004/H334901010004_j.html"
       ],
       "previousYearTemplate": false,
       "r8Updated": true,
-      "verifiedAt": "",
-      "verificationLevel": "prefecture_standard_unverified",
+      "verifiedAt": "2026-12-10",
+      "verificationLevel": "official_source_checked",
       "watchUrls": [
         "https://www.town.koshimizu.hokkaido.jp/hotnews/category/458.html",
         "https://www.town.koshimizu.hokkaido.jp/hotnews/category/141.html",
-        "https://www.town.koshimizu.hokkaido.jp/kouhou/"
+        "https://www.town.koshimizu.hokkaido.jp/kouhou/",
+        "https://houmu.h-chosonkai.gr.jp/~reikidb/data/76/57/H334901010004/H334901010004_j.html"
       ]
     },
     "source": {
-      "type": "prefecture_standard",
-      "title": "令和8年度 北海道 市町村標準保険料率（市町村別一覧）",
-      "url": "https://www.pref.hokkaido.lg.jp/hf/kki/101133.html",
+      "type": "official",
+      "title": "広報こしみず 2026年7月号「国民健康保険料のお知らせ」（小清水町）",
+      "url": "https://www.town.koshimizu.hokkaido.jp/kouhou/pdf/2819_18303836.pdf",
       "publishedAt": "2026"
     },
     "audit": {
       "verifiedBy": "civic-rule-lab",
-      "verifiedAt": "",
-      "method": "prefecture-standard-municipal-list"
+      "verifiedAt": "2026-12-10",
+      "method": "official-pdf"
     },
     "quality": {
-      "confidenceScore": 0.6,
+      "confidenceScore": 0.95,
       "completeness": "full"
     },
-    "notes": "北海道公表の令和8年度 市町村標準保険料率（市町村別一覧）を参考値として採用。法定外繰入ゼロ前提の理論値で、小清水町が実際に告示する料率とは異なる場合がある。3方式（所得割+均等割+平等割）・資産割なし。子ども・子育て支援金分は18歳以上均等割(=200円・合計1100円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。市町村告示が出たら verified_r8 へ昇格。 / 2026-09-07 調査（昇格せず）: 小清水町公式サイト（https://www.town.koshimizu.hokkaido.jp/ ・CDN は Imperva）に令和8年度の国保税率一覧が見つからなかった。①サイトマップ /hotnews/sitemap/ の全リンクを機械走査したところ、「国民健康保険」カテゴリ（/hotnews/category/458.html）に載るのは「マイナンバーカードと保険証が一体化されました」「国保の届け出（加入・脱退など）」「国保の給付制度（療養費など）」の3本のみで、料率ページが無い。②税のカテゴリ（町税等の納税方法 /hotnews/category/141.html 配下）も町道民税・固定資産税・軽自動車税・その他の税で、国民健康保険税の税率記事は存在しない。③広報こしみず 2026年7月号に「国民健康保険料のお知らせ／子ども・子育て支援納付金の徴収が始まります」という記事がある（PDF: https://www.town.koshimizu.hokkaido.jp/kouhou/pdf/2819_18303836.pdf ・Last-Modified: Fri, 10 Jul 2026 05:17:52 GMT・1,595,018 bytes）。ただしこの PDF はテキスト層を持たない画像 PDF で、pdftotext -layout の出力が1バイト（空）となり料率を機械的に読み取れなかった。OCR が必要（未確認）。／ したがって医療・後期・介護・子ども分は道の令和8年度市町村標準保険料率のまま据え置き、standard_r8 を維持する。資産割の有無も令和8年度の一次資料で確認できていない（未確認）。次回は上記 PDF を OCR するか、例規集（http://houmu.h-chosonkai.gr.jp/~reikidb/index.php?choson_no=76 ）の国民健康保険税条例を当たること。"
+    "notes": "北海道公表の令和8年度 市町村標準保険料率（市町村別一覧）を参考値として採用。法定外繰入ゼロ前提の理論値で、小清水町が実際に告示する料率とは異なる場合がある。3方式（所得割+均等割+平等割）・資産割なし。子ども・子育て支援金分は18歳以上均等割(=200円・合計1100円)を perCapitaAdult として計上（18歳以上=base+加算）・新スキーマ統一。市町村告示が出たら verified_r8 へ昇格。 / 2026-09-07 調査（昇格せず）: 小清水町公式サイト（https://www.town.koshimizu.hokkaido.jp/ ・CDN は Imperva）に令和8年度の国保税率一覧が見つからなかった。①サイトマップ /hotnews/sitemap/ の全リンクを機械走査したところ、「国民健康保険」カテゴリ（/hotnews/category/458.html）に載るのは「マイナンバーカードと保険証が一体化されました」「国保の届け出（加入・脱退など）」「国保の給付制度（療養費など）」の3本のみで、料率ページが無い。②税のカテゴリ（町税等の納税方法 /hotnews/category/141.html 配下）も町道民税・固定資産税・軽自動車税・その他の税で、国民健康保険税の税率記事は存在しない。③広報こしみず 2026年7月号に「国民健康保険料のお知らせ／子ども・子育て支援納付金の徴収が始まります」という記事がある（PDF: https://www.town.koshimizu.hokkaido.jp/kouhou/pdf/2819_18303836.pdf ・Last-Modified: Fri, 10 Jul 2026 05:17:52 GMT・1,595,018 bytes）。ただしこの PDF はテキスト層を持たない画像 PDF で、pdftotext -layout の出力が1バイト（空）となり料率を機械的に読み取れなかった。OCR が必要（未確認）。／ したがって医療・後期・介護・子ども分は道の令和8年度市町村標準保険料率のまま据え置き、standard_r8 を維持する。資産割の有無も令和8年度の一次資料で確認できていない（未確認）。次回は上記 PDF を OCR するか、例規集（http://houmu.h-chosonkai.gr.jp/~reikidb/index.php?choson_no=76 ）の国民健康保険税条例を当たること。 / 2026-12-10: 広報こしみず 2026年7月号 16ページ「国民健康保険料のお知らせ」（https://www.town.koshimizu.hokkaido.jp/kouhou/pdf/2819_18303836.pdf ・Last-Modified 2026-07-10・画像 PDF のためページを画像化して目視で読んだ）の料率表「小清水町の令和8年度の国民健康保険料率をお知らせします。」で令和8年度の実料率を確認し verified_r8 に昇格（北海道の市町村標準保険料率＝参考値から差し替え）。旧値 医療 8.37%／28,947円／28,497円・支援 2.54%／9,382円／9,236円・介護 2.04%／9,318円／7,271円・子ども分 均等割 900円＋18歳以上 200円 → 新値 医療 7.81%／28,100円／26,900円・支援 2.31%／8,700円／9,100円・介護 2.31%／8,900円／6,800円・子ども分 0.29%／均等割 1,000円＋18歳以上 100円／平等割 1,000円。検算: 同表の令和7年度の列（医療 7.78%／27,400円／28,800円・支援 2.40%／9,300円／9,300円・介護 2.88%／9,900円／6,900円）は本リポの令和7年度データ（北海道の令和7年度 賦課状況調査）と全項目一致し、差額の列（+0.03%・+700円・−1,900円・−0.09%・−600円・−200円・−0.57%・−1,000円・−100円）も令和8年度−令和7年度と全項目一致。同号 17ページの囲みは子ども分を「所得割率 0.29% 均等割額 1,100円、平等割額 1,000円」と書き、表の 均等割額 1,000円＋均等割額(18歳以上) 100円 の合計と一致するため perCapita 1000・perCapitaAdult 100（18歳以上=base+加算）とした。小清水町は保険料方式で、小清水町国民健康保険条例（https://houmu.h-chosonkai.gr.jp/~reikidb/data/76/57/H334901010004/H334901010004_j.html ・附則 令和8年6月16日条例第17号「令和8年度分の保険料から適用」）は料率を賦課総額の按分（第17条 所得割 100分の68.82 等）で定め、町長が決定して告示する（同条第3項）ため、条例本文に料率の実数は無い。限度額は同条例 第17条の6 67万円・第17条の6の12 26万円・第17条の12 17万円・第17条の17 3万円で確認。軽減判定は広報の「43万円+10万円×(給与所得者等の数−1)+31万円×被保険者数」「…+57万円×被保険者数」と条例の 31万円・57万円が一致。資産割: 第17条第1項第2号は「削除」で、広報の表にも資産割の行は無い（3方式）。広報は「18歳未満被保険者がいる場合は、その被保険者に対する均等割額を全額軽減します。」と記載。"
   },
   "childcareLevy": {
     "rate": 0.0029,
-    "perCapita": 900,
-    "perCapitaAdult": 200,
+    "perCapita": 1000,
+    "perCapitaAdult": 100,
     "perCapitaAdultScope": "all_ages",
     "household": 1000,
     "cap": 30000
