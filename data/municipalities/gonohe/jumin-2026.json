@@ -1,0 +1,20 @@
+{
+  "cityCode": "02442",
+  "citySlug": "gonohe",
+  "cityName": "五戸町",
+  "prefSlug": "aomori",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.town.gonohe.aomori.jp/kurashi/zeimu/jyuminzei.html",
+    "pageTitle": "個人住民税について｜五戸町",
+    "retrievedAt": "2026-12-11"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。青森県は上乗せなし）を町の公式ページで確認。"
+}
