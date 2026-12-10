@@ -1,0 +1,20 @@
+{
+  "cityCode": "13421",
+  "citySlug": "ogasawara",
+  "cityName": "小笠原村",
+  "prefSlug": "tokyo",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.vill.ogasawara.tokyo.jp/zaisei/%E5%80%8B%E4%BA%BA%E3%81%AE%E4%BD%8F%E6%B0%91%E7%A8%8E%EF%BC%88%E6%9D%91%E6%B0%91%E7%A8%8E%E3%83%BB%E9%83%BD%E6%B0%91%E7%A8%8E%EF%BC%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
+    "pageTitle": "個人の住民税（村民税・都民税）について｜小笠原村",
+    "retrievedAt": "2026-12-10"
+  },
+  "notes": "村民税 6%・均等割 3,000円、都民税 4%・均等割 1,000円（令和6年度から。東京都は上乗せなし）を村の公式ページで確認。"
+}

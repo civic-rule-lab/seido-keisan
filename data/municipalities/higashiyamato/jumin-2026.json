@@ -1,0 +1,20 @@
+{
+  "cityCode": "13220",
+  "citySlug": "higashiyamato",
+  "cityName": "東大和市",
+  "prefSlug": "tokyo",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.higashiyamato.lg.jp/kurashi/zei/1001720/1011860.html",
+    "pageTitle": "市民税・都民税計算のしかた（令和8年度版）｜東大和市",
+    "retrievedAt": "2026-12-10"
+  },
+  "notes": "市民税 6%・均等割 3,000円、都民税 4%・均等割 1,000円（令和6年度から。東京都は上乗せなし）を市の公式ページで確認。税率と均等割は、このページに掲載の PDF「市民税・都民税計算のしかた（令和8年度版）」に記載。"
+}

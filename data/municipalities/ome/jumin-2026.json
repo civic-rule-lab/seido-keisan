@@ -1,0 +1,20 @@
+{
+  "cityCode": "13205",
+  "citySlug": "ome",
+  "cityName": "青梅市",
+  "prefSlug": "tokyo",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.ome.tokyo.jp/soshiki/19/10785.html",
+    "pageTitle": "個人市民税｜青梅市",
+    "retrievedAt": "2026-12-10"
+  },
+  "notes": "市民税 6%・均等割 3,000円、都民税 4%・均等割 1,000円（令和6年度から。東京都は上乗せなし）を市の公式ページで確認。"
+}
