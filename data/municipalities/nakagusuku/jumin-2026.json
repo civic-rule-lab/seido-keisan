@@ -1,0 +1,20 @@
+{
+  "cityCode": "47328",
+  "citySlug": "nakagusuku",
+  "cityName": "中城村",
+  "prefSlug": "okinawa",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.vill.nakagusuku.okinawa.jp/kurashi/zeikin/kojinjuminzei/",
+    "pageTitle": "個人住民税について｜中城村",
+    "retrievedAt": "2026-12-11"
+  },
+  "notes": "村民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。沖縄県は上乗せなし）を村の公式ページで確認。"
+}

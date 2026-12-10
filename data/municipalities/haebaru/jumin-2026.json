@@ -1,0 +1,20 @@
+{
+  "cityCode": "47350",
+  "citySlug": "haebaru",
+  "cityName": "南風原町",
+  "prefSlug": "okinawa",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.town.haebaru.lg.jp/soshiki/6/14075.html",
+    "pageTitle": "個人町民税・県民税（住民税）について｜南風原町",
+    "retrievedAt": "2026-12-11"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。沖縄県は上乗せなし）を町の公式ページで確認。"
+}
