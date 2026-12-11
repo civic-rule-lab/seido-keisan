@@ -1,0 +1,20 @@
+{
+  "cityCode": "36204",
+  "citySlug": "anantokushima",
+  "cityName": "阿南市",
+  "prefSlug": "tokushima",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.anan.tokushima.jp/docs/2018102300018/",
+    "pageTitle": "市民税係｜阿南市",
+    "retrievedAt": "2026-12-11"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。徳島県は上乗せなし）を市の公式ページで確認。"
+}
