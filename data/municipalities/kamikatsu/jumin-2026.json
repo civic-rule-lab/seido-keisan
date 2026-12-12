@@ -1,0 +1,20 @@
+{
+  "cityCode": "36302",
+  "citySlug": "kamikatsu",
+  "cityName": "上勝町",
+  "prefSlug": "tokushima",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.kamikatsu.jp/docs/2011011800228/",
+    "pageTitle": "個人町県民税｜上勝町",
+    "retrievedAt": "2026-12-11"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（令和6年度から。徳島県は上乗せなし）を町の公式ページで確認。"
+}
