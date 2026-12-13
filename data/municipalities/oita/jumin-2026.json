@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.oita.jp/soshiki/16210/sikumi2013.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.oita.oita.jp/o035/kurashi/zekin/1016789103503.html",
+    "pageTitle": "市民税・県民税・森林環境税の税額｜大分市",
+    "retrievedAt": "2026-12-13"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（大分県のおおいた森づくり税の上乗せ 500円を含む）を市の公式ページで確認。所得割の税率（市民税 6%・県民税 4%）は同市の「所得割額の計算」のページで確認。県の上乗せの額は、大分県の公式ページ「個人県民税」「おおいた森づくり税のしくみ」でも確認。"
 }

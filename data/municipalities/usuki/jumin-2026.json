@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.oita.jp/soshiki/16210/sikumi2013.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.usuki.oita.jp/docs/2014020501346/",
+    "pageTitle": "市県民税の徴収方法および計算方法｜臼杵市",
+    "retrievedAt": "2026-12-13"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（大分県のおおいた森づくり税の上乗せ 500円を含む）を市の公式ページで確認。均等割の額（令和6年度 市民税 3,000円・県民税 1,500円）は同市の「令和8年度から適用される市・県民税の主な改正／過去の改正」のページで確認。県の上乗せの額は、大分県の公式ページ「個人県民税」「おおいた森づくり税のしくみ」でも確認。"
 }
