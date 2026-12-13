@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.toyama.jp/1107/kurashi/seikatsu/zeikin/kenzei/m01-00/m01-01.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.nanto.toyama.jp/kurashi-tetsuzuki/zeikin/4/3086.html",
+    "pageTitle": "個人市県民税(住民税)とは?｜南砺市",
+    "retrievedAt": "2026-12-13"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（富山県の水と緑の森づくり税の上乗せ 500円を含む。令和8年度まで）を市の公式ページで確認。県の上乗せの額と期間は、富山県の公式ページ「個人の県民税」「水と緑の森づくり税」でも確認。"
 }
