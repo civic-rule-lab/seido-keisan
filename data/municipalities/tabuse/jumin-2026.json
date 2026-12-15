@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.yamaguchi.lg.jp/soshiki/5/12482.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.town.tabuse.lg.jp/soshiki/4/9005.html",
+    "pageTitle": "個人住民税について｜田布施町",
+    "retrievedAt": "2026-12-13"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（山口県のやまぐち森林づくり県民税の上乗せ 500円を含む。令和11年度まで）を町の公式ページで確認。県の上乗せの額と期間は、山口県の公式ページ「個人の県民税について」「やまぐち森林づくり県民税の概要」でも確認。"
 }
