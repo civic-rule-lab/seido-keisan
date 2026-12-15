@@ -3445,6 +3445,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/saitama/kawaguchi/hoiku/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/saitama/gyoda/jumin/income.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>yearly</changefreq>
