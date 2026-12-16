@@ -1,0 +1,168 @@
+{
+  "slug": "matsuyama",
+  "citySlug": "matsuyama",
+  "cityCode": "38201",
+  "cityName": "松山市",
+  "pref": "ehime",
+  "prefSlug": "ehime",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "松山市 3号認定子どもの利用者負担額（保育料）",
+    "page": "https://www.city.matsuyama.ehime.jp/kurashi/kosodate/boshi/hoikuichiran/sonota/hoikuryou.html",
+    "pdf": "https://www.city.matsuyama.ehime.jp/kurashi/kosodate/boshi/hoikuichiran/sonota/hoikuryou.files/20261026.pdf",
+    "asOf": "2026-12-10",
+    "pageUpdated": "2026-10-26",
+    "note": "「令和8年度 入園のてびき」（令和7年10月末発行・8ページ「令和8年4月1日時点で3歳未満の子どもの保育料」）から A〜C11 を全段転記。市の「利用者負担額（保育料）」のページ（更新日 2026年10月26日）に掲載の「3号認定こども利用者負担額（保育料）」（PDF）と、全階層の金額と区切りが同じことを確認。毎年4月に決定し、切り替え時期は9月（市のページ）。"
+  },
+  "seireiConversion": false,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "multiChild": {
+    "second": 0.5,
+    "third": 0,
+    "note": "第2子は半額、第3子以降は無料。数え方: C1・C2 と、C3 のうち市民税所得割 57,700円未満の世帯は、最年長の子どもから順番にすべての子どもを数える。C3 のうち 57,700円以上と C4〜C11 の世帯は、小学校就学前で特定教育・保育施設等を同時に利用する子どもを数える。ひとり親世帯・在宅障がい児（者）のいる世帯等: C1〜C4 と、C5 のうち市民税所得割 77,101円未満の世帯は、第1子 5,500円、第2子以降は無料（すべての子どもを数える）。このほか、C3（57,700円以上）〜C11 で18歳未満の児童が3人以上の世帯は、3人目以降の3歳未満が半額になり、就学前の範囲で第2子にも当たる場合は 1/4 額になる（市の資料）。この「3人目以降半額」は、このデータでは計算に入れていない。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "A(生活保護世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "B(市民税非課税世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "C1(市民税均等割世帯)",
+      "standard": 15000,
+      "short": 14700,
+      "maxShotokuwari": 0,
+      "hitorioya": {
+        "standard": 5500,
+        "short": 5500,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "label": "C2(56,000円未満)",
+      "standard": 17500,
+      "short": 17200,
+      "maxShotokuwari": 55999,
+      "hitorioya": {
+        "standard": 5500,
+        "short": 5500,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "label": "C3(56,000円以上63,000円未満)",
+      "standard": 21000,
+      "short": 20600,
+      "maxShotokuwari": 62999,
+      "hitorioya": {
+        "standard": 5500,
+        "short": 5500,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "label": "C4(63,000円以上74,000円未満)",
+      "standard": 25000,
+      "short": 24600,
+      "maxShotokuwari": 73999,
+      "hitorioya": {
+        "standard": 5500,
+        "short": 5500,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 7,
+      "label": "C5(74,000円以上77,101円未満)",
+      "standard": 29000,
+      "short": 28500,
+      "maxShotokuwari": 77100,
+      "hitorioya": {
+        "standard": 5500,
+        "short": 5500,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 8,
+      "label": "C5(77,101円以上111,000円未満)",
+      "standard": 29000,
+      "short": 28500,
+      "maxShotokuwari": 110999
+    },
+    {
+      "level": 9,
+      "label": "C6(111,000円以上119,000円未満)",
+      "standard": 34000,
+      "short": 33400,
+      "maxShotokuwari": 118999
+    },
+    {
+      "level": 10,
+      "label": "C7(119,000円以上164,000円未満)",
+      "standard": 38500,
+      "short": 37800,
+      "maxShotokuwari": 163999
+    },
+    {
+      "level": 11,
+      "label": "C8(164,000円以上201,000円未満)",
+      "standard": 44000,
+      "short": 43300,
+      "maxShotokuwari": 200999
+    },
+    {
+      "level": 12,
+      "label": "C9(201,000円以上210,000円未満)",
+      "standard": 52000,
+      "short": 51100,
+      "maxShotokuwari": 209999
+    },
+    {
+      "level": 13,
+      "label": "C10(210,000円以上342,000円未満)",
+      "standard": 54000,
+      "short": 53100,
+      "maxShotokuwari": 341999
+    },
+    {
+      "level": 14,
+      "label": "C11(342,000円以上)",
+      "standard": 57000,
+      "short": 56000
+    }
+  ]
+}
