@@ -1,0 +1,109 @@
+{
+  "slug": "gifu",
+  "citySlug": "gifu",
+  "cityCode": "21201",
+  "cityName": "岐阜市",
+  "pref": "gifu",
+  "prefSlug": "gifu",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "岐阜市 保育料金表（0〜2歳児クラス）",
+    "page": "https://www.city.gifu.lg.jp/kosodate/hoiku/1012359/1012413/1003706.html",
+    "pdf": "https://www.city.gifu.lg.jp/_res/projects/default_project/_page_/001/003/706/hoikuryoukinnhyou.pdf",
+    "asOf": "2026-12-10",
+    "pageUpdated": "2023-03-29",
+    "note": "岐阜市特定教育・保育施設及び特定地域型保育事業の利用者負担に関する条例（平成27年条例第44号・例規集の表示は令和3年12月15日施行の版）の別表（満3歳未満保育認定子ども）から全段を転記。市の「利用者負担額（保育料）及び給食費」のページ（更新日 令和5年3月29日）に掲載の保育料金表（PDF）と、全階層の金額と区切りが同じことを確認。4〜8月分は前年度、9〜3月分は現年度の市民税所得割額で算定（条例の別表・市のページ）。表に「均等割のみ課税」の段は無く、所得割額 48,600円未満の第3階層に含めている。"
+  },
+  "seireiConversion": false,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "multiChild": {
+    "second": 0.5,
+    "third": 0,
+    "note": "2番目の子は半額、3番目以降は無料。数え方: 就学前の子どもが同時に保育所等に入所・利用している場合に年齢の高い順に数える。市民税所得割額 57,700円未満の2人親世帯は、子どもの年齢に関わらず数える。ひとり親世帯等の認定世帯は、所得割額 77,101円未満で第1子 5,000円、子どもの年齢に関わらず2番目以降は無料（条例の別表 備考3・4、市のページ）。このほか、所得割額 97,000円未満で18歳までの子どもが3人以上いる世帯は、3番目以降が無料（備考5）。この備考5 の数え方（57,700円以上 97,000円未満で、在園していない年上の子を数える）は、このデータでは計算に入れていない。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "第1階層(生活保護世帯等)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "第2階層(市民税非課税世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "第3階層(48,600円未満)",
+      "standard": 14900,
+      "short": 14700,
+      "maxShotokuwari": 48599,
+      "hitorioya": {
+        "standard": 5000,
+        "short": 5000,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "label": "第4階層(48,600円以上77,101円未満)",
+      "standard": 23000,
+      "short": 22700,
+      "maxShotokuwari": 77100,
+      "hitorioya": {
+        "standard": 5000,
+        "short": 5000,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "label": "第4階層(77,101円以上97,000円未満)",
+      "standard": 23000,
+      "short": 22700,
+      "maxShotokuwari": 96999
+    },
+    {
+      "level": 6,
+      "label": "第5階層(97,000円以上169,000円未満)",
+      "standard": 32000,
+      "short": 31600,
+      "maxShotokuwari": 168999
+    },
+    {
+      "level": 7,
+      "label": "第6階層(169,000円以上301,000円未満)",
+      "standard": 48000,
+      "short": 47300,
+      "maxShotokuwari": 300999
+    },
+    {
+      "level": 8,
+      "label": "第7階層(301,000円以上397,000円未満)",
+      "standard": 53300,
+      "short": 52500,
+      "maxShotokuwari": 396999
+    },
+    {
+      "level": 9,
+      "label": "第8階層(397,000円以上)",
+      "standard": 62000,
+      "short": 61000
+    }
+  ]
+}

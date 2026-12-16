@@ -14557,6 +14557,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/gifu/gifu/hoiku/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/gifu/ogaki/kaigo/</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>
