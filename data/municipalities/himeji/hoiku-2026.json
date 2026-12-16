@@ -1,0 +1,151 @@
+{
+  "slug": "himeji",
+  "citySlug": "himeji",
+  "cityCode": "28201",
+  "cityName": "姫路市",
+  "pref": "hyogo",
+  "prefSlug": "hyogo",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "姫路市 2号・3号認定利用者負担額（保育料） 利用者負担額一覧表",
+    "page": "https://www.city.himeji.lg.jp/waku2child/0000031626.html",
+    "asOf": "2026-12-10",
+    "pageUpdated": "2026-12-09",
+    "note": "市の「教育・保育施設の申込み（令和8年度）」のページに掲載の利用者負担額一覧表（令和5年4月2日以降に生まれた児童・「掲載内容は令和7年9月1日現在」）から全段を転記。「教育・保育施設の申込み（令和9年度）」のページ（「掲載内容は令和8年9月1日現在」）の一覧表・ひとり親世帯等・多子世帯の説明と文言が同じことを確認。令和8年4〜8月分は令和7年度、9月以降は令和8年度の市民税額で算定（市のページ）。表に「均等割のみ課税」の段は無く、所得割課税額 48,600円未満の段に含めている。"
+  },
+  "seireiConversion": false,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "multiChild": {
+    "second": 0.5,
+    "third": 0,
+    "note": "第2子は〈〉内の額（表の金額の半額）、3人目以降は無料。数え方: 所得割課税額 57,700円未満の世帯は、第1子の年齢や施設の利用の有無にかかわらず最年長の子から数える。57,700円以上の世帯は、小学校就学前で同時に保育所・幼稚園・認定こども園等を利用している子を最年長から数える。ひとり親世帯又は在宅障害者のいる世帯: 所得割課税額 77,100円以下は年齢制限なしで生計が同一の子や孫等を数え、第1子は 9,000円（48,600円未満は〈〉内の額）、2人目以降は無料（市のページ）。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "生活保護世帯",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "市民税非課税世帯",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "所得割課税額 48,600円未満",
+      "standard": 13500,
+      "short": 13300,
+      "maxShotokuwari": 48599,
+      "hitorioya": {
+        "standard": 6750,
+        "short": 6650,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "label": "所得割課税額 48,600円以上59,000円未満",
+      "standard": 19600,
+      "short": 19300,
+      "maxShotokuwari": 58999,
+      "hitorioya": {
+        "standard": 9000,
+        "short": 9000,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "label": "所得割課税額 59,000円以上77,101円未満",
+      "standard": 24000,
+      "short": 23600,
+      "maxShotokuwari": 77100,
+      "hitorioya": {
+        "standard": 9000,
+        "short": 9000,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "label": "所得割課税額 77,101円以上79,000円未満",
+      "standard": 24000,
+      "short": 23600,
+      "maxShotokuwari": 78999
+    },
+    {
+      "level": 7,
+      "label": "所得割課税額 79,000円以上97,000円未満",
+      "standard": 28000,
+      "short": 27500,
+      "maxShotokuwari": 96999
+    },
+    {
+      "level": 8,
+      "label": "所得割課税額 97,000円以上121,000円未満",
+      "standard": 33000,
+      "short": 32400,
+      "maxShotokuwari": 120999
+    },
+    {
+      "level": 9,
+      "label": "所得割課税額 121,000円以上145,000円未満",
+      "standard": 39500,
+      "short": 38800,
+      "maxShotokuwari": 144999
+    },
+    {
+      "level": 10,
+      "label": "所得割課税額 145,000円以上169,000円未満",
+      "standard": 43500,
+      "short": 42800,
+      "maxShotokuwari": 168999
+    },
+    {
+      "level": 11,
+      "label": "所得割課税額 169,000円以上230,000円未満",
+      "standard": 48000,
+      "short": 47200,
+      "maxShotokuwari": 229999
+    },
+    {
+      "level": 12,
+      "label": "所得割課税額 230,000円以上301,000円未満",
+      "standard": 53000,
+      "short": 52100,
+      "maxShotokuwari": 300999
+    },
+    {
+      "level": 13,
+      "label": "所得割課税額 301,000円以上397,000円未満",
+      "standard": 56500,
+      "short": 55500,
+      "maxShotokuwari": 396999
+    },
+    {
+      "level": 14,
+      "label": "所得割課税額 397,000円以上",
+      "standard": 61000,
+      "short": 60000
+    }
+  ]
+}
