@@ -1,0 +1,266 @@
+{
+  "slug": "okayama",
+  "citySlug": "okayama",
+  "cityCode": "33100",
+  "cityName": "岡山市",
+  "pref": "okayama",
+  "prefSlug": "okayama",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "岡山市 令和8年度 利用者負担額表（利用者負担についてのお知らせ）",
+    "page": "https://www.city.okayama.jp/kurashi/0000012934.html",
+    "pdf": "https://www.city.okayama.jp/kurashi/cmsfiles/contents/0000012/12934/R8riyoushafutangakuzenki.pdf",
+    "asOf": "2026-12-10",
+    "note": "「令和8年度 保育利用ガイド」19〜20ページの「令和8年度利用者負担額表（予定）」と、ひとり親世帯等の軽減後の額の表から C1〜C15 を全段転記。市の「利用者負担額（保育料、利用料、授業料）について」のページに掲載の「令和8年度 利用者負担についてのお知らせ」（PDF・令和8年3月）の利用者負担額表と、全階層の金額と区切りが同じことを確認。前期分（令和8年4〜8月分）は令和7年度、後期分（令和8年9月〜令和9年3月分）は令和8年度の税額で算定。政令指定都市の市民税所得割は従前の 6% で算出した額を用いる（お知らせ）。"
+  },
+  "seireiConversion": true,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "multiChild": {
+    "third": 0,
+    "note": "第2子は負担額表の（ ）内の実額（半額。child2）、第3子以降は 0円。数え方: 小学校就学前で保育施設等を同時に利用している子のうち最年長から数える。階層 C1〜C4（所得割合算額 57,700円未満）で同一生計の子が2人以上いる世帯は、年齢にかかわらず年齢の高い順に数える。ひとり親世帯等（ひとり親世帯、在宅障害児（者）がいる世帯など）で C1〜C6 の所得割合算額 77,101円未満: 第1子は C1〜C3 が「負担額表の額から 1,000円を引いた額の2分の1」、C4〜C6 が（ ）内の額（上限 9,000円）、第2子以降は 0円（年齢にかかわらず数える）。このほか、C5〜C15 で同一生計の子が3人以上いる世帯は、年齢の高い順に数えて第3子以降かつ3歳未満児の場合に負担額表の金額の半額（（ ）内の額も含む）になる。この軽減は、このデータでは計算に入れていない（該当する世帯は実際より高く出る）。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "A(生活保護受給世帯等)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "B(市区町村民税非課税世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "C1(均等割のみ課税)",
+      "standard": 9000,
+      "short": 8800,
+      "maxShotokuwari": 0,
+      "child2": {
+        "standard": 4500,
+        "short": 4400
+      },
+      "hitorioya": {
+        "standard": 4000,
+        "short": 3900,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "label": "C2(10,800円未満)",
+      "standard": 10000,
+      "short": 9800,
+      "maxShotokuwari": 10799,
+      "child2": {
+        "standard": 5000,
+        "short": 4900
+      },
+      "hitorioya": {
+        "standard": 4500,
+        "short": 4400,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "label": "C3(10,800円以上48,600円未満)",
+      "standard": 12000,
+      "short": 11700,
+      "maxShotokuwari": 48599,
+      "child2": {
+        "standard": 6000,
+        "short": 5850
+      },
+      "hitorioya": {
+        "standard": 5500,
+        "short": 5350,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "label": "C4(48,600円以上57,700円未満)",
+      "standard": 14000,
+      "short": 13700,
+      "maxShotokuwari": 57699,
+      "child2": {
+        "standard": 7000,
+        "short": 6850
+      },
+      "hitorioya": {
+        "standard": 7000,
+        "short": 6850,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 7,
+      "label": "C5(57,700円以上65,000円未満)",
+      "standard": 16000,
+      "short": 15600,
+      "maxShotokuwari": 64999,
+      "child2": {
+        "standard": 8000,
+        "short": 7800
+      },
+      "hitorioya": {
+        "standard": 8000,
+        "short": 7800,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 8,
+      "label": "C6(65,000円以上77,101円未満)",
+      "standard": 20000,
+      "short": 19500,
+      "maxShotokuwari": 77100,
+      "child2": {
+        "standard": 10000,
+        "short": 9750
+      },
+      "hitorioya": {
+        "standard": 9000,
+        "short": 9000,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 9,
+      "label": "C6(77,101円以上81,000円未満)",
+      "standard": 20000,
+      "short": 19500,
+      "maxShotokuwari": 80999,
+      "child2": {
+        "standard": 10000,
+        "short": 9750
+      }
+    },
+    {
+      "level": 10,
+      "label": "C7(81,000円以上97,000円未満)",
+      "standard": 24000,
+      "short": 23500,
+      "maxShotokuwari": 96999,
+      "child2": {
+        "standard": 12000,
+        "short": 11750
+      }
+    },
+    {
+      "level": 11,
+      "label": "C8(97,000円以上121,000円未満)",
+      "standard": 28000,
+      "short": 27400,
+      "maxShotokuwari": 120999,
+      "child2": {
+        "standard": 14000,
+        "short": 13700
+      }
+    },
+    {
+      "level": 12,
+      "label": "C9(121,000円以上145,000円未満)",
+      "standard": 32000,
+      "short": 31300,
+      "maxShotokuwari": 144999,
+      "child2": {
+        "standard": 16000,
+        "short": 15650
+      }
+    },
+    {
+      "level": 13,
+      "label": "C10(145,000円以上169,000円未満)",
+      "standard": 36000,
+      "short": 35300,
+      "maxShotokuwari": 168999,
+      "child2": {
+        "standard": 18000,
+        "short": 17650
+      }
+    },
+    {
+      "level": 14,
+      "label": "C11(169,000円以上199,000円未満)",
+      "standard": 40000,
+      "short": 39200,
+      "maxShotokuwari": 198999,
+      "child2": {
+        "standard": 20000,
+        "short": 19600
+      }
+    },
+    {
+      "level": 15,
+      "label": "C12(199,000円以上229,000円未満)",
+      "standard": 43000,
+      "short": 42200,
+      "maxShotokuwari": 228999,
+      "child2": {
+        "standard": 21500,
+        "short": 21100
+      }
+    },
+    {
+      "level": 16,
+      "label": "C13(229,000円以上301,000円未満)",
+      "standard": 45700,
+      "short": 44900,
+      "maxShotokuwari": 300999,
+      "child2": {
+        "standard": 22850,
+        "short": 22450
+      }
+    },
+    {
+      "level": 17,
+      "label": "C14(301,000円以上397,000円未満)",
+      "standard": 48000,
+      "short": 47100,
+      "maxShotokuwari": 396999,
+      "child2": {
+        "standard": 24000,
+        "short": 23550
+      }
+    },
+    {
+      "level": 18,
+      "label": "C15(397,000円以上)",
+      "standard": 55700,
+      "short": 54700,
+      "child2": {
+        "standard": 27850,
+        "short": 27350
+      }
+    }
+  ]
+}
