@@ -1,0 +1,125 @@
+{
+  "slug": "toyookashi",
+  "citySlug": "toyookashi",
+  "cityCode": "28209",
+  "cityName": "豊岡市",
+  "pref": "hyogo",
+  "prefSlug": "hyogo",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "豊岡市 2026年度保育所・認定こども園【2・3号認定】保育料額表",
+    "page": "https://www.city.toyooka.lg.jp/kosodate/1036539/1036936/1037356/1037605.html",
+    "pdf": "https://www.city.toyooka.lg.jp/_res/projects/default_project/_page_/001/037/605/gakuhyouu.pdf",
+    "reiki": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000877.html",
+    "asOf": "2026-12-10",
+    "pageUpdated": "2026-04-01",
+    "note": "豊岡市子どものための教育・保育に関する利用者負担額を定める条例施行規則 別表（令和8年3月27日規則第20号による改正後・令和8年4月1日施行）の3歳未満児の額を全段転記。ひとり親・障害児(者)のいる世帯等の額は同表の備考6・9 の率（100分の50・100分の25、10円未満切り捨て）で計算した。市の「2026年4月から保育料を引き下げます」のページ（更新日 令和8年4月1日）に掲載の「2026年度保育所・認定こども園【2・3号認定】保育料額表」（PDF）と、全階層の金額・区切り、別表1 のひとり親等の額が同じことを確認。4〜8月分は2025年度課税分、9〜翌年3月分は2026年度課税分の市民税額で算定（額表の注1）。"
+  },
+  "seireiConversion": false,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "multiChild": {
+    "second": 0.5,
+    "third": 0,
+    "note": "第2子は半額（10円未満の端数切り捨て）、第3子以降は無料。数え方: 保育所・認定こども園・幼稚園等を利用している就学前の子どものうち最も年齢の高い子を第1子とする。A・B・C1 階層と、C2 階層で所得割課税額 57,700円未満の世帯は、年齢制限なく数える（生計が一であれば同居・別居を問わない）。ひとり親・障害児(者)のいる世帯等（額表の別表1）: C1 と C2 の 77,100円以下は第1子 4,500円（短時間 4,400円）・第2子 0円、C2 の 77,101円以上87,000円以下は第1子 7,000円（短時間 6,850円）・第2子 3,500円（短時間 3,420円）、87,001円以上97,000円未満は一般と同じ額。別表1 の世帯は 97,000円未満まで兄姉の年齢制限なく数えるが、このデータで年齢制限なく数えるのは 77,101円未満まで（77,101円以上97,000円未満のひとり親等で、施設を利用していない年上の子がいる場合は、実際より高く出る）。兵庫県の「ひょうご保育料軽減事業」による軽減は計算に入れていない。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "A階層(生活保護受給世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "B階層(市民税非課税世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "C1階層(48,600円未満)",
+      "standard": 9000,
+      "short": 8800,
+      "maxShotokuwari": 48599,
+      "hitorioya": {
+        "standard": 4500,
+        "short": 4400,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "label": "C2階層(48,600円以上77,101円未満)",
+      "standard": 14000,
+      "short": 13700,
+      "maxShotokuwari": 77100,
+      "hitorioya": {
+        "standard": 4500,
+        "short": 4400,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "label": "C2階層(77,101円以上87,000円以下)",
+      "standard": 14000,
+      "short": 13700,
+      "maxShotokuwari": 87000,
+      "hitorioya": {
+        "standard": 7000,
+        "short": 6850,
+        "child2": {
+          "standard": 3500,
+          "short": 3420
+        }
+      }
+    },
+    {
+      "level": 6,
+      "label": "C2階層(87,001円以上97,000円未満)",
+      "standard": 14000,
+      "short": 13700,
+      "maxShotokuwari": 96999
+    },
+    {
+      "level": 7,
+      "label": "C3階層(97,000円以上169,000円未満)",
+      "standard": 20000,
+      "short": 19600,
+      "maxShotokuwari": 168999
+    },
+    {
+      "level": 8,
+      "label": "C4階層(169,000円以上301,000円未満)",
+      "standard": 26000,
+      "short": 25500,
+      "maxShotokuwari": 300999
+    },
+    {
+      "level": 9,
+      "label": "C5階層(301,000円以上397,000円未満)",
+      "standard": 36000,
+      "short": 35200,
+      "maxShotokuwari": 396999
+    },
+    {
+      "level": 10,
+      "label": "C6階層(397,000円以上)",
+      "standard": 47000,
+      "short": 45800
+    }
+  ]
+}
