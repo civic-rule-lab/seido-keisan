@@ -1,0 +1,149 @@
+{
+  "slug": "kanazawa",
+  "citySlug": "kanazawa",
+  "cityCode": "17201",
+  "cityName": "金沢市",
+  "pref": "ishikawa",
+  "prefSlug": "ishikawa",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "金沢市 令和8年度の保育料（月額）保育認定の子ども（3歳未満児）",
+    "page": "https://www4.city.kanazawa.lg.jp/soshikikarasagasu/hoikuyochienka/yokuarushitsumon/2981.html",
+    "reiki": "http://www.city.kanazawa.ishikawa.jp/reiki/reiki_honbun/a400RG00001624.html",
+    "asOf": "2026-12-10",
+    "note": "金沢市子ども・子育て支援法施行細則 別表（第3条関係。例規集の表示は令和7年4月1日施行の版）の満3歳未満保育認定子どもの額を全段転記。ひとり親等の額は同細則 第5条（100分の50、9,000円を超える場合は9,000円）で計算した。市の「保育料はいくらですか」のページから案内されている「金沢子育てお役立ちウェブ」（金沢市のサイト）掲載の「令和8年度の保育料（月額）」（PDF。https://www.kanazawa-kosodate.net/ho/2026fee.pdf）と、A〜D10 の金額と区切りが同じことを確認。令和8年4〜8月分は令和7年度、9月以降は令和8年度の市町村民税で算定（同 PDF）。"
+  },
+  "seireiConversion": false,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "multiChild": {
+    "second": 0,
+    "third": 0,
+    "countScope": "household-all",
+    "countScopeSource": "「保護者の所得及び保育施設等の同時利用の有無にかかわらず、第2子以降については0円になります」（金沢市 令和8年度の保育料（月額）。令和7年4月分から）",
+    "note": "第2子以降は、保護者の所得と保育施設等の同時利用の有無にかかわらず 0円（令和7年4月分から。細則 第4条）。大学生など別居の兄弟姉妹や18歳以上の兄弟姉妹がいる場合は申請が必要（市の資料）。母子及び父子世帯、在宅障害児（者）のいる世帯等: C階層から市町村民税の所得割額 77,101円未満までの世帯は、第1子が2分の1（上限 9,000円）。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "A(生活保護世帯等)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "B(非課税世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "C(均等割額のみ課税世帯)",
+      "standard": 9500,
+      "short": 9400,
+      "maxShotokuwari": 0,
+      "hitorioya": {
+        "standard": 4750,
+        "short": 4700
+      }
+    },
+    {
+      "level": 4,
+      "label": "D1(48,600円未満)",
+      "standard": 12400,
+      "short": 12200,
+      "maxShotokuwari": 48599,
+      "hitorioya": {
+        "standard": 6200,
+        "short": 6100
+      }
+    },
+    {
+      "level": 5,
+      "label": "D2(48,600円以上55,700円未満)",
+      "standard": 16200,
+      "short": 16000,
+      "maxShotokuwari": 55699,
+      "hitorioya": {
+        "standard": 8100,
+        "short": 8000
+      }
+    },
+    {
+      "level": 6,
+      "label": "D3(55,700円以上59,200円未満)",
+      "standard": 19100,
+      "short": 18800,
+      "maxShotokuwari": 59199,
+      "hitorioya": {
+        "standard": 9000,
+        "short": 9000
+      }
+    },
+    {
+      "level": 7,
+      "label": "D4(59,200円以上77,101円未満)",
+      "standard": 23600,
+      "short": 23200,
+      "maxShotokuwari": 77100,
+      "hitorioya": {
+        "standard": 9000,
+        "short": 9000
+      }
+    },
+    {
+      "level": 8,
+      "label": "D4(77,101円以上79,500円未満)",
+      "standard": 23600,
+      "short": 23200,
+      "maxShotokuwari": 79499
+    },
+    {
+      "level": 9,
+      "label": "D5(79,500円以上97,000円未満)",
+      "standard": 29500,
+      "short": 29000,
+      "maxShotokuwari": 96999
+    },
+    {
+      "level": 10,
+      "label": "D6(97,000円以上106,800円未満)",
+      "standard": 35100,
+      "short": 34600,
+      "maxShotokuwari": 106799
+    },
+    {
+      "level": 11,
+      "label": "D7(106,800円以上133,600円未満)",
+      "standard": 39500,
+      "short": 38900,
+      "maxShotokuwari": 133599
+    },
+    {
+      "level": 12,
+      "label": "D8(133,600円以上169,000円未満)",
+      "standard": 42700,
+      "short": 42000,
+      "maxShotokuwari": 168999
+    },
+    {
+      "level": 13,
+      "label": "D9(169,000円以上301,000円未満)",
+      "standard": 45400,
+      "short": 44700,
+      "maxShotokuwari": 300999
+    },
+    {
+      "level": 14,
+      "label": "D10(301,000円以上)",
+      "standard": 46300,
+      "short": 45600
+    }
+  ]
+}
