@@ -1,0 +1,205 @@
+{
+  "slug": "sendai",
+  "citySlug": "sendai",
+  "cityCode": "04100",
+  "cityName": "仙台市",
+  "pref": "miyagi",
+  "prefSlug": "miyagi",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "仙台市 令和8年度 教育・保育給付認定における利用者負担額等（月額）",
+    "page": "https://www.city.sendai.jp/nintechosa/kurashi/kenkotofukushi/kosodate/hoikuryo.html",
+    "pdf": "https://www.city.sendai.jp/nintechosa/kurashi/kenkotofukushi/kosodate/documents/price_list_r0809.pdf",
+    "asOf": "2026-12-13",
+    "pageUpdated": "2026-10-13",
+    "note": "「仙台市子ども・子育て支援法施行細則」（平成27年仙台市規則第2号。令和8年9月1日施行の版。仙台市例規集で 2026-12-13 に確認・内容現在 令和8年10月13日）別表から A〜C16 と備考4（ひとり親世帯・障害者世帯の額）を全段転記。市の「保育施設等を利用する場合の利用者負担額について」のページ（更新日 2026年10月13日）に掲載の「令和8年度 教育・保育給付認定における利用者負担額等（月額）（令和8年9月時点）」PDF と、全階層の額・境界が一致することを確認（2026-12-13）。このデータは令和8年9月分以後の額と数え方（改正後の別表は令和8年9月分以後に適用。同年8月分以前は従前の例）。C5（69,000円以上83,000円未満）は、ひとり親世帯・障害者世帯の額（77,101円未満）を表すため 77,101円で2段に分けてある（level 7・8。通常の額は同じ）。政令指定都市の所得割額は 6％相当の税率で計算。税額控除（配当控除・住宅借入金等特別税額控除・寄附金税額控除等）の適用前の額による。"
+  },
+  "seireiConversion": true,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "multiChild": {
+    "second": 0,
+    "third": 0,
+    "countScope": "household-all",
+    "countScopeSource": "「きょうだいの年齢や施設利用の有無にかかわらず、保護者と生計が同一の子等を年齢の高い順に第1子、第2子、第3子と数えます。」（仙台市 保育施設等を利用する場合の利用者負担額について）／施行細則 別表 備考5（特定被監護者等が2人以上いる世帯の、最年長者を除く満三歳未満保育認定子どもは 0円）",
+    "note": "令和8年9月から、生計が同一の子等を年齢の高い順に数えて第2子以降は無料（年齢・施設利用の有無を問わない。別居でも生活費等の送金があれば数える。住民票が別の場合などは書類が必要なことがある）。令和8年4月〜8月分は改正前の数え方と額で、このデータには入れていない。ひとり親世帯・障害者世帯（身体障害者手帳・療育手帳・精神障害者保健福祉手帳の交付を受けている方、特別児童扶養手当の支給対象児童、障害基礎年金の受給者のいる世帯等）で所得割額 77,101円未満の世帯は、第1子に別表の額（C1〜C5）。課税額の確認ができない場合は最高階層（C16）。同居の祖父母など父母以外の扶養義務者を合算する場合と、減免（災害・失業等。申請制）は計算に入れていない。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "A(生活保護世帯、里親世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "B(市町村民税非課税世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "C1(市町村民税均等割のみ課税世帯)",
+      "standard": 7650,
+      "short": 7650,
+      "maxShotokuwari": 0,
+      "hitorioya": {
+        "standard": 1990,
+        "short": 1990,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "label": "C2(48,600円未満)",
+      "standard": 8860,
+      "short": 8860,
+      "maxShotokuwari": 48599,
+      "hitorioya": {
+        "standard": 2350,
+        "short": 2350,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "label": "C3(48,600円以上54,000円未満)",
+      "standard": 11700,
+      "short": 11700,
+      "maxShotokuwari": 53999,
+      "hitorioya": {
+        "standard": 3510,
+        "short": 3510,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "label": "C4(54,000円以上69,000円未満)",
+      "standard": 15300,
+      "short": 15300,
+      "maxShotokuwari": 68999,
+      "hitorioya": {
+        "standard": 4590,
+        "short": 4590,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 7,
+      "label": "C5(69,000円以上77,101円未満。ひとり親世帯・障害者世帯は別表)",
+      "standard": 20700,
+      "short": 20400,
+      "maxShotokuwari": 77100,
+      "hitorioya": {
+        "standard": 6210,
+        "short": 6210,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 8,
+      "label": "C5(77,101円以上83,000円未満)",
+      "standard": 20700,
+      "short": 20400,
+      "maxShotokuwari": 82999
+    },
+    {
+      "level": 9,
+      "label": "C6(83,000円以上97,000円未満)",
+      "standard": 27400,
+      "short": 27000,
+      "maxShotokuwari": 96999
+    },
+    {
+      "level": 10,
+      "label": "C7(97,000円以上114,000円未満)",
+      "standard": 33500,
+      "short": 33000,
+      "maxShotokuwari": 113999
+    },
+    {
+      "level": 11,
+      "label": "C8(114,000円以上134,000円未満)",
+      "standard": 39000,
+      "short": 38400,
+      "maxShotokuwari": 133999
+    },
+    {
+      "level": 12,
+      "label": "C9(134,000円以上169,000円未満)",
+      "standard": 44500,
+      "short": 43800,
+      "maxShotokuwari": 168999
+    },
+    {
+      "level": 13,
+      "label": "C10(169,000円以上221,000円未満)",
+      "standard": 49900,
+      "short": 49100,
+      "maxShotokuwari": 220999
+    },
+    {
+      "level": 14,
+      "label": "C11(221,000円以上301,000円未満)",
+      "standard": 55400,
+      "short": 54500,
+      "maxShotokuwari": 300999
+    },
+    {
+      "level": 15,
+      "label": "C12(301,000円以上397,000円未満)",
+      "standard": 59200,
+      "short": 58200,
+      "maxShotokuwari": 396999
+    },
+    {
+      "level": 16,
+      "label": "C13(397,000円以上457,000円未満)",
+      "standard": 62400,
+      "short": 61400,
+      "maxShotokuwari": 456999
+    },
+    {
+      "level": 17,
+      "label": "C14(457,000円以上519,000円未満)",
+      "standard": 65200,
+      "short": 64100,
+      "maxShotokuwari": 518999
+    },
+    {
+      "level": 18,
+      "label": "C15(519,000円以上611,000円未満)",
+      "standard": 67600,
+      "short": 66500,
+      "maxShotokuwari": 610999
+    },
+    {
+      "level": 19,
+      "label": "C16(611,000円以上)",
+      "standard": 70000,
+      "short": 68900
+    }
+  ]
+}
