@@ -100,10 +100,10 @@
 <!-- 保育料データ（自治体スペック muni をそのまま埋め込み） -->
 <script>const HOIKU_DATA = {"slug":"kagoshima","citySlug":"kagoshima","cityCode":"46201","cityName":"鹿児島市","pref":"kagoshima","prefSlug":"kagoshima","system":"hoiku","year":2026,"fiscalYear":2026,"schemaVersion":"1.0","status":"verified","source":{"name":"令和8年度鹿児島市認可保育所等利用申込案内 保育所等保育料表（0〜2歳児クラス）","pdf":"https://www.city.kagoshima.lg.jp/kosodate/hoiku/kosodate/kosodate/hoikusho/hoikusho/h30hoiku/documents/riyoumousikomiannai2.pdf","reiki":"http://g-reiki.city.kagoshima.lg.jp/kagoshima2/reiki_honbun/q702RG00001460.html","asOf":"2026-12-10","note":"「令和8年度鹿児島市認可保育所等利用申込案内（令和8年4月以降利用開始分）第2版」21ページの保育所等保育料表から、0〜2歳児クラスの第1子・第2子、ひとり親世帯及び障害者を有する世帯の額を全段転記。鹿児島市子ども・子育て支援法等施行細則 別表第2（例規集の表示は令和8年4月1日施行の版）の3歳未満児の額と、C1〜D7 の第1子の金額と区切りが同じことを確認。令和8年4〜8月分は令和7年度、9〜3月分は令和8年度の市町村民税額で算定（利用申込案内）。"},"seireiConversion":false,"inputBasis":"salary","fiscalSwitch":9,"multiChild":{"third":0,"note":"第2子は保育料表の「第2子」の実額（child2。半額の100円未満切り捨て）、第3子以降は無料。数え方: 市町村民税所得割課税額 57,700円以上の世帯は、実際に保育施設等を利用している子だけで数える。57,700円未満の世帯は、年齢に関係なく生計を一にする最年長の子から数える。ひとり親世帯及び障害者を有する世帯で所得割課税額 77,101円未満（CB1〜DB2）は第1子が表の額、第2子は 0円（利用申込案内）。"},"brackets":[{"level":1,"criteria":"seikatsuhogo","label":"A(生活保護世帯)","standard":0,"short":0},{"level":2,"criteria":"hikazei","label":"B(非課税世帯)","standard":0,"short":0},{"level":3,"label":"C1(均等割のみ課税世帯)","standard":11300,"short":11100,"maxShotokuwari":0,"child2":{"standard":5600,"short":5500},"hitorioya":{"standard":5100,"short":5000,"child2":{"standard":0,"short":0}}},{"level":4,"label":"C2(48,600円未満)","standard":14500,"short":14200,"maxShotokuwari":48599,"child2":{"standard":7200,"short":7100},"hitorioya":{"standard":6700,"short":6600,"child2":{"standard":0,"short":0}}},{"level":5,"label":"D1(48,600円以上67,000円未満)","standard":19200,"short":18800,"maxShotokuwari":66999,"child2":{"standard":9600,"short":9400},"hitorioya":{"standard":9000,"short":9000,"child2":{"standard":0,"short":0}}},{"level":6,"label":"D2(67,000円以上77,101円未満)","standard":27100,"short":26600,"maxShotokuwari":77100,"child2":{"standard":13500,"short":13300},"hitorioya":{"standard":9000,"short":9000,"child2":{"standard":0,"short":0}}},{"level":7,"label":"D2(77,101円以上103,000円未満)","standard":27100,"short":26600,"maxShotokuwari":102999,"child2":{"standard":13500,"short":13300}},{"level":8,"label":"D3(103,000円以上140,000円未満)","standard":35500,"short":34800,"maxShotokuwari":139999,"child2":{"standard":17700,"short":17400}},{"level":9,"label":"D4(140,000円以上176,000円未満)","standard":40800,"short":40100,"maxShotokuwari":175999,"child2":{"standard":20400,"short":20000}},{"level":10,"label":"D5(176,000円以上279,000円未満)","standard":46500,"short":45700,"maxShotokuwari":278999,"child2":{"standard":23200,"short":22800}},{"level":11,"label":"D6(279,000円以上397,000円未満)","standard":51000,"short":50100,"maxShotokuwari":396999,"child2":{"standard":25500,"short":25000}},{"level":12,"label":"D7(397,000円以上)","standard":66300,"short":65100,"child2":{"standard":33100,"short":32500}}]}; const CITY_SLUG = "kagoshima"; const PUBLISH_YEAR = 2026; const JUMIN_KYUCHI = 2;</script>
 <!-- 計算エンジン（順序厳守: income → jumin → hoiku） -->
-<script src="/js/core/shared/ui-input.js?v=f1424c41"></script>
-<script src="/js/core/shared/income.js?v=f1424c41"></script>
-<script src="/js/core/jumin.js?v=f1424c41"></script>
-<script src="/js/core/hoiku.js?v=f1424c41"></script>
+<script src="/js/core/shared/ui-input.js?v=336993ca"></script>
+<script src="/js/core/shared/income.js?v=336993ca"></script>
+<script src="/js/core/jumin.js?v=336993ca"></script>
+<script src="/js/core/hoiku.js?v=336993ca"></script>
 <script>
 (function(){
   "use strict";
@@ -174,8 +174,12 @@
 
     // 児童・保育
     html+='<div class="sec">お子さんと保育</div>';
-    if(has0saiRate()){
-      html+='<label for="age">お子さんの年齢 <span class="hint">クラス年齢（4月1日時点の年齢）</span></label><select id="age" data-step="4"><option value="age0">0歳</option><option value="age1_2" selected>1・2歳</option></select>';
+    // 年齢の選択肢は市の表が年齢で額を分けているときだけ出す（js/core/hoiku.js の hoikuAgeOptions。0歳別額／2歳児クラス無料 など）
+    var ageOpts=(typeof hoikuAgeOptions==="function")?hoikuAgeOptions(M):(has0saiRate()?[{key:"age0",label:"0歳"},{key:"age1_2",label:"1・2歳"}]:null);
+    if(ageOpts){
+      html+='<label for="age">お子さんの年齢 <span class="hint">クラス年齢（4月1日時点の年齢）</span></label><select id="age" data-step="4">';
+      ageOpts.forEach(function(o){ html+='<option value="'+esc(o.key)+'"'+(o.key==="age1_2"?" selected":"")+'>'+esc(o.label)+'</option>'; });
+      html+='</select>';
     }else{
       html+='<input type="hidden" id="age" value="age1_2">';
     }

@@ -24,8 +24,14 @@
 const NATIONAL_CAP = 104000; // 国基準3号・標準時間の最上限(月額)。全自治体これ以下のはず[指示書§0]
 // 公開UIの入力モード(muni.inputBasis)。engineは不使用・UI/結線が入力フォームを出し分けるためのヒント。
 const INPUT_BASES = ['salary', 'shotokuwari-direct'];
-// 年齢区分（3号認定＝0〜2歳）。byAge の キーもこのどちらか
-const AGE_KEYS = ['age0', 'age1_2'];
+// 年齢区分（3号認定＝0〜2歳）。byAge・freePolicy.ages のキーもこのいずれか
+//   age0   = 0歳児クラス
+//   age1_2 = 1・2歳児クラス（2歳を分けない市）／1歳児クラス（2歳を分ける市）
+//   age2   = 2歳児クラス。市が 2歳を分けていないとき（byAge.age2 も freePolicy.ages も無い）は age1_2 と同じ額
+//            （2026-12-10 追加。東大阪市＝令和8年度から2歳児クラス無料 を表すため）
+const AGE_KEYS = ['age0', 'age1_2', 'age2'];
+// 年齢区分の無償化(freePolicy.ages)の理由欄に出す呼び名
+const AGE_FREE_LABELS = { age0: '0歳児クラス', age1_2: '1歳児クラス', age2: '2歳児クラス' };
 const SEIREI_NUM = 6;        // 政令市補正 分子(保育料は旧6%換算)
 const SEIREI_DEN = 8;        // 政令市補正 分母(2018税源移譲後8%)
 // 子ども・子育て支援法施行令 第14条: 市町村民税所得割合算額がこれ未満なら、在園かどうかを問わず
@@ -38,6 +44,40 @@ const COUNT_ALL_SCOPES = ['household-all', 'allChildren'];
 const RESERVED_INPUT_KEYS = ['seikatsuhogo', 'hikazei', 'kintowariOnly', 'isSeireiNotice', 'timeType', 'age', 'childOrder', 'hitorioya', 'facility', 'father', 'mother', 'month'];
 
 // ---- ユーティリティ ------------------------------------------------------
+
+// 市が年齢区分で無料にしているクラス（muni.freePolicy.ages。例 ['age2']）。無ければ空配列。
+function freeAgesOf(muni) {
+  const a = muni && muni.freePolicy && muni.freePolicy.ages;
+  return Array.isArray(a) ? a : [];
+}
+
+// 金額セットの byAge に ageKey の額を持つ階層が 1 つでもあるか（施設別・第2子・ひとり親等のセットも見る）
+function _hasByAge(muni, ageKey) {
+  const brs = (muni && muni.brackets) || [];
+  const has = (s) => !!(s && s.byAge && s.byAge[ageKey] != null);
+  for (const b of brs) {
+    const sets = b && b.facility ? Object.keys(b.facility).map((k) => b.facility[k]) : [b];
+    for (const s of sets) {
+      if (!s) continue;
+      if (has(s) || has(s.child2) || has(s.child2alt) || has(s.hitorioya) || (s.hitorioya && has(s.hitorioya.child2))) return true;
+    }
+  }
+  return false;
+}
+
+// 入力フォームに出す年齢の選択肢。市の表が年齢で額を分けているときだけ返す（分けていなければ null＝選択欄を出さない）。
+//   0歳だけ別額          → 0歳／1・2歳
+//   2歳だけ別（無料等）  → 0・1歳／2歳
+//   0歳も2歳も別         → 0歳／1歳／2歳
+// 戻り値: [{ key, label }]（key は AGE_KEYS のいずれか）| null
+function hoikuAgeOptions(muni) {
+  const split0 = _hasByAge(muni, 'age0') || freeAgesOf(muni).includes('age0');
+  const split2 = _hasByAge(muni, 'age2') || freeAgesOf(muni).includes('age2');
+  if (split0 && split2) return [{ key: 'age0', label: '0歳' }, { key: 'age1_2', label: '1歳' }, { key: 'age2', label: '2歳' }];
+  if (split2) return [{ key: 'age1_2', label: '0・1歳' }, { key: 'age2', label: '2歳' }];
+  if (split0) return [{ key: 'age0', label: '0歳' }, { key: 'age1_2', label: '1・2歳' }];
+  return null;
+}
 
 // 時間区分(timeBand)のキー一覧を返す。既定=['standard','short'](2区分)。
 // muni.timeBands=[{key,label},...](順序＝長い→短い) を宣言した自治体はN区分。
@@ -114,7 +154,7 @@ function lookupBracket(index, brackets, flags) {
 //     father:{shotokuwari}, mother:{shotokuwari},
 //     isSeireiNotice: bool,          // 政令市通知書(8%)の額を直接入力したか
 //     timeType: 'standard'|'short',  // 保育時間区分(既定standard)
-//     age: 'age0'|'age1_2',          // 0歳別額の自治体向け(既定age1_2)
+//     age: 'age0'|'age1_2'|'age2',   // 年齢で額を分ける自治体向け(既定age1_2)。age2 は 2歳を分けない市では age1_2 と同じ額
 //     childOrder: 1..,               // 在園している兄・姉の数＋1（施行令13条2項の施設等に通う年上の子で数えた順位。既定1）
 //     olderNotEnrolled: 0..,         // 在園していない、生計を一にする年上のきょうだいの数（既定0）。
 //                                    //   市が世帯の全きょうだいを数える(multiChild.countScope='household-all'/'allChildren')か、
@@ -147,7 +187,7 @@ function calcHoiku(input, muni) {
   // 既定の時間区分: input.timeType 明示 > muni.defaultTimeType(京都=std_11h等) > 'standard'。
   const timeType = input.timeType || muni.defaultTimeType || 'standard';
   const age = input.age || 'age1_2';
-  // 年齢区分は 0歳（age0）か 1〜2歳（age1_2）だけ。3〜5歳（3号の外）や未知の値は例外（2026-11-03 全方向試算 C092。旧は 1〜2歳の額を返していた）
+  // 年齢区分は 0歳（age0）・1〜2歳（age1_2）・2歳（age2）だけ。3〜5歳（3号の外）や未知の値は例外（2026-11-03 全方向試算 C092。旧は 1〜2歳の額を返していた）
   if (!AGE_KEYS.includes(age)) throw new RangeError(`age が範囲外です（${String(age)}・${AGE_KEYS.join('/')}）`);
   // 子の順位は 1 以上の整数。未指定は 1（2026-11-03 全方向試算 C091。旧は文字列 "2"・小数・0 を第1子として扱っていた）
   const childOrder = input.childOrder == null ? 1 : input.childOrder;
@@ -172,6 +212,20 @@ function calcHoiku(input, muni) {
   }
   if (input.hikazei) {
     return { monthly: 0, level: 2, reason: '住民税非課税世帯', breakdown: _zeroBreakdown(childOrder) };
+  }
+
+  // 1b) 年齢区分の無償化(東大阪型: 2歳児クラスは無料)。muni.freePolicy.ages に入っている年齢は階層を見ずに0
+  //     所得割・子の順位の入力検査は通常経路と同じに行う（無料の年齢でも不正な入力は例外）。
+  if (freeAgesOf(muni).includes(age)) {
+    resolveIndex(input, muni);
+    return {
+      monthly: 0,
+      level: null,
+      reason: `無償化: ${AGE_FREE_LABELS[age] || age}は無料`,
+      free: true,
+      freeByAge: true,
+      breakdown: _zeroBreakdown(childOrder),
+    };
   }
 
   // 2) 指数(父母合算 / 政令市6:8補正)
@@ -261,7 +315,7 @@ function calcHoiku(input, muni) {
   // 4b) 第1子の基本額(0歳別額/時間区分 解決)
   const firstAmt = _readAmt(set, 'first');
   if (firstAmt == null) throw new Error(`calcHoiku: 階層${bracket.level} に ${timeType}(${age}) 額なし`);
-  if (age !== 'age1_2' && set.byAge && set.byAge[age] != null) reasons.push('0歳別額');
+  if (age !== 'age1_2' && set.byAge && set.byAge[age] != null) reasons.push(age === 'age2' ? '2歳別額' : '0歳別額');
   const firstFinal = hitorioyaFactor != null ? Math.round(firstAmt * hitorioyaFactor) : firstAmt;
 
   // 5) 多子(childOrder)。第3子以降は multiChild.third(係数)が無ければ0。
@@ -355,6 +409,15 @@ function validateBrackets(muni) {
       ![...COUNT_ALL_SCOPES, 'preschoolSiblings', 'age-desc', 'preschool'].includes(muni.multiChild.countScope)) {
     errs.push(`multiChild.countScope が不正: '${muni.multiChild.countScope}'`);
   }
+  // freePolicy.ages: 年齢区分の無償化。AGE_KEYS のいずれかを並べた配列（重複なし・空でない）。
+  if (muni.freePolicy && muni.freePolicy.ages != null) {
+    const fa = muni.freePolicy.ages;
+    if (!Array.isArray(fa) || !fa.length) errs.push('freePolicy.ages が空/非配列');
+    else {
+      for (const k of fa) if (!AGE_KEYS.includes(k)) errs.push(`freePolicy.ages が不正: '${k}'(許容: ${AGE_KEYS.join('/')})`);
+      if (new Set(fa).size !== fa.length) errs.push('freePolicy.ages が重複');
+    }
+  }
   if (muni.status === 'free' || (muni.freePolicy && muni.freePolicy.firstChild)) return errs; // free段は表不要
   const brackets = muni.brackets || [];
   if (!brackets.length) errs.push('brackets が空');
@@ -384,6 +447,17 @@ function validateBrackets(muni) {
         errs.push(`${tkeys[i]}<${tkeys[i + 1]}: level${b.level}`);
       }
     }
+    // byAge のキーは AGE_KEYS のいずれか（綴り違いの年齢キーは黙って基本額に落ちるので検出する）
+    {
+      const sets = b.facility ? Object.keys(b.facility).map((k) => b.facility[k]) : [b];
+      for (const s of sets) {
+        for (const t of [s, s && s.child2, s && s.child2alt, s && s.hitorioya, s && s.hitorioya && s.hitorioya.child2]) {
+          if (t && t.byAge) for (const k of Object.keys(t.byAge)) {
+            if (!AGE_KEYS.includes(k)) errs.push(`byAge のキーが不正: level${b.level}='${k}'(許容: ${AGE_KEYS.join('/')})`);
+          }
+        }
+      }
+    }
     // child2alt(セレクタ別額)の構造検証: selector(文字列)必須・予約入力キーと衝突しない・少なくとも1額を持つ
     if (b.child2alt != null) {
       const a = b.child2alt;
@@ -399,7 +473,7 @@ function validateBrackets(muni) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { calcHoiku, resolveIndex, lookupBracket, pickFiscalYear, validateBrackets, timeKeysOf, NATIONAL_CAP, INPUT_BASES };
+  module.exports = { calcHoiku, resolveIndex, lookupBracket, pickFiscalYear, validateBrackets, timeKeysOf, hoikuAgeOptions, freeAgesOf, NATIONAL_CAP, INPUT_BASES, AGE_KEYS };
 }
 
 // 自己テストは scripts/test-hoiku-selftest.cjs に分離（配信JSに死にコードを載せないため・2026-07-26）

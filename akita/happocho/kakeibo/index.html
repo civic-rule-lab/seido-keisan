@@ -344,18 +344,18 @@
 </div>
 
 <script>const CITY_SLUG = "happocho"; const PREF_SLUG = "akita"; const JUMIN_KYUCHI = 3; const HAS_JUMIN_PAGE = false; const KAIGO_YEAR = 2026;</script>
-<script src="/js/core/shared/ui-input.js?v=c0b5b66c"></script>
-<script src="/js/core/shared/income.js?v=c0b5b66c"></script>
-<script src="/js/core/jumin.js?v=c0b5b66c"></script>
-<script src="/js/core/kokuho.js?v=c0b5b66c"></script>
-<script src="/js/core/kaigo.js?v=c0b5b66c"></script>
-<script src="/js/core/kouki.js?v=c0b5b66c"></script>
-<script src="/js/core/hoiku.js?v=c0b5b66c"></script>
-<script src="/js/core/shaho.js?v=c0b5b66c"></script>
-<script src="/js/core/shotoku.js?v=c0b5b66c"></script>
-<script src="/js/core/shogakukin.js?v=c0b5b66c"></script>
-<script src="/js/core/shogakukin-bridge.js?v=c0b5b66c"></script>
-<script src="/js/core/furusato.js?v=c0b5b66c"></script>
+<script src="/js/core/shared/ui-input.js?v=9f36abe2"></script>
+<script src="/js/core/shared/income.js?v=9f36abe2"></script>
+<script src="/js/core/jumin.js?v=9f36abe2"></script>
+<script src="/js/core/kokuho.js?v=9f36abe2"></script>
+<script src="/js/core/kaigo.js?v=9f36abe2"></script>
+<script src="/js/core/kouki.js?v=9f36abe2"></script>
+<script src="/js/core/hoiku.js?v=9f36abe2"></script>
+<script src="/js/core/shaho.js?v=9f36abe2"></script>
+<script src="/js/core/shotoku.js?v=9f36abe2"></script>
+<script src="/js/core/shogakukin.js?v=9f36abe2"></script>
+<script src="/js/core/shogakukin-bridge.js?v=9f36abe2"></script>
+<script src="/js/core/furusato.js?v=9f36abe2"></script>
 <script>
 (function () {
   "use strict";
@@ -1265,6 +1265,13 @@
       } else if(hd.inputBasis==="shotokuwari-direct"){
         // 名古屋型（税源移譲前所得割で直接判定）は年収から導けないため家計簿では試算せず誘導
         b.innerHTML='<div style="font-weight:600;">保育料（0〜2歳・認可）</div><div class="note" style="margin-top:4px;">このまちの保育料は市民税の課税額から直接判定するため、家計簿の年収試算には対応していません。<a href="../hoiku/" style="color:var(--acc);font-weight:600;">保育料を詳しく計算 →</a></div>';
+      } else {
+        // 2歳児クラスを分ける市（東大阪＝2歳児クラス無料 など）は、年齢の選択肢を市の表の区分に差し替える（js/core/hoiku.js の hoikuAgeOptions）
+        var ao=(typeof hoikuAgeOptions==="function")?hoikuAgeOptions(hd):null, sel=document.getElementById("hoikuChildAge");
+        if(sel && ao && ao.some(function(o){return o.key==="age2";})){
+          sel.innerHTML="";
+          ao.forEach(function(o){ var op=document.createElement("option"); op.value=o.key; op.textContent=o.label; if(o.key==="age1_2") op.selected=true; sel.appendChild(op); });
+        }
       }
       b.style.display="block";
     }).catch(function(){}); }

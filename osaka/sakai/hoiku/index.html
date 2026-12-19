@@ -100,10 +100,10 @@
 <!-- 保育料データ（自治体スペック muni をそのまま埋め込み） -->
 <script>const HOIKU_DATA = {"slug":"sakai","citySlug":"sakai","cityCode":"27140","cityName":"堺市","pref":"osaka","prefSlug":"osaka","system":"hoiku","year":2026,"fiscalYear":2026,"schemaVersion":"1.0","status":"verified","source":{"name":"堺市 保育施設等 利用者負担額表（月額）","page":"https://www.city.sakai.lg.jp/kosodate/hughug/hoiku/ketteigo_annai/riyousyahutangaku02R8.html","pdf":"https://www.city.sakai.lg.jp/kosodate/hughug/hoiku/ketteigo_annai/riyousyahutangaku02R8.files/r5hoikuryouhyo.pdf","reiki":"https://www.city.sakai.lg.jp/reiki/reiki_honbun/s000RG00001276.html","asOf":"2026-12-10","pageUpdated":"2026-01-09","note":"堺市子ども・子育て支援施行規則 別表（第12条関係）「特定教育・保育施設等利用者負担額基準」から A〜D8 を全段転記。市の「利用者負担額（保育料）について（0歳児クラスから2歳児クラス）令和8年度」のページ（更新日 2026年1月9日）に掲載の「堺市 保育施設等 利用者負担額表（月額）」（PDF。表そのものに年度の表記は無い）と、全階層の金額と区切りが同じことを確認。ひとり親世帯などの 0円と第2子以降の無償は同ページの記載による。4〜8月分は前年度分、9〜3月分は当年度分の市町村民税で決定。指定都市の税額は税率 6% の額に置き換えて判定する（規則 別表 備考2(3)）。"},"seireiConversion":true,"inputBasis":"salary","fiscalSwitch":9,"multiChild":{"second":0,"third":0,"countScope":"household-all","countScopeSource":"「第2子以降の0～2歳児のこどもが認定こども園、保育所や地域型保育事業施設を利用する場合、上のきょうだいの年齢や世帯の所得に制限を設けず、保育料を無償化しています」（堺市 利用者負担額（保育料）について 令和8年度）","note":"第2子以降は、上のきょうだいの年齢や世帯の所得に制限なく無償（別居でも生計を一にしていれば数える。申し出が必要な場合がある）。税未申告や市外からの転入などで市が税情報を保有しない場合は、この市独自の軽減の対象外（市のページ）。ひとり親世帯など: 市町村民税所得割額 77,101円未満（C1・C2・D1 と D2 の一部）は無償。"},"brackets":[{"level":1,"criteria":"seikatsuhogo","label":"A(生活保護法による被保護世帯)","standard":0,"short":0},{"level":2,"criteria":"hikazei","label":"B1・B2(市町村民税非課税世帯)","standard":0,"short":0},{"level":3,"label":"C1(均等割の額のみ課税世帯)","standard":10000,"short":9800,"maxShotokuwari":0,"hitorioya":{"standard":0,"short":0}},{"level":4,"label":"C2(48,600円未満)","standard":12000,"short":11700,"maxShotokuwari":48599,"hitorioya":{"standard":0,"short":0}},{"level":5,"label":"D1(48,600円以上70,900円未満)","standard":17000,"short":16700,"maxShotokuwari":70899,"hitorioya":{"standard":0,"short":0}},{"level":6,"label":"D2(70,900円以上77,101円未満)","standard":25000,"short":24500,"maxShotokuwari":77100,"hitorioya":{"standard":0,"short":0}},{"level":7,"label":"D2(77,101円以上108,200円未満)","standard":25000,"short":24500,"maxShotokuwari":108199},{"level":8,"label":"D3(108,200円以上138,100円未満)","standard":30000,"short":29400,"maxShotokuwari":138099},{"level":9,"label":"D4(138,100円以上198,400円未満)","standard":40000,"short":39300,"maxShotokuwari":198399},{"level":10,"label":"D5(198,400円以上297,400円未満)","standard":45000,"short":44200,"maxShotokuwari":297399},{"level":11,"label":"D6(297,400円以上338,500円未満)","standard":54000,"short":53000,"maxShotokuwari":338499},{"level":12,"label":"D7(338,500円以上397,000円未満)","standard":56000,"short":55000,"maxShotokuwari":396999},{"level":13,"label":"D8(397,000円以上)","standard":67000,"short":65800}]}; const CITY_SLUG = "sakai"; const PUBLISH_YEAR = 2026; const JUMIN_KYUCHI = 1;</script>
 <!-- 計算エンジン（順序厳守: income → jumin → hoiku） -->
-<script src="/js/core/shared/ui-input.js?v=f1424c41"></script>
-<script src="/js/core/shared/income.js?v=f1424c41"></script>
-<script src="/js/core/jumin.js?v=f1424c41"></script>
-<script src="/js/core/hoiku.js?v=f1424c41"></script>
+<script src="/js/core/shared/ui-input.js?v=336993ca"></script>
+<script src="/js/core/shared/income.js?v=336993ca"></script>
+<script src="/js/core/jumin.js?v=336993ca"></script>
+<script src="/js/core/hoiku.js?v=336993ca"></script>
 <script>
 (function(){
   "use strict";
@@ -174,8 +174,12 @@
 
     // 児童・保育
     html+='<div class="sec">お子さんと保育</div>';
-    if(has0saiRate()){
-      html+='<label for="age">お子さんの年齢 <span class="hint">クラス年齢（4月1日時点の年齢）</span></label><select id="age" data-step="4"><option value="age0">0歳</option><option value="age1_2" selected>1・2歳</option></select>';
+    // 年齢の選択肢は市の表が年齢で額を分けているときだけ出す（js/core/hoiku.js の hoikuAgeOptions。0歳別額／2歳児クラス無料 など）
+    var ageOpts=(typeof hoikuAgeOptions==="function")?hoikuAgeOptions(M):(has0saiRate()?[{key:"age0",label:"0歳"},{key:"age1_2",label:"1・2歳"}]:null);
+    if(ageOpts){
+      html+='<label for="age">お子さんの年齢 <span class="hint">クラス年齢（4月1日時点の年齢）</span></label><select id="age" data-step="4">';
+      ageOpts.forEach(function(o){ html+='<option value="'+esc(o.key)+'"'+(o.key==="age1_2"?" selected":"")+'>'+esc(o.label)+'</option>'; });
+      html+='</select>';
     }else{
       html+='<input type="hidden" id="age" value="age1_2">';
     }

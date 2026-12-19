@@ -100,10 +100,10 @@
 <!-- 保育料データ（自治体スペック muni をそのまま埋め込み） -->
 <script>const HOIKU_DATA = {"cityCode":"13221","citySlug":"kiyose","cityName":"清瀬市","prefSlug":"tokyo","fiscalYear":2026,"system":"hoiku","schemaVersion":"1.0","status":"free","freePolicy":{"firstChild":true,"since":"2025-09","incomeLimit":false,"source":["https://www.fukushi.metro.tokyo.lg.jp/kodomo/hoiku/mushouka"]},"confidence":"確認済"}; const CITY_SLUG = "kiyose"; const PUBLISH_YEAR = 2026; const JUMIN_KYUCHI = 1;</script>
 <!-- 計算エンジン（順序厳守: income → jumin → hoiku） -->
-<script src="/js/core/shared/ui-input.js?v=f1424c41"></script>
-<script src="/js/core/shared/income.js?v=f1424c41"></script>
-<script src="/js/core/jumin.js?v=f1424c41"></script>
-<script src="/js/core/hoiku.js?v=f1424c41"></script>
+<script src="/js/core/shared/ui-input.js?v=336993ca"></script>
+<script src="/js/core/shared/income.js?v=336993ca"></script>
+<script src="/js/core/jumin.js?v=336993ca"></script>
+<script src="/js/core/hoiku.js?v=336993ca"></script>
 <script>
 (function(){
   "use strict";
@@ -174,8 +174,12 @@
 
     // 児童・保育
     html+='<div class="sec">お子さんと保育</div>';
-    if(has0saiRate()){
-      html+='<label for="age">お子さんの年齢 <span class="hint">クラス年齢（4月1日時点の年齢）</span></label><select id="age" data-step="4"><option value="age0">0歳</option><option value="age1_2" selected>1・2歳</option></select>';
+    // 年齢の選択肢は市の表が年齢で額を分けているときだけ出す（js/core/hoiku.js の hoikuAgeOptions。0歳別額／2歳児クラス無料 など）
+    var ageOpts=(typeof hoikuAgeOptions==="function")?hoikuAgeOptions(M):(has0saiRate()?[{key:"age0",label:"0歳"},{key:"age1_2",label:"1・2歳"}]:null);
+    if(ageOpts){
+      html+='<label for="age">お子さんの年齢 <span class="hint">クラス年齢（4月1日時点の年齢）</span></label><select id="age" data-step="4">';
+      ageOpts.forEach(function(o){ html+='<option value="'+esc(o.key)+'"'+(o.key==="age1_2"?" selected":"")+'>'+esc(o.label)+'</option>'; });
+      html+='</select>';
     }else{
       html+='<input type="hidden" id="age" value="age1_2">';
     }
