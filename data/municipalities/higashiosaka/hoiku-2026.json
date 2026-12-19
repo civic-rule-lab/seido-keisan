@@ -1,0 +1,165 @@
+{
+  "slug": "higashiosaka",
+  "citySlug": "higashiosaka",
+  "cityCode": "27227",
+  "cityName": "東大阪市",
+  "pref": "osaka",
+  "prefSlug": "osaka",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "東大阪市 利用者負担額表（2・3号認定）【令和8年度】",
+    "page": "https://www.city.higashiosaka.lg.jp/kosodate/0000002880.html",
+    "pdf": "https://www.city.higashiosaka.lg.jp/kosodate/cmsfiles/contents/0000002/2880/riyoushahutanngaku.pdf",
+    "asOf": "2026-12-10",
+    "pageUpdated": "2026-05-25",
+    "note": "市の「保育料(利用者負担額)および副食費について」のページ（更新日 2026年5月25日）に掲載の「利用者負担額表（2・3号認定）【令和8年度】」PDF から、0歳児・1歳児の欄を全階層（010〜D05）転記。「令和8年度保育施設案内」（https://www.city.higashiosaka.lg.jp/kosodate/cmsfiles/contents/0000015/15515/sisetuannai8.pdf）の利用者負担額表【令和8年度】と全階層の額・境界が一致することを確認（2026-12-10）。表の D01（97,000円未満）は、母子（父子）世帯・在宅障害児（者）のいる世帯の D01A（77,101円未満）を表すため 77,101円で2段に分けてある（level 5・6。通常の額は同じ）。所得割課税額は、住宅借入金等特別税額控除・寄附金税額控除・外国税額控除・配当控除の適用前の額。令和9年度からは1歳児クラスも無料になる（市の「東大阪市保育料等無償化事業」のページ。このデータは令和8年度分）。"
+  },
+  "seireiConversion": false,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "freePolicy": {
+    "ages": [
+      "age2"
+    ],
+    "agesSince": "2026-04",
+    "agesSource": "https://www.city.higashiosaka.lg.jp/kosodate/0000042134.html",
+    "agesNote": "令和8年度から市の独自施策として、2歳児クラス（満2歳になった後の4月1日から翌年3月31日まで）の保育料は世帯の所得にかかわらず無料。ただし、市民税の申告がない方や、東大阪市に転入して課税証明書の提出がない方は、0歳児・1歳児の表による仮決定の保育料がかかる（手続きをすると無料になる）。延長保育料・教材費・行事費などの実費は対象外。"
+  },
+  "multiChild": {
+    "second": 0.5,
+    "third": 0,
+    "countScope": "preschool",
+    "note": "小学校就学前で、幼稚園・保育所・認定こども園・地域型保育事業・特別支援学校幼稚部・児童心理治療施設通所部・児童発達支援・医療型児童発達支援・企業主導型保育事業を利用している子を年長順に数え、第2子は半額（表の第2子の額）、第3子以降は無料。03A・03B・D01A・D01B の世帯（所得割課税額 57,700円未満。母子（父子）世帯・在宅障害児（者）のいる世帯は 77,101円未満）は、この年齢制限がない。保育料の減免（失業等で所得が前年の6割以下・母子及び父子並びに寡婦福祉法の配偶者のいない世帯 などは 15％、災害は 50％。毎年度申請）は計算に入れていない。祖父母と同居で保護者の税額が一定基準額に満たないときは祖父母の税額で決める扱いも計算に入れていない。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "010(被生活保護世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "02A・02B(市町村民税非課税世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "03B(市町村民税所得割課税額48,600円未満。母子（父子）世帯・在宅障害児（者）のいる世帯は03A)",
+      "standard": 14130,
+      "short": 13990,
+      "child2": {
+        "standard": 7060,
+        "short": 6990
+      },
+      "maxShotokuwari": 48599,
+      "hitorioya": {
+        "standard": 6520,
+        "short": 6520,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "label": "D01B(57,700円未満。母子（父子）世帯・在宅障害児（者）のいる世帯はD01A)",
+      "standard": 21750,
+      "short": 21460,
+      "child2": {
+        "standard": 10870,
+        "short": 10730
+      },
+      "maxShotokuwari": 57699,
+      "hitorioya": {
+        "standard": 6520,
+        "short": 6520,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "label": "D01(57,700円以上77,101円未満。母子（父子）世帯・在宅障害児（者）のいる世帯はD01A)",
+      "standard": 21750,
+      "short": 21460,
+      "child2": {
+        "standard": 10870,
+        "short": 10730
+      },
+      "maxShotokuwari": 77100,
+      "hitorioya": {
+        "standard": 6520,
+        "short": 6520,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "label": "D01(77,101円以上97,000円未満)",
+      "standard": 21750,
+      "short": 21460,
+      "child2": {
+        "standard": 10870,
+        "short": 10730
+      },
+      "maxShotokuwari": 96999
+    },
+    {
+      "level": 7,
+      "label": "D02(169,000円未満)",
+      "standard": 32260,
+      "short": 31820,
+      "child2": {
+        "standard": 16130,
+        "short": 15910
+      },
+      "maxShotokuwari": 168999
+    },
+    {
+      "level": 8,
+      "label": "D03(301,000円未満)",
+      "standard": 44220,
+      "short": 43570,
+      "child2": {
+        "standard": 22110,
+        "short": 21780
+      },
+      "maxShotokuwari": 300999
+    },
+    {
+      "level": 9,
+      "label": "D04(397,000円未満)",
+      "standard": 58000,
+      "short": 57130,
+      "child2": {
+        "standard": 29000,
+        "short": 28560
+      },
+      "maxShotokuwari": 396999
+    },
+    {
+      "level": 10,
+      "label": "D05(397,000円以上)",
+      "standard": 75400,
+      "short": 74240,
+      "child2": {
+        "standard": 37700,
+        "short": 37120
+      }
+    }
+  ]
+}
