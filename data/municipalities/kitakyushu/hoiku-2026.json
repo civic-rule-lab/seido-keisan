@@ -1,0 +1,183 @@
+{
+  "slug": "kitakyushu",
+  "citySlug": "kitakyushu",
+  "cityCode": "40100",
+  "cityName": "北九州市",
+  "pref": "fukuoka",
+  "prefSlug": "fukuoka",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "北九州市 令和8年度保育料【3歳未満児】（令和8年4月〜適用分）",
+    "page": "https://www.city.kitakyushu.lg.jp/contents/28800022.html",
+    "pdf": "https://www.city.kitakyushu.lg.jp/files/001137686.pdf",
+    "asOf": "2026-12-13",
+    "pageUpdated": "2026-04-01",
+    "note": "「北九州市子ども・子育て支援法施行細則」（平成27年規則第20号。北九州市例規集で 2026-12-13 に確認・内容現在 令和8年10月31日・最新の施行日は令和5年12月1日）別表の利用者負担額表から A〜D12 を全段転記。ひとり親世帯等の額は同表 備考8（所得割課税額 77,101円未満は、表の額の2分の1 と 7,200円〈短時間は 7,100円〉の低い方）から計算。市の「子ども・子育て支援新制度における保育料について」のページ（更新日 2026年4月1日）に掲載の「令和8年4月以降保育料」PDF の表1（全階層）・表2（ひとり親世帯等の C1〜D2）と、額・境界がすべて一致することを確認（2026-12-13）。D2（55,000円以上79,000円未満）は、ひとり親世帯等の額（77,101円未満）を表すため 77,101円で2段に分けてある（level 6・7。通常の額は同じ）。保育料算定の市民税は旧税率（6％）による。課税額に配当控除・住宅借入金等特別税額控除・寄附金税額控除・外国税額控除等の適用はない。"
+  },
+  "seireiConversion": true,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "multiChild": {
+    "second": 0,
+    "third": 0,
+    "countScope": "household-all",
+    "countScopeSource": "「上のお子さんの保育所等の利用の有無や年齢にかかわらず、2人目以降のお子さんは無料となります。」（令和8年4月〜適用分 保育料について (3)多子世帯の軽減）／施行細則 別表 備考7",
+    "note": "2人目以降は無料（上の子の保育所等の利用の有無や年齢を問わない。上の子が学生などで別の住所でも数えるが、上の子の収入状況等により生計を一にすると認められない場合は対象外）。ひとり親世帯・在宅障害児（者）のいる世帯等で市民税所得割課税額が 77,101円未満の世帯は、1人目も表2の額。里親は無料。家計の主宰者が祖父母等の場合に祖父母の市民税額で決定する場合と、災害・疾病等による相談（減免）は計算に入れていない。市民税の申告や書類の提出がないと、いったん最高額で決定されることがある。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "A(生活保護世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "B(市民税非課税世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "C1(市民税均等割のみ課税)",
+      "standard": 12000,
+      "short": 11800,
+      "maxShotokuwari": 0,
+      "hitorioya": {
+        "standard": 6000,
+        "short": 5900,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "label": "C2(市民税所得割課税額48,600円未満)",
+      "standard": 14100,
+      "short": 13900,
+      "maxShotokuwari": 48599,
+      "hitorioya": {
+        "standard": 7050,
+        "short": 6950,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "label": "D1(48,600円以上55,000円未満)",
+      "standard": 17100,
+      "short": 16800,
+      "maxShotokuwari": 54999,
+      "hitorioya": {
+        "standard": 7200,
+        "short": 7100,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "label": "D2(55,000円以上77,101円未満。ひとり親世帯等は表2)",
+      "standard": 21600,
+      "short": 21200,
+      "maxShotokuwari": 77100,
+      "hitorioya": {
+        "standard": 7200,
+        "short": 7100,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 7,
+      "label": "D2(77,101円以上79,000円未満)",
+      "standard": 21600,
+      "short": 21200,
+      "maxShotokuwari": 78999
+    },
+    {
+      "level": 8,
+      "label": "D3(79,000円以上97,000円未満)",
+      "standard": 28400,
+      "short": 27900,
+      "maxShotokuwari": 96999
+    },
+    {
+      "level": 9,
+      "label": "D4(97,000円以上115,000円未満)",
+      "standard": 33200,
+      "short": 32600,
+      "maxShotokuwari": 114999
+    },
+    {
+      "level": 10,
+      "label": "D5(115,000円以上152,000円未満)",
+      "standard": 39900,
+      "short": 39200,
+      "maxShotokuwari": 151999
+    },
+    {
+      "level": 11,
+      "label": "D6(152,000円以上169,000円未満)",
+      "standard": 43800,
+      "short": 43000,
+      "maxShotokuwari": 168999
+    },
+    {
+      "level": 12,
+      "label": "D7(169,000円以上230,000円未満)",
+      "standard": 49800,
+      "short": 48900,
+      "maxShotokuwari": 229999
+    },
+    {
+      "level": 13,
+      "label": "D8(230,000円以上269,000円未満)",
+      "standard": 52800,
+      "short": 51900,
+      "maxShotokuwari": 268999
+    },
+    {
+      "level": 14,
+      "label": "D9(269,000円以上301,000円未満)",
+      "standard": 55800,
+      "short": 54800,
+      "maxShotokuwari": 300999
+    },
+    {
+      "level": 15,
+      "label": "D10(301,000円以上351,000円未満)",
+      "standard": 59300,
+      "short": 58300,
+      "maxShotokuwari": 350999
+    },
+    {
+      "level": 16,
+      "label": "D11(351,000円以上397,000円未満)",
+      "standard": 61300,
+      "short": 60200,
+      "maxShotokuwari": 396999
+    },
+    {
+      "level": 17,
+      "label": "D12(397,000円以上)",
+      "standard": 63300,
+      "short": 62200
+    }
+  ]
+}
