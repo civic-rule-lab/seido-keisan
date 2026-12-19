@@ -13849,6 +13849,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://seido-keisan.jp/shizuoka/shizuoka/hoiku/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://seido-keisan.jp/shizuoka/hamamatsu/jumin/income.html</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>yearly</changefreq>

@@ -1,0 +1,205 @@
+{
+  "slug": "shizuoka",
+  "citySlug": "shizuoka",
+  "cityCode": "22100",
+  "cityName": "静岡市",
+  "pref": "shizuoka",
+  "prefSlug": "shizuoka",
+  "system": "hoiku",
+  "year": 2026,
+  "fiscalYear": 2026,
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "source": {
+    "name": "令和8年度 静岡市利用者負担額表（保育料）",
+    "page": "https://www.city.shizuoka.lg.jp/s5783/s002038.html",
+    "pdf": "https://www.city.shizuoka.lg.jp/documents/2024/202609riyoushafutangakuhyou.pdf",
+    "asOf": "2026-12-13",
+    "pageUpdated": "2026-09-01",
+    "note": "「子ども・子育て支援法第27条第3項第2号…に規定する政令で定める額を限度として市が定める額並びに同法附則第6条第4項の規定により徴収する額」（令和元年静岡市告示第329号。静岡市例規集で 2026-12-13 に確認・内容現在 令和8年10月15日・最新の改正は令和5年4月1日施行）の 2 の表から A〜D16 と下段（母子・父子世帯、在宅障がい児・者のいる世帯の額）を全段転記。市の「利用者負担額（保育料）」のページ（更新日 2026年9月1日）に掲載の「令和8年度利用者負担額表」PDF と、全階層の額・境界（税率6％の欄）が一致することを確認（2026-12-13）。所得割額は旧税率（6％）で算定する（政令指定都市に住所があった人の税額通知は 8％なので、ページでは 6/8 に直して当てはめる。市の表の税率8％の欄の境界は目安で、実際の階層と異なる場合があると表に注記がある）。市民税額は、調整控除を除く税額控除（住宅借入金等特別税額控除・寄附金税額控除・外国税額控除・配当控除等）の前の金額。"
+  },
+  "seireiConversion": true,
+  "inputBasis": "salary",
+  "fiscalSwitch": 9,
+  "multiChild": {
+    "second": 0,
+    "third": 0,
+    "countScope": "household-all",
+    "countScopeSource": "「0〜2歳（クラス年齢）の児童の保育料は、第2子以降は無償となります。世帯における第何子かを決定する際に対象となるお子さんは、世帯の所得やきょうだいの年齢、同居の有無、保育所等の利用に関わらず、保護者様が実際に監護し、生計が同一のお子さんです。」（令和8年度 静岡市利用者負担額表）／告示 備考3",
+    "note": "第2子以降は無料（所得・きょうだいの年齢・同居の有無・保育所等の利用を問わず、保護者が実際に監護し生計が同一の子を数える）。母子・父子世帯、在宅障がい児・者のいる世帯は、C〜D4 階層（所得割額 77,101円未満）で表の下段の額。告示は、静岡市立こども園・待機児童園の使用料を別の規則で定めるとしており、このデータは告示の表（私立の保育園・認定こども園・地域型保育など）の額。海外居住で住民税が課税されていない場合の推計課税と、特別の事由による階層区分の変更は計算に入れていない。"
+  },
+  "brackets": [
+    {
+      "level": 1,
+      "criteria": "seikatsuhogo",
+      "label": "A(生活保護世帯等)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 2,
+      "criteria": "hikazei",
+      "label": "B(市民税均等割非課税世帯)",
+      "standard": 0,
+      "short": 0
+    },
+    {
+      "level": 3,
+      "label": "C(市民税所得割非課税世帯)",
+      "standard": 7500,
+      "short": 7500,
+      "maxShotokuwari": 0,
+      "hitorioya": {
+        "standard": 0,
+        "short": 0,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "label": "D1(所得割額48,600円未満)",
+      "standard": 8500,
+      "short": 8500,
+      "maxShotokuwari": 48599,
+      "hitorioya": {
+        "standard": 3100,
+        "short": 3100,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "label": "D2(48,600円以上60,000円未満)",
+      "standard": 13300,
+      "short": 12900,
+      "maxShotokuwari": 59999,
+      "hitorioya": {
+        "standard": 5200,
+        "short": 5000,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "label": "D3(60,000円以上67,000円未満)",
+      "standard": 14800,
+      "short": 14400,
+      "maxShotokuwari": 66999,
+      "hitorioya": {
+        "standard": 5800,
+        "short": 5600,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 7,
+      "label": "D4(67,000円以上77,101円未満)",
+      "standard": 17500,
+      "short": 17100,
+      "maxShotokuwari": 77100,
+      "hitorioya": {
+        "standard": 7000,
+        "short": 6800,
+        "child2": {
+          "standard": 0,
+          "short": 0
+        }
+      }
+    },
+    {
+      "level": 8,
+      "label": "D5(77,101円以上97,000円未満)",
+      "standard": 20500,
+      "short": 20100,
+      "maxShotokuwari": 96999
+    },
+    {
+      "level": 9,
+      "label": "D6(97,000円以上115,000円未満)",
+      "standard": 25500,
+      "short": 24900,
+      "maxShotokuwari": 114999
+    },
+    {
+      "level": 10,
+      "label": "D7(115,000円以上133,000円未満)",
+      "standard": 31500,
+      "short": 30900,
+      "maxShotokuwari": 132999
+    },
+    {
+      "level": 11,
+      "label": "D8(133,000円以上169,000円未満)",
+      "standard": 32500,
+      "short": 31900,
+      "maxShotokuwari": 168999
+    },
+    {
+      "level": 12,
+      "label": "D9(169,000円以上189,000円未満)",
+      "standard": 39000,
+      "short": 38100,
+      "maxShotokuwari": 188999
+    },
+    {
+      "level": 13,
+      "label": "D10(189,000円以上199,000円未満)",
+      "standard": 42000,
+      "short": 41100,
+      "maxShotokuwari": 198999
+    },
+    {
+      "level": 14,
+      "label": "D11(199,000円以上211,000円未満)",
+      "standard": 45000,
+      "short": 44100,
+      "maxShotokuwari": 210999
+    },
+    {
+      "level": 15,
+      "label": "D12(211,000円以上247,000円未満)",
+      "standard": 45000,
+      "short": 44100,
+      "maxShotokuwari": 246999
+    },
+    {
+      "level": 16,
+      "label": "D13(247,000円以上301,000円未満)",
+      "standard": 46500,
+      "short": 45600,
+      "maxShotokuwari": 300999
+    },
+    {
+      "level": 17,
+      "label": "D14(301,000円以上339,000円未満)",
+      "standard": 52000,
+      "short": 50800,
+      "maxShotokuwari": 338999
+    },
+    {
+      "level": 18,
+      "label": "D15(339,000円以上397,000円未満)",
+      "standard": 55200,
+      "short": 54000,
+      "maxShotokuwari": 396999
+    },
+    {
+      "level": 19,
+      "label": "D16(397,000円以上)",
+      "standard": 57200,
+      "short": 55600
+    }
+  ]
+}
