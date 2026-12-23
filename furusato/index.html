@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="2026年中のふるさと納税で、自己負担2,000円で済む寄附額の上限（控除上限額）の目安を、住民税の決定通知書の数字から計算します。入力した数字はこの端末の中だけで計算し、送信・保存しません。">
+<meta name="description" content="2026年・2027年のふるさと納税で、自己負担2,000円で済む寄附額の上限（控除上限額）の目安を、住民税の決定通知書の数字から計算します。入力した数字はこの端末の中だけで計算し、送信・保存しません。">
 <link rel="canonical" href="https://seido-keisan.jp/furusato/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ふるさと納税の控除上限額 かんたん計算【2026年中の寄附】｜住民税の決定通知書から">
-<meta property="og:description" content="2026年中のふるさと納税で、自己負担2,000円で済む寄附額の上限の目安を、住民税の決定通知書の数字から計算します。">
+<meta property="og:title" content="ふるさと納税の控除上限額 かんたん計算【2026年・2027年の寄附】｜住民税の決定通知書から">
+<meta property="og:description" content="2026年・2027年のふるさと納税で、自己負担2,000円で済む寄附額の上限の目安を、住民税の決定通知書の数字から計算します。">
 <meta property="og:url" content="https://seido-keisan.jp/furusato/">
 <meta property="og:site_name" content="制度計算.jp">
 <meta property="og:locale" content="ja_JP">
 <link rel="stylesheet" href="/css/common.css?v=cccca3b4">
-<title>ふるさと納税の控除上限額 かんたん計算【2026年中の寄附】｜住民税の決定通知書から</title>
+<title>ふるさと納税の控除上限額 かんたん計算【2026年・2027年の寄附】｜住民税の決定通知書から</title>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H15R1TNWD2"></script>
 <script>
@@ -36,6 +36,11 @@
   .check{display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:14px;margin:14px 0 0;}
   .check input{width:auto;margin-top:3px;}
   .row3{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+  .year-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+  .year-opt{display:flex;align-items:center;gap:8px;margin:0;padding:13px 12px;font-size:16px;font-weight:600;border:2px solid #cbd5e1;border-radius:12px;background:#ffffff;color:#0f172a;cursor:pointer;}
+  .year-opt input{width:auto;margin:0;flex:none;}
+  .year-opt:has(input:checked){border-color:var(--acc);background:var(--tint);}
+  .year-opt:focus-within{border-color:var(--acc-soft);box-shadow:0 0 0 3px var(--acc-ring);}
   button{width:100%;margin-top:26px;padding:16px;font-size:17px;font-weight:700;border:none;border-radius:999px;background:var(--acc);color:#ffffff;cursor:pointer;box-shadow:0 6px 16px var(--acc-shadow);}
   button:hover{background:var(--acc-strong);}
   button:active{transform:translateY(1px);}
@@ -63,12 +68,20 @@
 
 <div class="wrap">
 
-  <h1 style="margin-top:28px;margin-bottom:32px;font-size:clamp(26px,4.5vw,30px);text-align:center;"><span class="h1-seg">ふるさと納税</span><span class="h1-seg">控除上限額の計算</span><span class="h1-year">【2026年中の寄附・目安】</span></h1>
+  <h1 style="margin-top:28px;margin-bottom:32px;font-size:clamp(26px,4.5vw,30px);text-align:center;"><span class="h1-seg">ふるさと納税</span><span class="h1-seg">控除上限額の計算</span><span class="h1-year">【2026年・2027年の寄附・目安】</span></h1>
 
-  <p style="font-size:16px;color:#374151;line-height:1.7;margin:0 0 8px;">2026年中のふるさと納税で、自己負担が2,000円で済む寄附額の上限（控除上限額）の目安を計算します。お手元の<strong>住民税の決定通知書</strong>（令和8年度分）の数字を入れてください。</p>
+  <p style="font-size:16px;color:#374151;line-height:1.7;margin:0 0 8px;">ふるさと納税で、自己負担が2,000円で済む寄附額の上限（控除上限額）の目安を計算します。お手元の<strong>住民税の決定通知書</strong>（令和8年度分）の数字を入れてください。</p>
   <p style="font-size:13px;color:#6b7280;line-height:1.7;margin:0 0 8px;">入力した数字はこの端末の中だけで計算し、送信・保存しません。</p>
 
   <div class="mode-title">かんたん計算</div>
+
+  <div class="fz-card">
+    <div class="fz-card-title">いつの寄附ですか</div>
+    <div class="year-choice" role="radiogroup" aria-label="寄附をする年">
+      <label class="year-opt"><input type="radio" name="donationYear" id="donationYear2026" value="2026" checked> 2026年中</label>
+      <label class="year-opt"><input type="radio" name="donationYear" id="donationYear2027" value="2027"> 2027年中</label>
+    </div>
+  </div>
 
   <div class="fz-card">
     <div class="fz-card-title">① 住民税の決定通知書の数字</div>
@@ -86,7 +99,7 @@
   </div>
 
   <div class="fz-card">
-    <div class="fz-card-title">② 家族（2026年12月31日時点の見込み）</div>
+    <div class="fz-card-title">② 家族（<span id="familyDate">2026年12月31日</span>時点の見込み）</div>
     <label for="spouse">配偶者控除</label>
     <select id="spouse" data-step="4">
       <option value="none" selected>受けない（配偶者がいない・配偶者の所得が多い）</option>
@@ -135,7 +148,7 @@
   <div id="result"><span class="result-placeholder">ここに結果が表示されます</span></div>
 
   <div class="warn">
-    <strong>目安です。</strong>決定通知書（令和8年度分）は2025年の所得で計算されています。2026年の収入や家族が2025年と大きく違う方は、上限額もずれます。<br>
+    <strong>目安です。</strong><span id="yearWarn">決定通知書（令和8年度分）は2025年の所得で計算されています。2026年の収入や家族が2025年と大きく違う方は、上限額もずれます。</span><br>
     給与収入が少ない方は、2026年の所得から給与所得控除の最低額が65万円→74万円に上がるため、所得割が下がり、上限額も少し下がることがあります。
   </div>
 
@@ -178,6 +191,7 @@
   <div class="jt-card">
     <div class="jt-card-title">自己負担が2,000円で済む寄附額の上限</div>
     <p>上限額 ＝ 住民税の所得割額 × 20% ÷ 特例控除の割合 ＋ 2,000円</p>
+    <p>2027年中の寄附では、「所得割額 × 20%」が193万円を超えるとき、193万円で計算します。</p>
     <p>特例控除の割合は、「課税総所得金額 − 人的控除差調整額」の金額で決まります（下の表）。人的控除差調整額は、家族の状況で決まる住民税と所得税の控除の差（5万円＋家族ごとの加算）に、「所得税の基礎控除 − 48万円」を足した額です。</p>
     <div id="ratioTable"></div>
   </div>
@@ -196,7 +210,9 @@
 
   <h2>2027年以後の寄附について</h2>
   <div class="note" style="margin-top:4px;font-size:13px;color:#374151;">
-    2027年中の寄附（令和10年度分の住民税）から、住民税の特例控除額に193万円の上限が設けられます（道府県民税77.2万円・市町村民税115.8万円。指定都市は38.6万円・154.4万円）。2026年中の寄附には適用されません。
+    2027年中の寄附（令和10年度分の住民税）から、住民税の特例控除額に193万円の上限が付きます（道府県民税77.2万円・市町村民税115.8万円。指定都市は38.6万円・154.4万円）。2026年中の寄附には適用されません。<br>
+    ・寄附額そのものの上限ではありません。上限を超えた分も、所得税の控除と住民税の基本分の控除は受けられます。<br>
+    ・住民税の所得割額が965万円以下の方は、2027年も計算は変わりません。
   </div>
 
   <p style="margin-top:18px;font-size:13px;text-align:right;">
@@ -204,8 +220,8 @@
   </p>
 
   <div class="note">
-    ※2026年中の寄附（所得税は令和8年分・住民税は令和9年度分）の制度で計算します。<br>
-    ※所得割額の20%を超える特例控除は受けられないため、上限額を超えた分は自己負担が増えます。<br>
+    ※<span id="yearNote">2026年中の寄附（所得税は令和8年分・住民税は令和9年度分）</span>の制度で計算します。<br>
+    ※所得割額の20%（2027年中の寄附は、20%と193万円の低い方）を超える特例控除は受けられないため、上限額を超えた分は自己負担が増えます。<br>
     ※退職所得・山林所得（分離課税）がある方、配偶者や扶養親族に障害者控除がある方は、この計算では正確に出せません。<br>
     ※実際の控除額は、お住まいの市区町村の計算によります。<br>
     ※出典：地方税法 第37条の2第11項・第37条・附則第5条の6（e-Gov 法令検索）、地方税法等の一部を改正する法律（令和8年法律第2号）、総務省「ふるさと納税ポータルサイト 税金の控除について」。
@@ -225,8 +241,9 @@
 
 </div>
 
-<!-- 制度値（data/national/furusato-2027.json）と所得税の基礎控除の表（data/national/shotokuzei-2026.json 令和8年分）。生成時に埋め込む -->
-<script>const FURUSATO_DATA = {
+<!-- 寄附の年ごとの制度値（data/national/furusato-2027.json＝2026年中の寄附・furusato-2028.json＝2027年中の寄附）と、
+     その年分の所得税の基礎控除の表（data/national/shotokuzei-2026.json）。生成時に埋め込む -->
+<script>const FURUSATO_DATA_BY_YEAR = { "2026": {
   "meta": {
     "scheme": "ふるさと納税（都道府県・市区町村に対する寄附金）の寄附金税額控除・控除上限額",
     "juminFiscalYear": 2027,
@@ -295,13 +312,116 @@
   "juminBasicCapRateOfTotalIncome": 0.3,
   "shotokuCapRateOfTotalIncome": 0.4,
   "shotokuSurtaxMultiplier": 1.021
-}; const SHOTOKU_KISO_2026 = [[4890000,1040000],[6550000,670000],[23500000,620000],[24000000,480000],[24500000,320000],[25000000,160000],[null,0]];</script>
-<script src="/js/core/shared/ui-input.js?v=74b9d165"></script>
-<script src="/js/core/furusato.js?v=74b9d165"></script>
+}, "2027": {
+  "meta": {
+    "scheme": "ふるさと納税（都道府県・市区町村に対する寄附金）の寄附金税額控除・控除上限額",
+    "juminFiscalYear": 2028,
+    "juminFiscalYearLabel": "令和10年度（2028年度）分の個人住民税",
+    "donationYear": 2027,
+    "donationYearLabel": "2027年（令和9年）中の寄附",
+    "shotokuYear": 2027,
+    "unit": "円",
+    "confidence": "verified",
+    "verifiedAt": "2026-12-23",
+    "source": {
+      "law": "地方税法 第37条の2第11項・第314条の7第11項（特例控除額と、その上限）、第37条第1号イ・第314条の6第1号イ（人的控除差）、附則第5条の6（復興特別所得税を加味した割合） e-Gov 法令API https://laws.e-gov.go.jp/api/2/law_data/325AC0000000226 （2027-01-01 施行版と 2028-04-01 施行版を 2026-12-23 取得）",
+      "amendment": "地方税法等の一部を改正する法律（令和8年法律第2号） https://www.soumu.go.jp/main_content/001066281.pdf 附則第1条第2号（第37条の2第11項・第314条の7第11項の改正のうち第1号以外の部分は令和9年1月1日施行）、附則第3条第9項・第11条第8項（令和10年度以後の年度分から適用）",
+      "explanation": [
+        "総務省「税金の控除について」 https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html",
+        "総務省 自治税務局市町村税課「ふるさと納税について」（令和8年3月24日） https://www.soumu.go.jp/main_content/001070694.pdf （特例控除額の上限 193万円・令和9年寄附分から・寄附額には上限なし・基本分の控除は適用あり）"
+      ]
+    },
+    "notes": [
+      "特例控除の割合は、附則第5条の6 による読み替え後の値（第37条の2第11項第1号の表 85/80/70/67/57/50/45% から復興特別所得税分を引いたもの）。令和10年度分でも値は同じ（2027-01-01 施行版は「平成26年度から令和20年度まで」、2028-04-01 施行版は「平成26年度から令和30年度まで」の各年度分に同じ値を定める）。課税総所得金額から人的控除差調整額を控除した金額が0円未満のときの 90%（同項第2号）は附則で読み替えられない。",
+      "人的控除差調整額 ＝ 第37条第1号イの金額（基礎控除の差5万円＋該当者ごとの加算）＋ max(0, 前年分の所得税の基礎控除の額 − 48万円)。第37条・第314条の6 の条文は 2027-01-01 施行版・2028-04-01 施行版とも 2026年12月時点の施行版と同じ。",
+      "特例控除額の上限（specialCapMax）: 特例控除額は、所得割の額の20%と、道府県民税 77.2万円・市町村民税 115.8万円（指定都市は 38.6万円・154.4万円）とのいずれか低い金額まで（第37条の2第11項・第314条の7第11項 各ただし書。2027-01-01 施行版）。合計はどちらも 193万円。令和10年度分（2027年中の寄附）以後に適用（改正法 附則第3条第9項・第11条第8項）。",
+      "specialCapMax は合計（total）で判定してよい。標準税率では所得割の20%が道府県 4：市町村 6（指定都市は 2：8）に分かれ、上限の内訳（77.2万：115.8万、38.6万：154.4万）と同じ比になる。超過課税の団体では僅かにずれうる。",
+      "shotokuSurtaxMultiplier は、令和9年分の所得税では復興特別所得税 1.1% と防衛特別所得税 1% の合計（data/national/shotokuzei-2026.json の 2027 年の記載）。合計 2.1% は令和8年分と同じ。",
+      "課税山林所得金額・課税退職所得金額がある場合の割合（第37条の2第11項第3号）は扱わない。"
+    ]
+  },
+  "selfBurden": 2000,
+  "specialRatio": {
+    "basis": "課税総所得金額 − 人的控除差調整額",
+    "bands": [
+      { "upTo": 1950000, "percent": 84.895 },
+      { "upTo": 3300000, "percent": 79.79 },
+      { "upTo": 6950000, "percent": 69.58 },
+      { "upTo": 9000000, "percent": 66.517 },
+      { "upTo": 18000000, "percent": 56.307 },
+      { "upTo": 40000000, "percent": 49.16 },
+      { "upTo": null, "percent": 44.055 }
+    ],
+    "negativePercent": 90
+  },
+  "humanAdjustment": {
+    "shotokuBasicDeductionOffset": 480000
+  },
+  "humanDiffTable": {
+    "_source": "地方税法 第37条第1号イ（市町村民税は第314条の6第1号イ）の表。e-Gov 2027-01-01 施行版・2028-04-01 施行版を 2026-12-23 取得（2026年12月時点の施行版と条文が同じ）。",
+    "_note": "表の（3）は寡婦または政令で定めるひとり親（1万円）、（4）は政令で定めるひとり親（5万円）。政令の区分＝地方税法施行令 第7条の16の2（第1項: 表の（3）のひとり親で政令で定めるものは父である者＝1万円／第2項: 表の（4）は母である者＝5万円）［確認済・e-Gov 令和8年8月22日施行版・2026-10-11］。表の（7）（控除対象配偶者に当たらない合計所得55万円未満の配偶者）は、令和10年度分では同一生計配偶者の所得要件が62万円以下（第23条第1項第7号・2027-01-01 施行版）のため、本人の合計所得1,000万円以下の範囲で該当者がいない＝扱わない。扶養親族・配偶者の障害の加算も扱わない（簡単計算の入力に無い）。",
+    "base": 50000,
+    "selfDisabled": 10000,
+    "selfSpecialDisabled": 100000,
+    "widow": 10000,
+    "singleParentFather": 10000,
+    "singleParentMother": 50000,
+    "workingStudent": 10000,
+    "spouse": [
+      { "selfIncomeUpTo": 9000000, "general": 50000, "elderly": 100000 },
+      { "selfIncomeUpTo": 9500000, "general": 40000, "elderly": 60000 },
+      { "selfIncomeUpTo": 10000000, "general": 20000, "elderly": 30000 },
+      { "selfIncomeUpTo": null, "general": 0, "elderly": 0 }
+    ],
+    "dependentGeneral": 50000,
+    "dependentSpecific": 180000,
+    "dependentElderly": 100000,
+    "dependentCohabitingParent": 130000
+  },
+  "specialCapRateOfIncomeLevy": 0.2,
+  "specialCapMax": { "total": 1930000, "pref": 772000, "city": 1158000, "designatedPref": 386000, "designatedCity": 1544000 },
+  "juminBasicRate": 0.1,
+  "juminBasicCapRateOfTotalIncome": 0.3,
+  "shotokuCapRateOfTotalIncome": 0.4,
+  "shotokuSurtaxMultiplier": 1.021
+} }; const SHOTOKU_KISO_BY_YEAR = {"2026":[[4890000,1040000],[6550000,670000],[23500000,620000],[24000000,480000],[24500000,320000],[25000000,160000],[null,0]],"2027":[[4890000,1040000],[6550000,670000],[23500000,620000],[24000000,480000],[24500000,320000],[25000000,160000],[null,0]]};</script>
+<script src="/js/core/shared/ui-input.js?v=8ed5afe3"></script>
+<script src="/js/core/furusato.js?v=8ed5afe3"></script>
 <script>
 (function () {
   "use strict";
 
+  // ── 寄附の年 ──
+  // 初期の年は端末の日付で決める: その年のデータがあればその年、まだ無い年なら最も新しい年、古い年なら最も古い年。
+  var YEARS = Object.keys(FURUSATO_DATA_BY_YEAR).map(Number).sort(function(a,b){ return a-b; });
+  function defaultDonationYear(now){
+    var y = now.getFullYear(), pick = YEARS[0];
+    YEARS.forEach(function(v){ if(v <= y) pick = v; });
+    return pick;
+  }
+  window.furusatoDefaultDonationYear = defaultDonationYear;
+  var donationYear = defaultDonationYear(new Date());
+  var FURUSATO_DATA = FURUSATO_DATA_BY_YEAR[donationYear];
+  function reiwa(y){ return "令和"+(y-2018)+"年"; }
+  // 決定通知書（令和8年度分）は2025年の所得。寄附の年とのずれで注意書きを変える
+  var YEAR_WARN = {
+    2026: "決定通知書（令和8年度分）は2025年の所得で計算されています。2026年の収入や家族が2025年と大きく違う方は、上限額もずれます。",
+    2027: "決定通知書（令和8年度分）は2025年の所得で計算されています。2027年の所得とは2年ずれるため、2027年6月に届く通知書で計算し直すと実際に近づきます。"
+  };
+  function text(id, t){ var el=document.getElementById(id); if(el) el.textContent = t; }
+  function applyYear(y){
+    donationYear = y;
+    FURUSATO_DATA = FURUSATO_DATA_BY_YEAR[y];
+    var m = FURUSATO_DATA.meta;
+    text("familyDate", m.donationYear+"年12月31日");
+    text("yearWarn", YEAR_WARN[y]);
+    text("yearNote", m.donationYear+"年中の寄附（所得税は"+reiwa(m.shotokuYear)+"分・住民税は"+reiwa(m.juminFiscalYear)+"度分）");
+    var radio = document.getElementById("donationYear"+y); if(radio) radio.checked = true;
+    renderRatioTable();
+    // 年を変えたら、前の年の計算結果を残さない
+    var out = document.getElementById("result");
+    if(out) out.innerHTML = "<span class='result-placeholder'>ここに結果が表示されます</span>";
+  }
 
   function num(id){ var el=document.getElementById(id); if(!el) return 0; var n=Number(toHalfWidth(el.value||"").replace(/[^\d]/g,"")); return isFinite(n)?n:0; }
   function val(id){ var el=document.getElementById(id); return el ? el.value : ""; }
@@ -362,7 +482,7 @@
         singleParent: val("selfStatus"),
         workingStudent: chk("workingStudent")
       }, FURUSATO_DATA);
-      var kiso = furusatoShotokuBasicDeduction(soShotoku, SHOTOKU_KISO_2026);
+      var kiso = furusatoShotokuBasicDeduction(soShotoku, SHOTOKU_KISO_BY_YEAR[donationYear]);
       var r = calcFurusatoLimit({
         incomeLevy: shotokuwari, taxableIncome: kazei, humanDeductionDiff: hd,
         shotokuBasicDeduction: kiso, hasSanrinOrTaishoku: chk("sanrinTaishoku")
@@ -381,15 +501,21 @@
       var rate = furusatoImpliedShotokuRate(r.ratio, FURUSATO_DATA);
       var b = calcFurusatoBreakdown(r.limit, { incomeLevy: shotokuwari, ratio: r.ratio, shotokuMarginalRate: rate, totalIncome: soShotoku, shotokuTaxable: Math.max(0, r.base) }, FURUSATO_DATA);   // 所得税の課税所得の目安＝課税総所得−人的控除差調整額（割合の区分と同じ考え方）
       var shown = Math.floor(r.limit / 1000) * 1000;
+      var meta = FURUSATO_DATA.meta;
+      // 2027年中の寄附から: 特例控除が定額の上限で止まった方への知らせ
+      var capNote = r.specialCapByMax
+        ? "<div class='warn' style='margin:0 0 12px;'>住民税の特例控除が上限の"+(FURUSATO_DATA.specialCapMax.total/10000).toLocaleString("ja-JP")+"万円に達しています。これより多く寄附した分は、所得税の控除と住民税の基本分の控除だけになります。</div>"
+        : "";
       out.innerHTML = head +
         row("控除上限額の目安", "約 "+shown.toLocaleString("ja-JP")+" 円", "big") +
         "<div class='hint' style='margin:0 0 12px;'>計算上の値は "+yen(r.limit)+"。端数の扱いで実際とずれるため、千円未満を切り捨てて表示しています。</div>" +
+        capNote +
         row("特例控除の割合", r.ratio.percent+"%") +
         row("人的控除差調整額", yen(r.humanAdjustment)) +
         "<div class='result-title' style='font-size:15px;margin-top:16px;'>上限額を寄附したときの控除の内訳（目安）</div>" +
-        row("所得税（2026年分）", yen(b.shotoku)) +
-        row("住民税 基本分（2027年度）", yen(b.juminBasic)) +
-        row("住民税 特例分（2027年度）", yen(b.juminSpecial)) +
+        row("所得税（"+meta.shotokuYear+"年分）", yen(b.shotoku)) +
+        row("住民税 基本分（"+meta.juminFiscalYear+"年度）", yen(b.juminBasic)) +
+        row("住民税 特例分（"+meta.juminFiscalYear+"年度）", yen(b.juminSpecial)) +
         row("自己負担", yen(b.selfBurden)) +
         "<div class='hint' style='margin-top:6px;'>ワンストップ特例を使うと、所得税の分も含めて住民税から引かれます（合計は同じです）。所得税率は区分から見積もった値です。</div>";
     }catch(e){
@@ -400,7 +526,11 @@
   function init(){
     ["shotokuwari","kazeiHyojun","soShotoku"].forEach(function(id){ setupNumericInput(id, { withCommas: true }); });
     ["depGeneral","depSpecific","depElderly","depParent"].forEach(function(id){ setupNumericInput(id, { withCommas: false }); });
-    renderRatioTable();
+    YEARS.forEach(function(y){
+      var radio = document.getElementById("donationYear"+y);
+      if(radio) radio.addEventListener("change", function(){ if(radio.checked) applyYear(y); });
+    });
+    applyYear(donationYear);
   }
   if(document.readyState !== "loading") init();
   else document.addEventListener("DOMContentLoaded", init);

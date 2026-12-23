@@ -1,6 +1,8 @@
 // ふるさと納税（都道府県・市区町村への寄附金）の控除上限額と控除の内訳（純粋関数）
 //
-// 対象: 2026年中の寄附 ＝ 所得税は令和8年分、住民税は令和9年度分（data/national/furusato-2027.json）。
+// 対象: 2026年中の寄附 ＝ 所得税は令和8年分、住民税は令和9年度分（data/national/furusato-2027.json）
+//       2027年中の寄附 ＝ 所得税は令和9年分、住民税は令和10年度分（data/national/furusato-2028.json）
+//       データのファイル名は住民税の年度。どちらの年かは、渡されたデータで決まる。
 // 制度値（特例控除の割合・2,000円・20% など）はすべてデータから読む。このファイルに数値を埋めない。
 //
 // 全額控除（自己負担 2,000円）になる寄附額の上限:
@@ -13,9 +15,14 @@
 //                       ＋ max(0, 前年分の所得税の基礎控除の額 − 48万円)
 //     後半は令和8年法律第2号による改正で、令和8年度分以後に適用（2026年中の寄附にも入る）。
 //
+// 特例控除額の定額の上限（2027年中の寄附＝令和10年度分から。第37条の2第11項・第314条の7第11項 各ただし書）:
+//   データに specialCapMax があるときだけ、特例分の上限を「所得割額 × 20%」と specialCapMax.total の低い方にする。
+//   specialCapMax が無いデータ（2026年中の寄附まで）では、計算も戻り値の形も変わらない。
+//   条文は道府県民税・市町村民税それぞれに上限を置くが、合計で判定してよい。所得割額の20%は標準税率で
+//   道府県 4：市町村 6（指定都市は 2：8）に分かれ、上限の内訳も同じ比だから（データの notes 参照）。
+//
 // 扱わないもの（呼び出し側で利用者に断る）:
 //   ・課税山林所得金額・課税退職所得金額がある人（第37条の2第11項第3号の割合）
-//   ・2027年以後の寄附の 193万円上限（令和10年度分から。データの notes 参照）
 //
 // 金額の端数: 上限額は1円未満切捨て。実際の税額計算は県分・市分ごとに端数処理するため、
 // ここでの値は数十円〜数百円ずれうる「目安」である。
@@ -120,18 +127,28 @@ function furusatoHumanDeductionDiff(f, data) {
   return diff;
 }
 
+// 特例分の上限 ＝ 所得割額 × 20%。データに specialCapMax があれば、その合計額との低い方。
+// 戻り値: { cap, cappedByMax } cappedByMax は定額の上限で止まったとき true（specialCapMax が無いデータでは常に false）。
+function _furusatoSpecialCap(incomeLevy, data) {
+  const byRate = Math.floor(Math.max(0, incomeLevy || 0) * data.specialCapRateOfIncomeLevy);
+  const max = data.specialCapMax ? data.specialCapMax.total : null;
+  if (max == null || byRate <= max) return { cap: byRate, cappedByMax: false };
+  return { cap: max, cappedByMax: true };
+}
+
 /**
  * 控除上限額（全額控除になる寄附額の上限）を求める。
  * @param {object} input
  * @param {number} input.incomeLevy            住民税所得割額（県市合計・調整控除後・税額控除前）
  * @param {number} input.taxableIncome         住民税の課税総所得金額
  * @param {number} input.humanDeductionDiff    第37条第1号イの金額（基礎控除の差5万円を含む）
- * @param {number} input.shotokuBasicDeduction 前年分（令和8年分）の所得税の基礎控除の額
+ * @param {number} input.shotokuBasicDeduction 寄附をした年分の所得税の基礎控除の額（住民税から見た前年分）
  * @param {boolean} [input.hasSanrinOrTaishoku] 課税山林所得金額・課税退職所得金額がある
- * @param {object} data data/national/furusato-2027.json
+ * @param {object} data data/national/furusato-2027.json または furusato-2028.json
  * @returns {object} { supported, reason, humanAdjustment, base, ratio, specialCap, limit }
  *   supported=false … 計算の対象外（reason に理由）。limit は null。
  *   limit=0       … 所得割が0円で特例控除が生じない（reason='no_income_levy'）。
+ *   データに specialCapMax があるときだけ、計算できた場合の戻り値に specialCapByMax（定額の上限で止まったか）が加わる。
  */
 function calcFurusatoLimit(input, data) {
   const incomeLevy = Math.max(0, Math.floor(_furusatoAmount(input.incomeLevy, 'incomeLevy')));
@@ -151,24 +168,27 @@ function calcFurusatoLimit(input, data) {
   }
 
   const ratio = furusatoSpecialRatio(base, data);
-  // 特例分の上限 ＝ 所得割額 × 20%
-  const specialCap = Math.floor(incomeLevy * data.specialCapRateOfIncomeLevy);
+  // 特例分の上限 ＝ 所得割額 × 20%（データに定額の上限があれば、それとの低い方）
+  const sc = _furusatoSpecialCap(incomeLevy, data);
+  const specialCap = sc.cap;
   // 上限額 ＝ 特例分の上限 ÷ 割合 ＋ 2,000円（割合は10万分率の整数で割る）
   const limit = Math.floor((specialCap * 100000) / ratio.units) + data.selfBurden;
-  return { supported: true, reason: null, humanAdjustment, base, ratio, specialCap, limit };
+  const out = { supported: true, reason: null, humanAdjustment, base, ratio, specialCap, limit };
+  if (data.specialCapMax) out.specialCapByMax = sc.cappedByMax;
+  return out;
 }
 
 /**
  * 寄附額ごとの控除の内訳（所得税・住民税基本分・住民税特例分）と自己負担額。
  * 確定申告をした場合の内訳（ワンストップ特例では所得税分も住民税から引かれるが、合計は同じ）。
- * @param {number} donation 寄附額（2026年中のふるさと納税の合計）
+ * @param {number} donation 寄附額（その年のふるさと納税の合計）
  * @param {object} ctx
  * @param {number} ctx.incomeLevy   住民税所得割額（calcFurusatoLimit と同じ値）
  * @param {object} ctx.ratio        calcFurusatoLimit(...).ratio
  * @param {number} ctx.shotokuMarginalRate 所得税の限界税率（furusatoMarginalShotokuRate）
  * @param {number} ctx.totalIncome  総所得金額等（控除対象額の 40%・30% の上限に使う）
  * @param {number} [ctx.shotokuTaxable] 所得税の課税所得（寄附前）。渡せば所得税分の控除のもとをこの額までにする
- * @param {object} data data/national/furusato-2027.json
+ * @param {object} data data/national/furusato-2027.json または furusato-2028.json
  */
 function calcFurusatoBreakdown(donation, ctx, data) {
   const d = Math.max(0, Math.floor(_furusatoAmount(donation, 'donation')));
@@ -190,9 +210,9 @@ function calcFurusatoBreakdown(donation, ctx, data) {
   // 住民税 基本分: (min(寄附額, 総所得金額等×30%) − 2,000) × 10%
   const basicBase = Math.max(0, Math.min(d, Math.floor(totalIncome * data.juminBasicCapRateOfTotalIncome)) - sb);
   const juminBasic = Math.floor(basicBase * data.juminBasicRate);
-  // 住民税 特例分: (寄附額 − 2,000) × 特例控除の割合。ただし所得割額の 20% まで
+  // 住民税 特例分: (寄附額 − 2,000) × 特例控除の割合。ただし所得割額の 20% まで（データに定額の上限があれば、それとの低い方）
   const specialRaw = Math.floor(((d - sb) * ctx.ratio.units) / 100000);
-  const specialCap = Math.floor(Math.max(0, ctx.incomeLevy || 0) * data.specialCapRateOfIncomeLevy);
+  const specialCap = _furusatoSpecialCap(ctx.incomeLevy, data).cap;
   // 控除の合計は寄附額を超えない（自己負担が負にならない）。区分と整合しない所得税率を渡したとき（例: 区分0＝税率5% に 10%）に
   //   特例分を寄附額までで止める（2026-11-09 S1-2 ふるさと F-1）。区分と整合した率では各項の切捨てで合計 ≤ 寄附額 − 2,000 なので掛からない
   const juminSpecial = Math.max(0, Math.min(specialRaw, specialCap, d - shotoku - juminBasic));
