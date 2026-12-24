@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1800,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.akita.lg.jp/pages/archive/77619",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.daisen.lg.jp/archive/contents-8767",
+    "pageTitle": "個人住民税｜大仙市",
+    "retrievedAt": "2026-12-23"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,800円（秋田県の「水と緑の森づくり税」の上乗せ 800円を含む）を市の公式ページで確認。県民税の均等割と県の上乗せの額は、秋田県の公式ページ「個人県民税（均等割・所得割）Q&A」でも確認。"
 }
