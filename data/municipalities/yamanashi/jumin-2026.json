@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.yamanashi.jp/zeimu/shinrinkankyouzei.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.yamanashi.yamanashi.jp/soshiki/9/1829.html",
+    "pageTitle": "個人住民税（市県民税）｜山梨市",
+    "retrievedAt": "2026-12-26"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（山梨県の森林環境税（県税）の上乗せ 500円を含む）を市の公式ページで確認。均等割は「個人住民税均等割と森林環境税の課税額（令和6年度以降）」の表で確認。ページの更新日の表示は 2023年12月11日。県民税の均等割の上乗せの額（500円）は、山梨県の公式ページ「森林環境税（県税）について」でも確認。"
 }

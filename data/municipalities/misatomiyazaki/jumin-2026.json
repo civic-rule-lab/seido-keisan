@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.miyazaki.lg.jp/miyazaki-morizukuri/kurashi/shizen/20200513095941.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.town.miyazaki-misato.lg.jp/kiji00366/index.html",
+    "pageTitle": "住民税｜美郷町",
+    "retrievedAt": "2026-12-26"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（宮崎県の水と緑の森林づくり税の上乗せ 500円を含む。令和7年度までの名称は宮崎県森林環境税）を町の公式ページで確認。県の均等割は「県民税（1,000円）＋宮崎県森林環境税（500円）」と分けて書かれ、合計の 1,500円の文字は無い（町民税 3,000円と合わせた均等割額 4,500円は書かれている）。均等割に年度の見出しは無いが、令和6年度からの国税の森林環境税が別に書かれているので令和6年度以降の額と読んだ。ページの最終更新日の表示は 2024年7月18日。県民税の均等割の上乗せの額と期間（令和8年度から 5 年間延長）は、宮崎県の公式ページ「「水と緑の森林づくり税」について」でも確認。"
 }
