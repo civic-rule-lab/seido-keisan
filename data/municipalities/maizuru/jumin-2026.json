@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1600,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.city.kyoto.lg.jp/gyozai/page/0000028299.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.maizuru.kyoto.jp/kurashi/0000000706.html",
+    "pageTitle": "市・府民税の税率、税額の計算方法｜舞鶴市",
+    "retrievedAt": "2026-12-26"
+  },
+  "notes": "市民税 6%・均等割 3,000円、府民税 4%・均等割 1,600円（京都府豊かな森を育てる府民税の上乗せ 600円を含む）を市の公式ページで確認。均等割に年度の見出しは無いが、復興のための加算が令和5年度で終わったことが同じページに書かれているので令和6年度以降の額と読んだ。ページに更新日の表示は無い。府民税の均等割の上乗せの額と期間（令和12年度まで延長）は、京都府の公式ページ「京都府豊かな森を育てる府民税」でも確認。"
 }

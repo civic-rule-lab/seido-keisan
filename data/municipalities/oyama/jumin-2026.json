@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1700,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.tochigi.lg.jp/b07/life/zeikin/zeikin/mori.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.oyama.tochigi.jp/kurashi/zei-hoken-nenkin/shizei/sikenminzei-kozin/page001076.html",
+    "pageTitle": "個人市県民税の計算方法｜小山市",
+    "retrievedAt": "2026-12-26"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,700円（とちぎの元気な森づくり県民税の上乗せ 700円を含む）を市の公式ページで確認。均等割に年度の見出しは無いが、令和6年度からの国税の森林環境税 1,000円が別に書かれているので令和6年度以降の額と読んだ。県民税の均等割と県の上乗せの額は、栃木県の公式ページ（とちぎの元気な森づくり県民税の案内）でも確認。"
 }
