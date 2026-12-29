@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.iwate.jp/kensei/zei/gaiyou/kojin/1073136.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.takizawa.iwate.jp/kurashi/todokede-tetsuzuki/zeikin/shiminzei",
+    "pageTitle": "個人市民税について｜滝沢市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（岩手県のいわての森林づくり県民税の上乗せ 1,000円を含む）を市の公式ページで確認。同じページの 3,500円・2,500円は「平成26年度から令和5年度までの均等割」の見出しの下に書かれている。ページの更新日の表示は 2026年01月09日。県民税の均等割の上乗せの額と期間（令和12年度分まで）は、岩手県の公式ページ「県民税（いわての森林づくり県民税）」でも確認。"
 }

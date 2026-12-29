@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.iwate.jp/kensei/zei/gaiyou/kojin/1073136.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.morioka.iwate.jp/kurashi/zeikin/kojinshiminkenminzei/1049907.html",
+    "pageTitle": "市民税・県民税・森林環境税の計算3（課税標準額、税額控除）｜盛岡市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（岩手県のいわての森林づくり県民税の上乗せ 1,000円を含む）を市の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。ページの更新日の表示は 令和8年12月21日。県民税の均等割の上乗せの額と期間（令和12年度分まで）は、岩手県の公式ページ「県民税（いわての森林づくり県民税）」でも確認。"
 }

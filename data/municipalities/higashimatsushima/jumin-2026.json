@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2200,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.city.sendai.jp/shiminze-kikaku/kurashi/tetsuzuki/zekin/kojin/gaiyo.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.higashimatsushima.miyagi.jp/kurashi/tetsuduki-sodan/zeikin/kojinshikenminzei/kojinkenminzei.html",
+    "pageTitle": "個人市県民税（住民税）｜東松島市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,200円（宮城県のみやぎ環境税の上乗せ 1,200円を含む）を市の公式ページで確認。均等割は「【令和6年度から】」の表で確認。このページはみやぎ環境税を「平成23年度から15年間」と書いている（県のページでは令和12年度まで延長）。県の均等割は 1,000円と みやぎ環境税 1,200円に分けて書かれ、合計の 2,200円の文字は無い。ページの更新日の表示は 2022年8月17日。県民税の均等割の上乗せの額と期間（令和8年度から令和12年度まで）は、宮城県の公式ページ「みやぎ環境税（県民税均等割の超過課税）のお知らせ」でも確認。"
 }
