@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.mie.lg.jp/ZEIMU/HP/80013017950.htm",
-    "retrievedAt": "2026-04-30",
-    "scope": "prefecture"
-  }
+    "url": "https://www.town.meiwa.mie.jp/kurashi/zeikin/cyokenminzei/1527.html",
+    "pageTitle": "町民税｜明和町",
+    "retrievedAt": "2026-12-27"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（三重県のみえ森と緑の県民税の上乗せ 1,000円を含む）を町の公式ページで確認。均等割に年度の列は無いが、表の注に令和6年度以降の森林環境税（国税）が書かれているので令和6年度以降の額と読んだ。県の均等割は 1,000円と、みえ森と緑の県民税 1,000円の行に分かれ、合計の行に 2,000円と書かれている。県民税の均等割の上乗せの額（年額 1,000円・平成26年度分から）は、三重県の冊子「くらしと県税」の「みえ森と緑の県民税」の頁でも確認。"
 }

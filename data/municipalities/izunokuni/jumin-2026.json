@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1400,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.city.hamamatsu.shizuoka.jp/shiminze/zei/siminze/kintou.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.izunokuni.shizuoka.jp/kazei_shimin/kurashi/zeikin/kojin/index.html",
+    "pageTitle": "個人住民税（詳細）｜伊豆の国市",
+    "retrievedAt": "2026-12-27"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,400円（静岡県の森林（もり）づくり県民税の上乗せ 400円を含む）を市の公式ページで確認。均等割は「令和8年度までの各年度分の均等割額」の表の令和8年度の列でも同じ額。ページの更新日の表示は 2026年6月15日。県民税の均等割の上乗せの額と期間（令和12年度まで延長）は、静岡県の公式ページ「森林（もり）づくり県民税」でも確認。"
 }
