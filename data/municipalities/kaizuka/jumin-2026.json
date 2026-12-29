@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1300,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.city.osaka.lg.jp/zaisei/page/0000383147.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.kaizuka.lg.jp/kurashi_navi/zeikin/kojin_zei.html",
+    "pageTitle": "個人の市民税・府民税・森林環境税｜貝塚市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、府民税 4%・均等割 1,300円（大阪府森林環境税の上乗せ 300円を含む）を市の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。府民税の均等割の上乗せの額と期間（令和9年度まで）は、大阪府の公式ページ「個人府民税」でも確認。"
 }

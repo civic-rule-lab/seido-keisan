@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.nara.lg.jp/n023/12162.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.tenri.nara.jp/kurashi/shizeikokuho/shizei/sikenminzei/1391064636585.html",
+    "pageTitle": "市・県民税（住民税）｜天理市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（奈良県の森林環境税（県税）の上乗せ 500円を含む）を市の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。県の上乗せ（奈良県の森林環境税 500円）はこのページには書かれていない（ページの森林環境税は国税の 1,000円）。ページの更新日の表示は 2026年12月25日。県民税の均等割の上乗せの額と期間（令和12年度まで）は、奈良県の公式ページ「森林環境税」でも確認。"
 }

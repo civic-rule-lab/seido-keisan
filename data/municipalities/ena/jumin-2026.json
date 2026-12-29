@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.gifu.lg.jp/page/8460.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.ena.lg.jp/soshikiichiran/shiminservicebu/zeimuka/1_3/1977.html",
+    "pageTitle": "個人住民税（市民税・県民税）｜恵那市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（岐阜県の清流の国ぎふ森林・環境税の上乗せ 1,000円を含む）を市の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。所得割の率は「6パーセント」「4パーセント」と書かれている。ページの更新日の表示は 2026年06月04日。県民税の均等割の上乗せの額と期間（令和8年度まで）は、岐阜県の公式ページ「清流の国ぎふ森林・環境税」でも確認。"
 }

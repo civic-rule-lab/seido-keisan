@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.gifu.lg.jp/page/8460.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.seki.lg.jp/0000001331.html",
+    "pageTitle": "税金の計算方法（均等割・所得割・利子割・配当割・株式等譲渡所得割）｜関市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（岐阜県の清流の国ぎふ森林・環境税の上乗せ 1,000円を含む）を市の公式ページで確認。均等割は令和6年度からの額として書かれた行・列で確認（同じページに令和5年度までの額 3,500円も載っている）。均等割は表「均等割の内訳」の「令和6年度以降」の列で確認。表の下の文は県民税を標準の 1,000円で書き、上乗せ 1,000円を注記で説明している。県民税の均等割の上乗せの額と期間（令和8年度まで）は、岐阜県の公式ページ「清流の国ぎふ森林・環境税」でも確認。"
 }

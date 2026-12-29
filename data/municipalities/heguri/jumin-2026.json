@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.nara.lg.jp/n023/12162.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.town.heguri.nara.jp/soshiki/7/1527.html",
+    "pageTitle": "個人町・県民税・森林環境税の計算方法と税率【令和6年度以降】｜平群町",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（奈良県の森林環境税（県税）の上乗せ 500円を含む）を町の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。ページ名に「【令和6年度以降】」とある。ページの更新日の表示は 2024年1月4日。県民税の均等割の上乗せの額と期間（令和12年度まで）は、奈良県の公式ページ「森林環境税」でも確認。"
 }
