@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1800,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.city.kobe.lg.jp/a83576/kurashi/tax/shikenminze/keisan/index.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.takarazuka.hyogo.jp/1060679/1060695/1009150/1063417.html",
+    "pageTitle": "市・県民税について｜宝塚市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,800円（兵庫県の県民緑税の上乗せ 800円を含む）を市の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。ページの冒頭に「令和8年度課税（令和7年分）の市・県民税についての内容を記載しています」とある。ページの更新日の表示は 2026年12月28日。県民税の均等割の上乗せの額と期間（令和8年度分から令和12年度分まで）は、兵庫県の公式ページ「県民緑税」でも確認。"
 }

@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.yamagata.jp/020007/zei_shitsumon/midori/midori.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.shinjo.yamagata.jp/s004/050/010/20210708113044.html",
+    "pageTitle": "個人住民税について｜新庄市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（山形県のやまがた緑環境税の上乗せ 1,000円を含む）を市の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。県の上乗せ（やまがた緑環境税）の名前と額はこのページには書かれていない。県民税の均等割の上乗せの額は、山形県の公式ページ「やまがた緑環境税」でも確認。"
 }

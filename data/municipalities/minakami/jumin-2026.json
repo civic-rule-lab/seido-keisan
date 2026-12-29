@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1700,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.gunma.jp/page/7190.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.town.minakami.gunma.jp/life/02zeikin/jumin/2016-1013-2137-12.html",
+    "pageTitle": "個人町（県）民税｜みなかみ町",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,700円（群馬県のぐんま緑の県民税の上乗せ 700円を含む）を町の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。県民税の均等割の上乗せの額と期間（令和10年度まで）は、群馬県の公式ページ「ぐんま緑の県民税の課税期間の延長について」でも確認。"
 }
