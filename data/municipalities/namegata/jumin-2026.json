@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.ibaraki.jp/nourinsuisan/rinsei/shinkozei/tax/gaiyou/index.html",
-    "retrievedAt": "2026-04-30",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.namegata.ibaraki.jp/seikatsu/seikatsu-zeikin/zei-shizei/zei-kojin/zei-kojin-about/page007438.html",
+    "pageTitle": "個人住民税とは｜行方市",
+    "retrievedAt": "2026-12-30"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（茨城県の森林湖沼環境税の上乗せ 1,000円を含む）を市の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。ページの更新日の表示は 2026年8月14日。県民税の均等割の上乗せの額と期間（令和13年度まで）は、茨城県の公式ページ「森林湖沼環境税」でも確認。"
 }
