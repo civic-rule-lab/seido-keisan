@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.miyazaki.lg.jp/miyazaki-morizukuri/kurashi/shizen/20200513095941.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/19/2370.html",
+    "pageTitle": "均等割とは｜延岡市",
+    "retrievedAt": "2026-12-26"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（県の上乗せを含む）を市の公式ページで確認。4 つの値は同じサイトの 2 枚に分かれている。均等割の額は出典のページ「均等割とは」、所得割の率は「所得割とは」（https://www.city.nobeoka.miyazaki.jp/soshiki/19/2369.html）に書かれている。"
 }

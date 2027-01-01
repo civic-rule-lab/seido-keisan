@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.gifu.lg.jp/page/8460.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.mizuho.lg.jp/1793.htm",
+    "pageTitle": "均等割・森林環境税（国税）｜瑞穂市",
+    "retrievedAt": "2026-12-29"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（県の上乗せを含む）を市の公式ページで確認。4 つの値は同じサイトの 2 枚に分かれている。均等割の額は出典のページ「均等割・森林環境税（国税）」、所得割の率は「所得割の税率」（https://www.city.mizuho.lg.jp/1780.htm）に書かれている。"
 }

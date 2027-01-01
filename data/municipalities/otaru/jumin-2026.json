@@ -1,0 +1,20 @@
+{
+  "cityCode": "01203",
+  "citySlug": "otaru",
+  "cityName": "小樽市",
+  "prefSlug": "hokkaido",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.otaru.lg.jp/docs/2020110100702/",
+    "pageTitle": "個人市民税｜小樽市",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "市民税 6%・均等割 3,000円、道民税 4%・均等割 1,000円（北海道の上乗せなし）を市の公式ページで確認。4 つの値は同じサイトの 2 枚に分かれている。均等割の額は出典のページ「個人市民税」、所得割の率は「各所得・控除等について」（https://www.city.otaru.lg.jp/docs/2020110100610/）に書かれている。"
+}

@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.ibaraki.jp/nourinsuisan/rinsei/shinkozei/tax/gaiyou/index.html",
-    "retrievedAt": "2026-04-30",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.hitachiota.ibaraki.jp/faq.php?mode=detail&lc=0&c=1&code=232",
+    "pageTitle": "よくある質問集｜常陸太田市",
+    "retrievedAt": "2026-12-30"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（県の上乗せを含む）を市の公式ページで確認。4 つの値は同じサイトの 2 枚に分かれている。均等割の額は出典のページ「よくある質問集」、所得割の率は「よくある質問集」（https://www.city.hitachiota.ibaraki.jp/faq.php?mode=detail&lc=0&c=1&code=230）に書かれている。"
 }
