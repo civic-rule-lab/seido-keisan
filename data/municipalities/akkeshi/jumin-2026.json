@@ -1,0 +1,20 @@
+{
+  "cityCode": "01662",
+  "citySlug": "akkeshi",
+  "cityName": "厚岸町",
+  "prefSlug": "hokkaido",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.akkeshi-town.jp/kurashi/tax/kojin/zeiritsu/",
+    "pageTitle": "町道民税・森林環境税の税率について｜厚岸町",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "町民税 6%・均等割 3,000円、道民税 4%・均等割 1,000円（北海道は上乗せなし）を町の公式ページで確認。均等割は令和6年度からの額として書かれた行・列・注記で確認（同じページに令和5年度までの額 3,500円も載っている）。道民税の均等割の額は、北海道の公式ページ「個人道民税」でも確認。"
+}

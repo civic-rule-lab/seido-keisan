@@ -1,0 +1,20 @@
+{
+  "cityCode": "01428",
+  "citySlug": "naganuma",
+  "cityName": "長沼町",
+  "prefSlug": "hokkaido",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.maoi-net.jp/kurashi/zei/kojinchomin/",
+    "pageTitle": "個人町民税｜長沼町",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "町民税 6%・均等割 3,000円、道民税 4%・均等割 1,000円（北海道は上乗せなし）を町の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。所得割の率は「6/100」「4/100」と書かれている。道民税の均等割の額は、北海道の公式ページ「個人道民税」でも確認。"
+}
