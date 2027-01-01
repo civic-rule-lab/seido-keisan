@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.nagano.lg.jp/rinsei/sangyo/ringyo/shisaku/kenminzei/shikumi.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.town.iizuna.nagano.jp/docs/765.html",
+    "pageTitle": "税額の計算方法｜飯綱町",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（長野県森林づくり県民税の上乗せ 500円を含む）を町の公式ページで確認。町の均等割は「3,000円（ほかに県民税1,500円（平成26年度～令和5年度までは2,000円）、森林環境税1,000円が加わります。）」と書かれ、町民税の字は無い（県民税は令和5年度までの額も併記）。ページの日付の表示は 2017年9月28日。県の上乗せ（長野県森林づくり県民税 500円）はこのページには書かれていない。県民税の均等割の額と上乗せは、長野県の公式ページ「個人県民税について」でも確認。"
 }
