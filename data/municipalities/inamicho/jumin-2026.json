@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.wakayama.lg.jp/prefg/010500/kenzei/moridukuri/moridukuri.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.town.wakayama-inami.lg.jp/0000001309.html",
+    "pageTitle": "町民税（個人）｜印南町",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（県の上乗せを含む）を町の公式サイトの PDF で確認。値は出典のページに載っている PDF 「税率一覧」（https://www.town.wakayama-inami.lg.jp/cmsfiles/contents/0000001/1309/zeiritu.pdf） に書かれている。"
 }

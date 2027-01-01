@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.gifu.lg.jp/page/8460.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.nakatsugawa.lg.jp/life/tax/4/5985.html",
+    "pageTitle": "個人市民税｜中津川市",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（県の上乗せを含む）を市の公式サイトの PDF で確認。値は出典のページに載っている PDF 「令和6年度からの市・県民税の税率」（https://www.city.nakatsugawa.lg.jp/material/files/group/13/R6zeiritu2.pdf） に書かれている。"
 }

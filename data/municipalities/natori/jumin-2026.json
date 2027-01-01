@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2200,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.city.sendai.jp/shiminze-kikaku/kurashi/tetsuzuki/zekin/kojin/gaiyo.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.natori.miyagi.jp/page/1531.html",
+    "pageTitle": "市・県民税の計算方法としくみ｜名取市",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,200円（県の上乗せを含む）を市の公式サイトの PDF で確認。値は出典のページに載っている PDF 「令和8年度 市・県民税の税額の計算方法について」（https://www.city.natori.miyagi.jp/uploaded/attachment/22573.pdf） に書かれている。"
 }
