@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.city.kitakyushu.lg.jp/contents/08801107.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.okawa.lg.jp/s009/010/020/020/020/20141231164939.html",
+    "pageTitle": "市県民税の税額｜大川市",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（福岡県森林環境税の上乗せ 500円を含む）を市の公式ページで確認。均等割は令和6年度からの額として書かれた行・列で確認（同じページに令和5年度までの額 3,500円も載っている）。ページの更新日の表示は 2023年12月01日。県民税の均等割の上乗せの額は、福岡県の公式ページ「個人県民税」でも確認。"
 }

@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.fukushima.lg.jp/sec/01115d/zeimu22.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.tomioka-town.jp/soshiki/zeimu/5868.html",
+    "pageTitle": "令和8年度　個人町・県民税（住民税）の概要について｜富岡町",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（福島県のふくしま森林づくり県民税（令和8年3月までの名前は福島県森林環境税）の上乗せ 1,000円を含む）を町の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。県の上乗せ（ふくしま森林づくり県民税 1,000円）はこのページには書かれていない。ページの更新日の表示は 2026年6月1日。県民税の均等割の額は福島県の公式ページ「個人県民税」、上乗せの名前の変更（令和8年4月1日）は県のサイトの「ふくしま森林づくり県民税」のページでも確認。"
 }

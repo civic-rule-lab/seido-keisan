@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.city.kitakyushu.lg.jp/contents/08801107.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.town.shime.lg.jp/soshiki/3/tyouminzeikozin.html",
+    "pageTitle": "町県民税（個人）｜志免町",
+    "retrievedAt": "2027-01-01"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（福岡県森林環境税の上乗せ 500円を含む）を町の公式ページで確認。均等割は現行の額として書かれ、令和5年度までの額は載っていない。均等割は「町民税 3000円＋県民税 1500円＋森林環境税 1000円」と桁区切りなしで書かれている。県の上乗せ（福岡県森林環境税 500円）はこのページには書かれていない。ページの更新日の表示は 2016年12月26日。県民税の均等割の上乗せの額は、福岡県の公式ページ「個人県民税」でも確認。"
 }
