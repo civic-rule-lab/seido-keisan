@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.fukushima.lg.jp/sec/01115d/zeimu22.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.iwaki.lg.jp/www/contents/1001000003502/index.html",
+    "pageTitle": "個人市・県民税の計算方法｜いわき市",
+    "retrievedAt": "2027-01-03"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円を市の公式ページの「市県民税の計算例(令和8年度)」の表で確認。表の均等割は「3,000」「2,000」と円の字が無く、続く文で円の額として合計されている。県民税の均等割の内訳（県の上乗せ）はこのページに書かれていない。"
 }

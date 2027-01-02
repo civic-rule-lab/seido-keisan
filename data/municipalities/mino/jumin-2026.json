@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.gifu.lg.jp/page/8460.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.mino.gifu.jp/docs/1286.html",
+    "pageTitle": "税額の計算方法（令和９年度）｜美濃市",
+    "retrievedAt": "2027-01-03"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 2,000円（県の上乗せ 1,000円を含む）を市の公式ページで確認。ページの題は「税額の計算方法（令和9年度）」。均等割に年度の列は無く、令和5年度までの額は載っていない。国税の森林環境税は「令和6年度から」と書かれている。"
 }
