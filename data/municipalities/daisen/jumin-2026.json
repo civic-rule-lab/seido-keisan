@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.tottori.lg.jp/309149.htm",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.daisen.jp/10/3/1/2/",
+    "pageTitle": "個人町県民税｜大山町",
+    "retrievedAt": "2027-01-03"
+  },
+  "notes": "町民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（豊かな森づくり協働税 500円を含む）を町の公式ページで確認。"
 }
