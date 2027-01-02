@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.tottori.lg.jp/309149.htm",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.yonago.lg.jp/3819.htm",
+    "pageTitle": "市民税のしくみ｜米子市",
+    "retrievedAt": "2027-01-03"
+  },
+  "notes": "市民税の均等割 3,000円・県民税の均等割 1,500円（豊かな森づくり協働税 500円を含む）を市の公式ページで、所得割の率（市民税 6%・県民税 4%）を同じページに載っている PDF 「税率表」（https://www.city.yonago.lg.jp/secure/5067/29zeiritsu.pdf）で確認。"
 }

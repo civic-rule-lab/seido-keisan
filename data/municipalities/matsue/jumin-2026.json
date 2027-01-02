@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.shimane.lg.jp/life/zei/ken/syurui/mizuto/mizuto.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.matsue.lg.jp/kurashi_tetsuzuki/zeikin/kojinjuminzei/kojinjuminzei_shikumi/6933.html",
+    "pageTitle": "税額の計算の具体例｜松江市",
+    "retrievedAt": "2027-01-03"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（水と緑の森づくり税 500円を含む）を市の公式ページの計算例で確認。均等割は「令和6年度以降」の額として書かれている（同じページに「平成26年度から令和5年度まで」の額 3,500円・2,000円も載っている）。均等割の額は市の公式ページ「税額の計算(均等割と所得割)」（https://www.city.matsue.lg.jp/kurashi_tetsuzuki/zeikin/kojinjuminzei/kojinjuminzei_shikumi/6932.html）の表でも確認。"
 }

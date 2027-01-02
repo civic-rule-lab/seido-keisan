@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 2000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.ibaraki.jp/nourinsuisan/rinsei/shinkozei/tax/gaiyou/index.html",
-    "retrievedAt": "2026-04-30",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.ishioka.lg.jp/kurashi_tetsuzuki/zeikin/shikenminzei/page000228.html",
+    "pageTitle": "個人市民税｜石岡市",
+    "retrievedAt": "2027-01-03"
+  },
+  "notes": "市民税の均等割 3,000円・県民税の均等割 2,000円（森林湖沼環境税 1,000円を含む）を市の公式ページの表で確認。令和6年からの合計の額として書かれている（同じ表に令和5年までの合計 3,500円・2,500円も載っている）。所得割の率（市が 6%、県が 4%）は市の公式サイトの「FAQ よくある質問集」（https://www.city.ishioka.lg.jp/faq.php?mode=detail&lc=0&c=20&code=442）で確認。"
 }
