@@ -1,0 +1,20 @@
+{
+  "cityCode": "15227",
+  "citySlug": "tainai",
+  "cityName": "胎内市",
+  "prefSlug": "niigata",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.tainai.niigata.jp/kurashi/zekin/jumin/index.html",
+    "pageTitle": "市・県民税｜胎内市",
+    "retrievedAt": "2027-01-02"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（県の上乗せなし）を市の公式サイトの PDF で確認。値は出典のページに載っている PDF 「個人住民税について」（https://www.city.tainai.niigata.jp/kurashi/zekin/jumin/documents/r8kojinjuminzei.pdf） に書かれている。"
+}

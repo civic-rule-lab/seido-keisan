@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.city.kitakyushu.lg.jp/contents/08801107.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.miyawaka.lg.jp/kiji003443822/index.html",
+    "pageTitle": "市民税・県民税｜宮若市",
+    "retrievedAt": "2027-01-02"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（県の上乗せを含む）を市の公式サイトの PDF で確認。値は出典のページに載っている PDF 「市民税・県民税算出方法」（https://www.city.miyawaka.lg.jp/kiji003443822/3_443822_18962_up_hoo7ivvc.pdf） に書かれている。"
 }

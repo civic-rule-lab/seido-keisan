@@ -1,0 +1,20 @@
+{
+  "cityCode": "12237",
+  "citySlug": "sammu",
+  "cityName": "山武市",
+  "prefSlug": "chiba",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.sammu.lg.jp/kurashi/zaikin/kozinnzyuuminnzei/page000952.html",
+    "pageTitle": "市県民税（個人住民税）｜山武市",
+    "retrievedAt": "2027-01-02"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,000円（県の上乗せなし）を市の公式サイトの PDF で確認。値は出典のページに載っている PDF 「税額控除及び税率等」（https://www.city.sammu.lg.jp/data/doc/1735016361_doc_42_0.pdf） に書かれている。"
+}
