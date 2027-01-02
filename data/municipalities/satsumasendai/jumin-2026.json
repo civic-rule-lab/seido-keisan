@@ -6,12 +6,15 @@
   "fiscalYear": 2026,
   "system": "jumin",
   "schemaVersion": "1.0",
-  "status": "inferred",
+  "status": "verified",
   "prefRate": 0.04,
   "prefPerCapita": 1500,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
   "source": {
-    "url": "https://www.pref.kagoshima.jp/ab07/kurashi-kankyo/zei/shinzei/shinrin/sinrin.html",
-    "retrievedAt": "2026-10-09",
-    "scope": "prefecture"
-  }
+    "url": "https://www.city.satsumasendai.lg.jp/kurashi_tetsuzuki/zeikin/3/6083.html",
+    "pageTitle": "令和9年度 市民税・県民税(国民健康保険税)の申告  個人住民税(市民税・県民税)とは｜薩摩川内市",
+    "retrievedAt": "2027-01-02"
+  },
+  "notes": "市民税 6%・均等割 3,000円、県民税 4%・均等割 1,500円（県の上乗せ 500円を含む）を市の公式ページで確認。均等割は「令和6年度から」の額として内訳の表に書かれている（表の数字に円の字は無く、見出しは「年額5,500円」）。ページの題は令和9年度の申告の案内。同じページに載っている PDF 「計算方法について」（https://www.city.satsumasendai.lg.jp/material/files/group/15/09keisannhouhou.pdf）の税率表でも 4 値を確認。"
 }

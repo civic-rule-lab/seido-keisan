@@ -1,0 +1,20 @@
+{
+  "cityCode": "47215",
+  "citySlug": "nanjo",
+  "cityName": "南城市",
+  "prefSlug": "okinawa",
+  "fiscalYear": 2026,
+  "system": "jumin",
+  "schemaVersion": "1.0",
+  "status": "verified",
+  "prefRate": 0.04,
+  "prefPerCapita": 1000,
+  "cityRate": 0.06,
+  "cityPerCapita": 3000,
+  "source": {
+    "url": "https://www.city.nanjo.okinawa.jp/kurashi/zei_hoken_nenkin/zeikin/jyuminzei/1578987123/",
+    "pageTitle": "住民税について｜南城市",
+    "retrievedAt": "2027-01-02"
+  },
+  "notes": "市民税の均等割 3,000円・県民税の均等割 1,000円（県の上乗せなし）を市の公式ページで、所得割の率（市民税 6%・県民税 4%）を同じページに載っている PDF 「所得割の計算方法」（https://www.city.nanjo.okinawa.jp/userfiles/files/kurashi/119/743e36bdcdeb56b5eaf8198b7a85d58e.pdf）で確認。"
+}
